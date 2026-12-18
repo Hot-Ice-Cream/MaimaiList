@@ -2,6 +2,7 @@
 <html lang="zh-Hant" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#10121c">
@@ -267,7 +268,7 @@ Object.keys(DATA.plates).forEach(function(k){srcs.push(DATA.plates[k])});
 Object.keys(DATA.logos).forEach(function(k){srcs.push(DATA.logos[k])});
 var i=0;
 function batch(){var end=Math.min(i+10,srcs.length);
-for(;i<end;i++){var img=new Image();img.decoding="async";img.src=srcs[i]}
+for(;i<end;i++){var img=new Image();img.referrerPolicy="no-referrer";img.decoding="async";img.src=srcs[i]}
 if(i<srcs.length)schedule()}
 function schedule(){if(window.requestIdleCallback)requestIdleCallback(batch,{timeout:2000});
 else setTimeout(batch,120)}
@@ -283,12 +284,12 @@ var feather="radial-gradient(ellipse 92% 92% at 50% 50%, black 62%, transparent 
 if(!src)return'<div aria-hidden style="position:absolute;inset:0;overflow:hidden"><div class="plate-in home-plate '+(complete?"home-plate-complete":"home-plate-incomplete")+'" style="opacity:'+dim+';-webkit-mask-image:'+feather+';mask-image:'+feather+';display:flex;align-items:center;justify-content:center;font-weight:900;letter-spacing:.3em;color:#fff;font-size:clamp(30px,9vw,48px);background:linear-gradient(100deg,#2b2f4a,#4a2b5a 55%,#7a2b4a)"><span class="home-plate-banner-text">'+esc(name)+'</span></div></div>';
 var frameW=118/((fr[1]-fr[0])/100);var strip="linear-gradient(to bottom, transparent, black 40%, black 60%, transparent)";
 return'<div aria-hidden style="position:absolute;inset:0;overflow:hidden"><div class="plate-in home-plate '+(complete?"home-plate-complete":"home-plate-incomplete")+'" style="opacity:'+dim+';-webkit-mask-image:'+feather+';mask-image:'+feather+'">'
-+'<img src="'+src+'" alt="" decoding="async" width="640" height="103" class="home-plate-img" style="--plate-shift:-'+center+'%;height:170%;width:auto;filter:blur(12px)">'
-+'<img src="'+src+'" alt="" decoding="async" width="640" height="103" class="home-plate-img" style="--plate-shift:-'+center+'%;width:'+frameW+'%;height:auto;opacity:.65;filter:blur(1.2px);-webkit-mask-image:'+strip+';mask-image:'+strip+'">'
++'<img referrerpolicy="no-referrer" src="'+src+'" alt="" decoding="async" width="640" height="103" class="home-plate-img" style="--plate-shift:-'+center+'%;height:170%;width:auto;filter:blur(12px)">'
++'<img referrerpolicy="no-referrer" src="'+src+'" alt="" decoding="async" width="640" height="103" class="home-plate-img" style="--plate-shift:-'+center+'%;width:'+frameW+'%;height:auto;opacity:.65;filter:blur(1.2px);-webkit-mask-image:'+strip+';mask-image:'+strip+'">'
 +'</div></div>'}
 function plateFull(vk,plate,cls){var name=plateName(vk,plate);if(!name)return"";var src=plateSrc(name);
 if(!src)return'<div role="img" aria-label="'+esc(name)+'名牌版" class="platecss'+(cls?" "+cls:"")+'">'+esc(name)+'</div>';
-return'<img src="'+src+'" alt="'+esc(name)+'名牌版" decoding="async" width="640" height="103" class="platefull'+(cls?" "+cls:"")+'">'}
+return'<img referrerpolicy="no-referrer" src="'+src+'" alt="'+esc(name)+'名牌版" decoding="async" width="640" height="103" class="platefull'+(cls?" "+cls:"")+'">'}
 function versionName(k){if(k==="舞")return"舞進度";if(k==="宴会場")return"U·TA·GE";return k.length===1?k+"代":k}
 function homeTileName(k,plate){if(k==="舞"||k==="宴会場")return versionName(k);return plateName(k,plate)||versionName(k)}
 function ratingFrame(r){if(r>=16000)return"虹（極）";if(r>=15000)return"虹";if(r>=14500)return"白金";if(r>=14000)return"金";if(r>=13000)return"銀";if(r>=12000)return"銅";if(r>=10000)return"紫";return""}
@@ -594,7 +595,7 @@ if(diffTabs.indexOf(s.diff)<0)s.diff="總覽";
 function vlabel(k){if(k==="舞")return"舞進度 · 全譜面";if(k==="宴会場")return"U·TA·GE · 宴会場";
 var e=home.versions.filter(function(v){return v.key===k})[0];return e?versionName(k)+" · "+e.label:versionName(k)}
 var logo=DATA.logos[key];
-var logoHtml=logo?'<img src="'+logo+'" alt="'+esc(vlabel(key))+' Logo" style="max-height:44px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))">'
+var logoHtml=logo?'<img referrerpolicy="no-referrer" src="'+logo+'" alt="'+esc(vlabel(key))+' Logo" style="max-height:44px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))">'
 :key==="舞"?'<span style="display:flex;align-items:center;gap:8px" role="img" aria-label="舞進度"><span style="display:flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:999px;font-size:24px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ff5da2,#9b4dff)">舞</span><span style="white-space:nowrap;font-weight:900">舞進度</span></span>'
 :'<span role="img" aria-label="U·TA·GE 宴会場" style="white-space:nowrap;font-size:24px;font-weight:900;letter-spacing:.02em;color:'+DIFF_COLOR.UTAGE+'">U·TA·GE</span>';
 var vi=keys.indexOf(key),prev=vi>0?keys[vi-1]:null,next=vi>=0&&vi<keys.length-1?keys[vi+1]:null;
