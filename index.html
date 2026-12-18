@@ -1112,9 +1112,9 @@ return'<h2 style="margin:0;font-size:20px;font-weight:900">稱號查詢</h2>'
 +(s.filter==="other"
 ?'<label>分類 <select aria-label="其他稱號分類篩選" data-in="tit-othercat">'+["全部"].concat(OTHER_CATS).map(function(c){return'<option value="'+esc(c)+'"'+(s.otherCat===c?" selected":"")+'>'+esc(c)+'</option>'}).join("")+'</select></label>'
 :catSelect("tit-cat",effCat,s.filter==="all",s.filter==="song")
-+(s.filter==="song"&&effCat==="組曲"?"":levelSelect("tit-level",s.level))
 +(s.filter==="gold"?'<label>版本 <select aria-label="樂曲版本篩選" data-in="tit-ver"><option value="全部版本"'+(s.ver==="全部版本"?" selected":"")+'>全部版本</option>'
-+goldVersions().map(function(v){return'<option value="'+esc(v.key)+'"'+(s.ver===v.key?" selected":"")+'>'+esc(versionName(v.key)+" · "+v.label)+'</option>'}).join("")+'</select></label>':""))
++goldVersions().map(function(v){return'<option value="'+esc(v.key)+'"'+(s.ver===v.key?" selected":"")+'>'+esc(versionName(v.key)+" · "+v.label)+'</option>'}).join("")+'</select></label>':"")
++(s.filter==="song"&&effCat==="組曲"?"":levelSelect("tit-level",s.level)))
 +(s.filter==="gold"?'<label>排序： <select aria-label="稱號排序方式" data-in="tit-sort"><option value="category"'+(s.sort==="category"?" selected":"")+'>依分類</option><option value="song"'+(s.sort==="song"?" selected":"")+'>依曲名</option><option value="ap"'+(s.sort==="ap"?" selected":"")+'>依AP進度</option></select></label>':"")
 +'</div>'
 +(s.filter==="gold"&&!s.query.trim()?'<p class="card" style="margin-top:12px;font-size:14px;line-height:1.7">樂曲金稱號規則（wiki 稱號一覽 ALL PERFECT 段）：DX 譜面全難易度 AP（不含 Re 譜、STD 譜），可獲得與曲名同名的金稱號。下面依樂曲分類列出全部歌曲與你的 AP 進度，也可用曲名、曲師或別名搜尋。</p>':"")
