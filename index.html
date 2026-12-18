@@ -77,7 +77,7 @@ select{font-weight:700}
 .bar .track{margin-top:4px;height:8px;border-radius:999px;background:var(--surface2);overflow:hidden}
 .bar .fill{height:100%;border-radius:999px;transition:width .55s cubic-bezier(.22,1,.36,1)}
 .bars2{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
-.chip{display:inline-block;white-space:nowrap;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700;line-height:1.3;color:#222;background:var(--surface2)}
+.chip{display:inline-block;white-space:nowrap;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700;line-height:1.3;color:var(--text);background:var(--surface2)}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--border);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 nav.bottom .inner{position:relative;margin:0 auto;max-width:768px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px}
 nav.bottom .pill{position:absolute;top:6px;bottom:6px;left:8px;width:calc((100% - 16px)/4);background:var(--surface2);border-radius:999px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
@@ -248,7 +248,7 @@ function aliasesOfField(f){var seen={},out=[];f.split(/[/、]/).forEach(function
 function artistsOf(f){var seen={},out=[];f.split(/[/、]/).forEach(function(p){var a=artistOf(p.trim());if(a&&!seen[a]){seen[a]=1;out.push(a)}});return out.join(" / ")}
 var DIFF_COLOR={BASIC:"#58b368",ADVANCED:"#e8a812",EXPERT:"#e84a4a",MASTER:"#9b4dff","Re:MASTER":"#8a8fa8",UTAGE:"#e84393"};
 var DIFF_SHORT={BASIC:"BAS",ADVANCED:"ADV",EXPERT:"EXP",MASTER:"MAS","Re:MASTER":"Re:M",UTAGE:"U·TA·GE"};
-var CAT_COLOR={maimai:"#e58683","オンゲキ＆CHUNITHM":"#77caf9","GAME＆VARIETY":"#83ed88","niconico＆VOCALOID™":"#80f7bf","東方Project":"#c18ef7","POPS＆ANIME":"#ef9936","宴会場":"#ffb3d9"};
+var CAT_COLOR={maimai:"#e58683","オンゲキ＆CHUNITHM":"#77caf9","GAME＆VARIETY":"#83ed88","niconico＆VOCALOID™":"#80f7bf","niconico＆VOCALOID":"#80f7bf","東方Project":"#c18ef7","POPS＆ANIME":"#ef9936","宴会場":"#ffb3d9","組曲":"#f4b8d0","其他":"#d9d9d9"};
 var FC_COLOR={"AP+":"#ffa975",AP:"#ffd160","FC+":"#d1fc7a",FC:"#7aeb96"};
 var SYNC_LABEL={"FSD+":"FDX+",FSD:"FDX","FS+":"FS+",FS:"FS"};
 var SYNC_COLOR={"FDX+":"#ffc8aa",FDX:"#ffe5a0","FS+":"#bfe1f6",FS:"#bfe1f6"};
@@ -256,8 +256,8 @@ function achColor(a){if(a==null)return"#d9d9d9";var v=a>101?a/2:a;if(v>=101)retu
 var PLATES=[{key:"sss",label:"将",sub:"SSS",color:"#39d0e8"},{key:"fc",label:"極",sub:"FC",color:"#7aeb96"},{key:"ap",label:"神",sub:"AP",color:"#ffd160"},{key:"fdx",label:"舞舞",sub:"FDX",color:"#ff5da2"}];
 function chartAchieved(c,plate){if(plate==="sss")return isSSS(c);if(plate==="fc")return isFC(c);if(plate==="ap")return isAP(c);return isFDX(c)}
 var CAT_ORDER=["POPS＆ANIME","niconico＆VOCALOID","東方Project","GAME＆VARIETY","maimai","オンゲキ＆CHUNITHM","宴会場"];
-function catName(c){c=c.replace("™","");return CAT_ORDER.indexOf(c)>=0?c:"其他"}
-function catRank(c){var i=CAT_ORDER.indexOf(catName(c));return i<0?CAT_ORDER.length:i}
+function catName(c){c=String(c||"").replace("™","");return c==="組曲"||CAT_ORDER.indexOf(c)>=0?c:"其他"}
+function catRank(c){var n=catName(c),i=CAT_ORDER.indexOf(n);return i>=0?i:n==="組曲"?CAT_ORDER.length:CAT_ORDER.length+1}
 var PLATE_SUFFIX={sss:"将",fc:"極",ap:"神",fdx:"舞舞"};
 function plateName(vk,plate){if(vk==="宴会場")return null;if(vk==="真"&&plate==="sss")return null;return vk+PLATE_SUFFIX[plate]}
 var PLATE_FRAME={"真":[62,98],"超":[71,96],"檄":[60.5,97.5],"橙":[63,98],"暁":[64,98],"桃":[62,97],"櫻":[62,97],"紫":[60,97],"菫":[61,97],"白":[63,96],"雪":[61.5,97],"輝":[60,98],"熊":[64,98],"華":[68,97],"爽":[62,98],"煌":[63,98],"宙":[64,97],"星":[61,98],"祭":[66,96],"祝":[64,97],"双":[68,98],"宴":[70,98],"鏡":[64,97],"彩":[63,97],"丸":[72,98],"舞":[63,97]};
@@ -291,9 +291,12 @@ function plateFull(vk,plate,cls){var name=plateName(vk,plate);if(!name)return"";
 if(!src)return'<div role="img" aria-label="'+esc(name)+'名牌版" class="platecss'+(cls?" "+cls:"")+'">'+esc(name)+'</div>';
 return'<img referrerpolicy="no-referrer" src="'+src+'" alt="'+esc(name)+'名牌版" decoding="async" width="640" height="103" class="platefull'+(cls?" "+cls:"")+'">'}
 function versionName(k){if(k==="舞")return"舞進度";if(k==="宴会場")return"U·TA·GE";return k.length===1?k+"代":k}
+function versionKeyOf(ver){for(var i=0;i<VERSIONS.length;i++)if(VERSIONS[i].versions.indexOf(ver)>=0)return VERSIONS[i].key;return""}
+function goldVersions(){var present={};SCORES.forEach(function(r){if(r.chart==="DX"&&DIFFS.indexOf(r.difficulty)>=0)present[r.version]=1});
+return VERSIONS.filter(function(v){return v.versions.some(function(x){return present[x]})})}
 function homeTileName(k,plate){if(k==="宴会場")return versionName(k);return plateName(k,plate)||versionName(k)}
 function ratingFrame(r){if(r>=16000)return"虹（極）";if(r>=15000)return"虹";if(r>=14500)return"白金";if(r>=14000)return"金";if(r>=13000)return"銀";if(r>=12000)return"銅";if(r>=10000)return"紫";return""}
-function chip(text,color){if(!text)return'<span class="dim">—</span>';return'<span class="chip"'+(color?' style="background:'+color+'"':"")+'>'+esc(text)+'</span>'}
+function chip(text,color){if(!text)return'<span class="dim">—</span>';return'<span class="chip"'+(color?' style="background:'+color+';color:#222"':"")+'>'+esc(text)+'</span>'}
 function bar(label,done,total,color,dimmed){var pct=total?Math.round(done/total*1000)/10:0;
 return'<div class="bar"'+(dimmed?' style="opacity:.65"':"")+'><div class="lab"><b>'+esc(label)+' </b><span>'+done+'/'+total+'</span></div><div class="track" role="img" aria-label="'+esc(label)+' '+done+'/'+total+'"><div class="fill" style="width:'+pct+'%;background:'+color+'"></div></div></div>'}
 function progressBars(p,plate,subOnly,onlySelected){var shown=onlySelected&&plate?PLATES.filter(function(pl){return pl.key===plate}):PLATES;
@@ -308,7 +311,7 @@ function matchedAliases(aliases,query){var q=query.trim().toLowerCase();if(!q||!
 "use strict";
 var state={tab:"home",versionKey:"廻",homePlate:"ap",
  ver:{diff:"總覽",query:"",sort:"constant",cat:"全部",level:"全部難度",onlyMissing:false,plate:"ap"},
- tit:{query:"",filter:"all",cat:"全部",otherCat:"全部",level:"全部難度",sort:"category",obtainable:true,jp:false,deleted:false}};
+ tit:{query:"",filter:"all",cat:"全部",otherCat:"全部",level:"全部難度",sort:"category",ver:"全部版本",obtainable:true,jp:false,deleted:false}};
 var app=document.getElementById("app"),mainEl=document.getElementById("main");
 /* ---------- crossfade animation (ported from original Crossfade) ----------
    Switches keep the previous content as an overlay layer that fades/slides
@@ -613,7 +616,7 @@ return keyOf(b)-keyOf(a)});
 var pl=PLATES.filter(function(x){return x.key===s.plate})[0];
 var songsHtml=list.map(function(x,si){var head="";
 if(s.sort==="category"&&!isSpecial&&(si===0||catName(list[si-1].category)!==catName(x.category)))
-head='<h3 class="cathead" data-songkey="cat:'+esc(catName(x.category))+'">'+chip(catName(x.category),CAT_COLOR[x.category])+'<span class="dim" style="font-size:12px;font-weight:700">'+list.filter(function(y){return catName(y.category)===catName(x.category)}).length+' 首</span></h3>';
+head='<h3 class="cathead" data-songkey="cat:'+esc(catName(x.category))+'">'+chip(catName(x.category),CAT_COLOR[catName(x.category)])+'<span class="dim" style="font-size:12px;font-weight:700">'+list.filter(function(y){return catName(y.category)===catName(x.category)}).length+' 首</span></h3>';
 var body;
 if(s.diff==="總覽"&&!isSpecial){var hasRe=x.charts.some(function(c){return c.difficulty==="Re:MASTER"});
 var ds=DIFFS.concat(hasRe?["Re:MASTER"]:[]);
@@ -899,6 +902,8 @@ function stripSongName(x){return x.trim().replace(/^\[[^\]]*\]\s*/,"").replace(/
 function rowsOfSong(name){var chart=null,m=name.match(/[（(](DX|STD|ST)[）)]$/);
 var base=m?name.slice(0,m.index).trim():name;if(m)chart=m[1]==="DX"?"DX":"STD";
 var rs=scoresBySong[base]||scoresBySong[name]||[];
+if(!rs.length&&typeof SONG_ALIAS!=="undefined"&&SONG_ALIAS){var nk=songNormKey(base);
+var alt=SONG_ALIAS[nk]||normSongName[nk];if(alt)rs=scoresBySong[alt]||[]}
 return chart?rs.filter(function(r){return r.chart===chart}):rs}
 function levelsOfField(f){var found={};f.split(/[/、]/).forEach(function(part){
 rowsOfSong(stripSongName(part)).forEach(function(r){if(r.difficulty!=="UTAGE"&&r.level.indexOf("?")<0)found[r.level]=1})});return Object.keys(found)}
@@ -967,22 +972,75 @@ return diffs.every(function(d){return rs.some(function(r){return r.difficulty===
 if(p.diff){if(p.diff==="EASY")return false;
 return charts.some(function(r){return r.difficulty===p.diff&&chartMeets(r,req)})}
 return charts.some(function(r){return chartMeets(r,req)})}
-var catBySong={};SCORES.forEach(function(r){if(!catBySong[r.song])catBySong[r.song]=r.category});
-function categoryOfField(f){var parts=f.split(/[/、]/);for(var i=0;i<parts.length;i++){var name=stripSongName(parts[i]).replace(/[（(](DX|STD|ST)[）)]$/,"").trim();var c=catBySong[name];if(c)return c}return""}
+/* Song-category resolution for title song fields. Wiki song names often
+   differ from score data (traditional/Japanese kanji variants such as
+   聲/声, full/half width, [東方]-style prefixes, English titles), and
+   deleted or JP-only songs are absent from scores entirely, so a name is
+   matched in order: exact score name, normalized score name, English
+   alias, researched fallback category, then prefix hint. Every song-bound
+   title therefore lands in one of the six song categories; medley fields
+   (組曲/コース, group forms, multi-song fields) are tagged 組曲 instead
+   of a contained song's category. */
+var SONG_KANJI={"腦": "脳", "號": "号", "樂": "楽", "氣": "気", "劍": "剣", "擊": "撃", "戰": "戦", "關": "関", "靈": "霊", "龜": "亀", "國": "国", "學": "学", "畫": "画", "說": "説", "讀": "読", "寫": "写", "圖": "図", "點": "点", "錢": "銭", "賣": "売", "條": "条", "壞": "壊", "勵": "励", "勸": "勧", "勞": "労", "應": "応", "讓": "譲", "帶": "帯", "歲": "歳", "歷": "歴", "廣": "広", "廳": "庁", "櫻": "桜", "龍": "竜", "歡": "歓", "靜": "静", "搖": "揺", "轉": "転", "歸": "帰", "邊": "辺", "鄉": "郷", "區": "区", "藝": "芸", "戲": "戯", "臺": "台", "觀": "観", "眾": "衆", "聽": "聴", "覺": "覚", "觸": "触", "淨": "浄", "亂": "乱", "齊": "斉", "滿": "満", "輕": "軽", "壓": "圧", "麵": "麺", "圓": "円", "裡": "里", "鐵": "鉄", "綠": "緑", "黃": "黄", "來": "来", "聲": "声", "稅": "税", "蟲": "虫", "戀": "恋", "會": "会", "盜": "盗", "體": "体", "廚": "厨", "變": "変", "顏": "颜", "鹽": "塩", "舊": "旧", "萬": "万", "惡": "悪", "醫": "医", "圍": "囲", "榮": "栄", "奧": "奥", "假": "仮", "價": "価", "繪": "絵", "擴": "拡", "犧": "犠", "據": "拠", "舉": "挙", "虛": "虚", "曉": "暁", "勳": "勲", "薰": "薫", "惠": "恵", "揭": "掲", "攜": "携", "繼": "継", "莖": "茎", "螢": "蛍", "縣": "県", "險": "険", "顯": "顕", "驗": "験", "嚴": "厳", "恆": "恒", "鑛": "鉱", "濟": "済", "劑": "剤", "齋": "斎", "碎": "砕", "雜": "雑", "參": "参", "產": "産", "絲": "糸", "辭": "辞", "濕": "湿", "實": "実", "釋": "釈", "壽": "寿", "收": "収", "從": "従", "澀": "渋", "獸": "獣", "縱": "縦", "肅": "粛", "處": "処", "敘": "叙", "燒": "焼", "稱": "称", "證": "証", "乘": "乗", "剩": "剰", "狀": "状", "疊": "畳", "繩": "縄", "壤": "壌", "釀": "醸", "寢": "寝", "眞": "真", "愼": "慎", "盡": "尽", "醉": "酔", "隨": "随", "髓": "髄", "數": "数", "攝": "摂", "竊": "窃", "專": "専", "淺": "浅", "潛": "潜", "纖": "繊", "禪": "禅", "總": "総", "騷": "騒", "增": "増", "臟": "臓", "屬": "属", "續": "続", "墮": "堕", "滯": "滞", "澤": "沢", "擔": "担", "單": "単", "癡": "痴", "遲": "遅", "晝": "昼", "鑄": "鋳", "徵": "徴", "懲": "懲", "敕": "勅", "鎭": "鎮", "遞": "逓", "傳": "伝", "黨": "党", "燈": "灯", "鬥": "闘", "獨": "独", "屆": "届", "貳": "弐", "廢": "廃", "拜": "拝", "麥": "麦", "發": "発", "髮": "髪", "蠻": "蛮", "祕": "秘", "濱": "浜", "貧": "貧", "拂": "払", "佛": "仏", "辨": "弁", "步": "歩", "穗": "穂", "寶": "宝", "豐": "豊", "沒": "没", "譯": "訳", "藥": "薬", "餘": "余", "與": "与", "譽": "誉", "樣": "様", "謠": "謡", "賴": "頼", "覽": "覧", "兩": "両", "獵": "猟", "淚": "涙", "壘": "塁", "禮": "礼", "齡": "齢", "爐": "炉", "樓": "楼", "灣": "湾"};
+function songNormKey(x){x=String(x);if(x.normalize)x=x.normalize("NFKC");
+return x.toLowerCase().split("").map(function(c){return SONG_KANJI[c]||c}).join("")
+.replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[〜～]/g,"~").replace(/[\s　]+/g,"")}
+var catBySong={},normCatBySong={},normSongName={};
+SCORES.forEach(function(r){if(!catBySong[r.song])catBySong[r.song]=r.category});
+Object.keys(catBySong).forEach(function(name){var k=songNormKey(name);
+if(k in normCatBySong&&normCatBySong[k]!==catBySong[name])normCatBySong[k]=null;
+else if(!(k in normCatBySong))normCatBySong[k]=catBySong[name];
+if(k in normSongName&&normSongName[k]!==name)normSongName[k]=null;
+else if(!(k in normSongName))normSongName[k]=name});
+var SONG_ALIAS={},FALLBACK_CAT={};
+(function(){var alias={"No Entry": "立ち入り禁止", "Raikiri": "雷切-RAIKIRI-", "Freedom Lolita": "フリィダム ロリィタ", "Sweetie×2": "Sweetiex2", "SEHA GA GA GANBATCHAU": "セハガガガンバッちゃう！！", "いっしそう電☆舞舞神拳": "いっしそう電☆舞舞神拳！", "Getting Faster and Faster": "だんだん早くなる", "Inzen": "隠然", "Fusigi-no-kuni no Christmas": "不思議の国のクリスマス", "Chain story": "キズナの物語", "Monologue": "ドクハク", "The Defeated Boy": "敗北の少年", "Miracle Shopping": "ミラクル・ショッピング", "caramelldansen": "ウッーウッーウマウマ(ﾟ∀ﾟ)", "WAKAICHIKARA -SEGA HARD GIRLS MIX-": "若い力 -SEGA HARD GIRLS MIX-"},fb={"ウマイネームイズうまみちゃん": "POPS＆ANIME", "紅蓮の弓矢": "POPS＆ANIME", "naraku within": "POPS＆ANIME", "ほとんど違法行為": "POPS＆ANIME", "残酷な天使のテーゼ": "POPS＆ANIME", "コネクト": "POPS＆ANIME", "リクライム": "POPS＆ANIME", "Stand Up!!!!": "POPS＆ANIME", "君だったから": "POPS＆ANIME", "青春コンプレックス": "POPS＆ANIME", "おいでよ！妖精の森": "POPS＆ANIME", "ガチャガチャきゅ～と・ふぃぎゅ@メイト": "POPS＆ANIME", "Luminize": "POPS＆ANIME", "君の知らない物語": "POPS＆ANIME", "シリウス": "POPS＆ANIME", "極上スマイル": "POPS＆ANIME", "Butter-Fly": "POPS＆ANIME", "Ex-Otogibanashi (Anime ver.)": "POPS＆ANIME", "BOW AND ARROW（アニメ・オープニングver.）": "POPS＆ANIME", "うまぴょい伝説": "POPS＆ANIME", "徒花ネクロマンシー": "POPS＆ANIME", "いつかいい感じにアレしよう": "POPS＆ANIME", "The Gong of Knockout": "POPS＆ANIME", "うっせぇわ": "POPS＆ANIME", "SHINY DAYS": "POPS＆ANIME", "ようこそジャパリパークへ": "POPS＆ANIME", "かくしん的☆めたまるふぉ～ぜっ！": "POPS＆ANIME", "ゲラゲラポーのうた": "POPS＆ANIME", "ファッとして桃源郷": "POPS＆ANIME", "Deep in Abyss": "POPS＆ANIME", "ヤバい○○": "POPS＆ANIME", "This game": "POPS＆ANIME", "Paradisus-Paradoxum": "POPS＆ANIME", "ニブンノイチ": "POPS＆ANIME", "READY STEADY GO": "POPS＆ANIME", "女々しくて": "POPS＆ANIME", "GO!!!": "POPS＆ANIME", "サラバ、愛しき悲しみたちよ": "POPS＆ANIME", "ごはん食べヨ": "POPS＆ANIME", "Can Do": "POPS＆ANIME", "Dive into the ZONe": "POPS＆ANIME", "I'm with you": "POPS＆ANIME", "アノーイング！さんさんウィーク！": "POPS＆ANIME", "青空のラプソディ": "POPS＆ANIME", "六厘歌": "POPS＆ANIME", "UNION": "POPS＆ANIME", "乗ってけ！ジャパリビート": "POPS＆ANIME", "MIRACLE RUSH": "POPS＆ANIME", "ラブ・ドラマティック feat. 伊原六花": "POPS＆ANIME", "お願いマッスル": "POPS＆ANIME", "U.S.A.": "POPS＆ANIME", "Clattanoia": "POPS＆ANIME", "全力☆Summer!": "POPS＆ANIME", "POP TEAM EPIC": "POPS＆ANIME", "アンチクロックワイズ": "POPS＆ANIME", "イチズレシピ": "POPS＆ANIME", "青春はNon-Stop！": "POPS＆ANIME", "Falling Roses": "POPS＆ANIME", "Touch Tap Baby": "POPS＆ANIME", "ファミリーパーティー": "POPS＆ANIME", "Tachyon": "POPS＆ANIME", "みかんのうた": "POPS＆ANIME", "ココロオドル": "POPS＆ANIME", "ギリギリ最強あいまいみー！": "POPS＆ANIME", "回レ！雪月花": "POPS＆ANIME", "ホシトハナ": "POPS＆ANIME", "SAVIOR OF SONG": "POPS＆ANIME", "恋のヒメヒメぺったんこ": "POPS＆ANIME", "LOVEドッきゅん♥": "POPS＆ANIME", "リライト": "POPS＆ANIME", "カルマ": "POPS＆ANIME", "ChaosBlue": "POPS＆ANIME", "推活天使ビビアンちゃん (feat.マスタード＆ビートまりお)": "POPS＆ANIME", "ワールドイズマイン CPK! Remix (Anime ver.)": "POPS＆ANIME", "INTJINTPENTJENTPINFJENFJINFPENFP / ISTJISFJESTJESFJESTPISTPISFPESFP": "POPS＆ANIME", "未完成人": "POPS＆ANIME", "アンダーキッズ": "POPS＆ANIME", "冬のこもりうた": "POPS＆ANIME", "ビックカメラのテーマソング": "POPS＆ANIME", "異世界かるてっと": "POPS＆ANIME", "町かどタンジェント": "POPS＆ANIME", "秒針を噛む": "POPS＆ANIME", "オトモダチフィルム": "POPS＆ANIME", "veil": "POPS＆ANIME", "目覚めRETURNER": "POPS＆ANIME", "愛のシュプリーム！": "POPS＆ANIME", "インフェルノ": "POPS＆ANIME", "夜に駆ける": "POPS＆ANIME", "オントロジー": "POPS＆ANIME", "Photon Melodies": "POPS＆ANIME", "吾輩よ猫であれ": "POPS＆ANIME", "くらべられっ子": "POPS＆ANIME", "アマカミサマ": "POPS＆ANIME", "紅蓮華": "POPS＆ANIME", "なだめスかし Negotiation（TVsize）": "POPS＆ANIME", "残響散歌": "POPS＆ANIME", "POPPY PAPPY DAY": "POPS＆ANIME", "NOISY LOVE POWER☆": "POPS＆ANIME", "only my railgun": "POPS＆ANIME", "ふ・れ・ん・ど・し・た・い": "POPS＆ANIME", "秘密の扉から會いに來て": "POPS＆ANIME", "秘密の扉から会いに来て": "POPS＆ANIME", "サブリナ": "POPS＆ANIME", "甲賀忍法帖": "POPS＆ANIME", "SUSHI食べたい feat.ソイソース": "POPS＆ANIME", "Daydream café": "POPS＆ANIME", "にめんせい☆ウラオモテライフ！": "POPS＆ANIME", "fantastic dreamer": "POPS＆ANIME", "あ・え・い・う・え・お・あお!!": "POPS＆ANIME", "Scatman (Ski Ba Bop Ba Dop Bop)": "POPS＆ANIME", "PERFECT HUMAN": "POPS＆ANIME", "ようかい体操第一": "POPS＆ANIME", "ヘタリアン☆ジェット": "POPS＆ANIME", "恋愛サーキュレーション": "POPS＆ANIME", "創聖のアクエリオン": "POPS＆ANIME", "story": "POPS＆ANIME", "剣を抜け！GCCX MAX": "POPS＆ANIME", "Burn My Soul": "POPS＆ANIME", "connect": "POPS＆ANIME", "reincarnation": "POPS＆ANIME", "Ievan Polkka": "POPS＆ANIME", "Los! Los! Los!": "POPS＆ANIME", "7 Girls War": "POPS＆ANIME", "アゲアゲアゲイン": "niconico＆VOCALOID™", "SPiCa": "niconico＆VOCALOID™", "Sweet Devil": "niconico＆VOCALOID™", "ココロ": "niconico＆VOCALOID™", "すろぉもぉしょん": "niconico＆VOCALOID™", "LOL -lots of laugh-": "niconico＆VOCALOID™", "クローバー♣クラブ": "niconico＆VOCALOID™", "どういうことなの！？": "niconico＆VOCALOID™", "おじゃま蟲": "niconico＆VOCALOID™", "おじゃま虫": "niconico＆VOCALOID™", "妄想稅": "niconico＆VOCALOID™", "妄想税": "niconico＆VOCALOID™", "二息歩行": "niconico＆VOCALOID™", "えれくとりっく・えんじぇぅ": "niconico＆VOCALOID™", "右肩の蝶": "niconico＆VOCALOID™", "ヒビカセ": "niconico＆VOCALOID™", "Hibikase": "niconico＆VOCALOID™", "炉心融解": "niconico＆VOCALOID™", "名探偵連続殺人事件": "niconico＆VOCALOID™", "絵の上手かった友達": "niconico＆VOCALOID™", "galaxias!": "niconico＆VOCALOID™", "三不粘をエロい目で見るな": "niconico＆VOCALOID™", "終わってる料理番組": "niconico＆VOCALOID™", "愛言葉V": "niconico＆VOCALOID™", "チェリーポップ": "niconico＆VOCALOID™", "ROKI": "niconico＆VOCALOID™", "片想いサンバ": "niconico＆VOCALOID™", "むかしむかしのきょうのぼく": "niconico＆VOCALOID™", "しんでしまうとはなさけない！": "niconico＆VOCALOID™", "Double Lariat": "niconico＆VOCALOID™", "The Lamentations of the Lost Ones": "niconico＆VOCALOID™", "Mr. Wonderland": "niconico＆VOCALOID™", "ミラクルペイント": "niconico＆VOCALOID™", "フキゲンワルツ": "niconico＆VOCALOID™", "サウンド": "niconico＆VOCALOID™", "ブリキノダンス": "niconico＆VOCALOID™", "このふざけた素晴らしき世界は、僕の為にある": "niconico＆VOCALOID™", "This Messed-Up Wonderful World Exists For Me": "niconico＆VOCALOID™", "金の聖夜霜雪に朽ちて": "niconico＆VOCALOID™", "ちがう!!!": "niconico＆VOCALOID™", "モニタリング (Best Friend Remix)": "niconico＆VOCALOID™", "Magical Sound Shower": "niconico＆VOCALOID™", "ひみつをちょーだい": "niconico＆VOCALOID™", "夏にキスしていいですか？": "niconico＆VOCALOID™", "Our Fighting": "GAME＆VARIETY", "THE IDOLM@STER 2nd-mix": "GAME＆VARIETY", "The world is all one!!": "GAME＆VARIETY", "GO MY WAY!!": "GAME＆VARIETY", "さんさーら！": "GAME＆VARIETY", "Lost Princess": "GAME＆VARIETY", "キミとボクのミライ": "GAME＆VARIETY", "specialist(“Never More”ver.)": "GAME＆VARIETY", "specialist (“Never More” ver.)": "GAME＆VARIETY", "Time To Make History(AKIRA YAMAOKA Remix)": "GAME＆VARIETY", "Pursuing My True Self": "GAME＆VARIETY", "Signs Of Love": "GAME＆VARIETY", "Signs Of Love(“Never More”ver.)": "GAME＆VARIETY", "Signs Of Love (“Never More” ver.)": "GAME＆VARIETY", "CALL HEAVEN!!": "GAME＆VARIETY", "All Over Again": "GAME＆VARIETY", "テリトリーバトル": "オンゲキ＆CHUNITHM", "メッちゅう殴打": "オンゲキ＆CHUNITHM", "ふらふらふら、": "maimai"};
+Object.keys(alias).forEach(function(k){SONG_ALIAS[songNormKey(k)]=alias[k]});
+Object.keys(fb).forEach(function(k){FALLBACK_CAT[songNormKey(k)]=fb[k]})})();
+var PREFIX_CAT={"p&a":"POPS＆ANIME",nico:"niconico＆VOCALOID™","東方":"東方Project","g&v":"GAME＆VARIETY",maimai:"maimai",mai:"maimai","o&c":"オンゲキ＆CHUNITHM","o&j":"maimai","オンゲキ":"オンゲキ＆CHUNITHM",chunithm:"オンゲキ＆CHUNITHM","宴会場":"宴会場"};
+function cleanSongName(x){var pre=null,m=x.trim().match(/^\[([^\]]*)\]\s*/);
+if(m){pre=m[1].trim().toLowerCase();x=x.trim().slice(m[0].length)}
+x=x.replace(/\(Re譜除外\)$/,"").trim().replace(/[（(](DX|STD|ST)[）)]$/,"").trim()
+.replace(/\s*\/\s*\*.*$/,"").trim().replace(/\/$/,"").trim();
+return{pre:pre,name:x}}
+function resolveSongCat(name){var c=cleanSongName(name),cands=[c.name,c.name.replace(/、$/,"").trim()];
+for(var i=0;i<cands.length;i++){var cand=cands[i];if(catBySong[cand])return catBySong[cand];
+var k=songNormKey(cand);
+if(normCatBySong[k])return normCatBySong[k];
+if(SONG_ALIAS[k]&&catBySong[SONG_ALIAS[k]])return catBySong[SONG_ALIAS[k]];
+if(FALLBACK_CAT[k])return FALLBACK_CAT[k]}
+return c.pre&&PREFIX_CAT[c.pre]?PREFIX_CAT[c.pre]:""}
+var GROUP_FIELD=/^[『「]([^』」]+)[』」]\s*(?:樂曲|楽曲)?\s*[（(](.+)[）)]\s*(?:三曲|二曲|兩曲|四曲)?$/;
+function splitSongField(f){return f.split(/\s*\/\s*\/\s*|\s*\/\s*(?=\[)|、\s*\/\s*|／|、/)
+.map(function(x){return x.trim()}).filter(Boolean)}
+function isMedleyTitle(song,condition){
+if(isMedley(song,condition))return true;
+if(GROUP_FIELD.test(song.trim()))return true;
+if(resolveSongCat(song))return false;
+var parts=splitSongField(song);
+if(parts.length>=2&&parts.every(function(x){return resolveSongCat(x)}))return true;
+parts=song.split(/\s+\/\s+/).map(function(x){return x.trim()}).filter(Boolean);
+return parts.length>=2&&parts.every(function(x){return resolveSongCat(x)})}
+function categoryOfField(f,condition){
+if(isMedleyTitle(f,condition))return"組曲";
+var c=resolveSongCat(f);if(c)return c;
+var parts=splitSongField(f).concat(f.split(/\s+\/\s+/));
+for(var i=0;i<parts.length;i++){c=resolveSongCat(parts[i]);if(c)return c}
+return""}
+var GENERIC_SONG={"100%SYNC":1,"多人PLAY":1,"任譜面":1,"SET 夥伴「ずんだもん」":1};
 if(s.obtainable&&(s.filter==="gold"||((s.filter==="all"||s.filter==="song")&&q))){
 var dx={};SCORES.forEach(function(r){if(r.chart!=="DX"||DIFFS.indexOf(r.difficulty)<0)return;(dx[r.song]=dx[r.song]||[]).push(r)});
 Object.keys(dx).forEach(function(song){var rs=dx[song],artist=artistOf(song);
 if(q&&!keywordHit(song,q)&&!keywordHit(artist,q)&&!keywordHit(aliasesOf(song),q))return;
 var ap=rs.filter(isAP).length,ownedGold=ownedTitle("4",song);
 var goldGot=ownedGold==null?(rs.length>0&&ap===rs.length):ownedGold;
-items.push({song:song,artist:artist,category:rs[0]?rs[0].category:"",condition:"DX 譜面全難易度（BASIC～MASTER）AP（不含 Re:MASTER、STD 譜）",title:song,rarity:"4",section:"樂曲金稱號",kind:"gold",
+items.push({song:song,artist:artist,category:rs[0]?rs[0].category:"",version:versionKeyOf(rs[0]?rs[0].version:""),condition:"DX 譜面全難易度（BASIC～MASTER）AP（不含 Re:MASTER、STD 譜）",title:song,rarity:"4",section:"樂曲金稱號",kind:"gold",
 progress:"AP "+ap+"/"+rs.length+(goldGot?" · 已達成":""),apDone:ap,apTotal:rs.length,jpOnly:false,deleted:false,
 obtained:goldGot,levels:levelsOfField(song),aliases:aliasesOf(song),generic:false,constantInfo:allConsts(song,false,true)})})}
 if(s.filter!=="gold"){DATA.titles.forEach(function(a){
 if(a[0]==="(曲名)"||a[0]==="（曲名）")return;
 if(cleanWiki(a[2])==="（旅伴名）???")return;
 var song=cleanWiki(a[0]),condition=cleanWiki(a[1]),title=cleanWiki(a[2]),section=a[4]||"";
-var kind=song?"song":"other";
+var kind=song&&!GENERIC_SONG[song]?"song":"other";
 if(s.filter==="song"&&kind!=="song")return;
 if(s.filter==="other"&&kind!=="other")return;
 var artist=song?artistsOf(song):"";
@@ -993,7 +1051,7 @@ var deleted=(song?inSetField(DELETED_SONGS,song):false)||flags.deleted||!!DELETE
 var visible=deleted?s.deleted:jpOnly?s.jp:s.obtainable;
 if(!visible)return;
 var owned=ownedTitle(a[3],title);
-items.push({song:song,artist:artist,category:song?categoryOfField(song):"",condition:condition,title:title,rarity:a[3]||"",section:section,kind:kind,
+items.push({song:song,artist:artist,category:kind==="song"?categoryOfField(song,condition):"",condition:condition,title:title,rarity:a[3]||"",section:section,kind:kind,
 progress:"",apDone:0,apTotal:0,jpOnly:jpOnly,deleted:deleted,
 obtained:owned==null?(song?obtainedTitle(song,condition):false):owned,
 levels:song?levelsOfField(song):[],aliases:song?aliasesOfField(song):"",
@@ -1002,12 +1060,14 @@ items.sort(function(a,b){function score(i){return q&&i.song.toLowerCase()===q?0:
 return{total:items.length,results:items.slice(0,2500)}}
 var RARITY={"1":["白","#e8e8e8"],"2":["銅","#e8b48a"],"3":["銀","#d7dee8"],"4":["金","#ffd160"],"5":["虹","#ffb3d9"]};
 function titlesView(){var s=state.tit,data=searchTitles(),list=data.results.slice();
+var effCat=s.cat;
+if(s.filter!=="song"&&effCat==="組曲")effCat="全部";
+if((s.filter==="song"||s.filter==="gold")&&effCat==="其他")effCat="全部";
 if(s.filter==="other"){if(s.otherCat!=="全部")list=list.filter(function(t){return otherCat(t.section,t.condition)===s.otherCat});
 list.sort(function(a,b){return OTHER_CATS.indexOf(otherCat(a.section,a.condition))-OTHER_CATS.indexOf(otherCat(b.section,b.condition))||a.title.localeCompare(b.title)})}
-else{var medleyMode=s.filter==="song"&&s.cat==="組曲";
-if(medleyMode)list=list.filter(function(t){return isMedley(t.song,t.condition)});
-else if(s.cat!=="全部"&&s.cat!=="組曲")list=list.filter(function(t){return catName(t.category)===s.cat});
-if(!medleyMode&&s.level!=="全部難度")list=list.filter(function(t){return t.levels.indexOf(s.level)>=0});
+else{if(effCat!=="全部")list=list.filter(function(t){return catName(t.category)===effCat});
+if(s.filter==="gold"&&s.ver!=="全部版本")list=list.filter(function(t){return t.version===s.ver});
+if(!(s.filter==="song"&&effCat==="組曲")&&s.level!=="全部難度")list=list.filter(function(t){return t.levels.indexOf(s.level)>=0});
 var effSort=s.filter==="gold"?s.sort:"category";
 list.sort(function(a,b){if(effSort==="song")return(a.song||a.title).localeCompare(b.song||b.title);
 if(effSort==="ap")return((b.apTotal?b.apDone/b.apTotal:-1)-(a.apTotal?a.apDone/a.apTotal:-1))||(a.song||a.title).localeCompare(b.song||b.title);
@@ -1016,10 +1076,10 @@ var filters=[["all","全部"],["song","樂曲特殊稱號"],["gold","樂曲金�
 function toggle(id,label,on){return'<button type="button" class="tgl" role="switch" aria-checked="'+on+'" aria-label="'+esc(label)+'" data-act="'+id+'"><span class="sw"></span>'+esc(label)+'</button>'}
 var shown=list.slice(0,500);
 var cards=shown.map(function(t,i){var rar=RARITY[t.rarity];
-function groupOf(x){return s.filter==="other"?otherCat(x.section,x.condition):s.filter==="song"&&s.cat==="組曲"?"組曲":catName(x.category)}
+function groupOf(x){return s.filter==="other"?otherCat(x.section,x.condition):catName(x.category)}
 var head="";
 if((s.filter!=="gold"||s.sort==="category")&&(i===0||groupOf(shown[i-1])!==groupOf(t)))
-head='<h3 class="cathead">'+chip(groupOf(t),s.filter==="other"?OTHER_CAT_COLOR[groupOf(t)]:groupOf(t)==="組曲"?"#f4b8d0":CAT_COLOR[t.category])
+head='<h3 class="cathead">'+chip(groupOf(t),s.filter==="other"?OTHER_CAT_COLOR[groupOf(t)]:CAT_COLOR[groupOf(t)])
 +'<span class="dim" style="font-size:12px;font-weight:700">'+list.filter(function(x){return groupOf(x)===groupOf(t)}).length+' 筆</span></h3>';
 var ma=matchedAliases(t.aliases,s.query);
 var sub=t.obtained?"#6b5510":"var(--dim)";
@@ -1035,7 +1095,7 @@ return head+'<article class="titlecard'+(t.obtained?" got":"")+tileCls()+'" styl
 +'<div style="margin-top:4px;font-size:14px;line-height:1.6">'+esc(conditionLabel(t.condition))+'</div>'
 +(t.constantInfo?'<div style="margin-top:2px;font-size:12px;font-weight:700;color:'+(t.obtained?"#7a5b00":"var(--accent2)")+'">'+esc(t.constantInfo)+'</div>':"")
 +'<div style="margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11px;color:'+sub+'">'
-+(t.category?chip(catName(t.category),CAT_COLOR[t.category]):"")
++(t.category?chip(catName(t.category),CAT_COLOR[catName(t.category)]):"")
 +(t.section?'<span>'+esc(t.section)+'</span>':"")
 +(t.progress?'<span style="font-weight:700;color:var(--accent)">你的進度 '+esc(t.progress)+'</span>':"")
 +'</div></article>'}).join("");
@@ -1051,8 +1111,10 @@ return'<h2 style="margin:0;font-size:20px;font-weight:900">稱號查詢</h2>'
 +'<div class="controls">'
 +(s.filter==="other"
 ?'<label>分類 <select aria-label="其他稱號分類篩選" data-in="tit-othercat">'+["全部"].concat(OTHER_CATS).map(function(c){return'<option value="'+esc(c)+'"'+(s.otherCat===c?" selected":"")+'>'+esc(c)+'</option>'}).join("")+'</select></label>'
-:catSelect("tit-cat",s.filter==="song"||s.cat!=="組曲"?s.cat:"全部",true,s.filter==="song")
-+(s.filter==="song"&&s.cat==="組曲"?"":levelSelect("tit-level",s.level)))
+:catSelect("tit-cat",effCat,s.filter==="all",s.filter==="song")
++(s.filter==="song"&&effCat==="組曲"?"":levelSelect("tit-level",s.level))
++(s.filter==="gold"?'<label>版本 <select aria-label="樂曲版本篩選" data-in="tit-ver"><option value="全部版本"'+(s.ver==="全部版本"?" selected":"")+'>全部版本</option>'
++goldVersions().map(function(v){return'<option value="'+esc(v.key)+'"'+(s.ver===v.key?" selected":"")+'>'+esc(versionName(v.key)+" · "+v.label)+'</option>'}).join("")+'</select></label>':""))
 +(s.filter==="gold"?'<label>排序： <select aria-label="稱號排序方式" data-in="tit-sort"><option value="category"'+(s.sort==="category"?" selected":"")+'>依分類</option><option value="song"'+(s.sort==="song"?" selected":"")+'>依曲名</option><option value="ap"'+(s.sort==="ap"?" selected":"")+'>依AP進度</option></select></label>':"")
 +'</div>'
 +(s.filter==="gold"&&!s.query.trim()?'<p class="card" style="margin-top:12px;font-size:14px;line-height:1.7">樂曲金稱號規則（wiki 稱號一覽 ALL PERFECT 段）：DX 譜面全難易度 AP（不含 Re 譜、STD 譜），可獲得與曲名同名的金稱號。下面依樂曲分類列出全部歌曲與你的 AP 進度，也可用曲名、曲師或別名搜尋。</p>':"")
@@ -1108,6 +1170,7 @@ else if(kind==="tit-cat")state.tit.cat=v;
 else if(kind==="tit-othercat")state.tit.otherCat=v;
 else if(kind==="tit-level")state.tit.level=v;
 else if(kind==="tit-sort")state.tit.sort=v;
+else if(kind==="tit-ver")state.tit.ver=v;
 var active=document.activeElement,selStart=null;
 if(active===el&&(el.type==="search"||el.type==="text")){try{selStart=el.selectionStart}catch(err){}}
 render();
