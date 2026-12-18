@@ -291,7 +291,7 @@ function plateFull(vk,plate,cls){var name=plateName(vk,plate);if(!name)return"";
 if(!src)return'<div role="img" aria-label="'+esc(name)+'名牌版" class="platecss'+(cls?" "+cls:"")+'">'+esc(name)+'</div>';
 return'<img referrerpolicy="no-referrer" src="'+src+'" alt="'+esc(name)+'名牌版" decoding="async" width="640" height="103" class="platefull'+(cls?" "+cls:"")+'">'}
 function versionName(k){if(k==="舞")return"舞進度";if(k==="宴会場")return"U·TA·GE";return k.length===1?k+"代":k}
-function homeTileName(k,plate){if(k==="舞"||k==="宴会場")return versionName(k);return plateName(k,plate)||versionName(k)}
+function homeTileName(k,plate){if(k==="宴会場")return versionName(k);return plateName(k,plate)||versionName(k)}
 function ratingFrame(r){if(r>=16000)return"虹（極）";if(r>=15000)return"虹";if(r>=14500)return"白金";if(r>=14000)return"金";if(r>=13000)return"銀";if(r>=12000)return"銅";if(r>=10000)return"紫";return""}
 function chip(text,color){if(!text)return'<span class="dim">—</span>';return'<span class="chip"'+(color?' style="background:'+color+'"':"")+'>'+esc(text)+'</span>'}
 function bar(label,done,total,color,dimmed){var pct=total?Math.round(done/total*1000)/10:0;
