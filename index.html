@@ -334,7 +334,7 @@ html[lang=en] .ach .val{letter-spacing:-.04em}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.21-4</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.21-5</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -1763,7 +1763,7 @@ return rows}
    Rank/FC/AP/Sync/DX ✦/DX %/定數/DX 分數）。合併的「腳本暫存」與分開的
    六個難度分頁欄序相同，共用同一套解析。 */
 function parseScoreRows(rows){
-if(!rows||rows.length<2)throw new Error("too few rows");
+if(!rows||!rows.length)throw new Error("too few rows");
 var header=rows[0].map(function(h){return String(h||"").trim()});
 function idx(names){for(var i=0;i<names.length;i++){var j=header.indexOf(names[i]);if(j>=0)return j}return -1}
 var col={song:idx(["歌曲","song"]),category:idx(["分類","category"]),version:idx(["版本","version"]),
@@ -1771,40 +1771,50 @@ chart:idx(["譜面","chart"]),difficulty:idx(["難度","difficulty"]),level:idx(
 achievement:idx(["達成率","achievement"]),rank:idx(["Rank","rank"]),fc:idx(["FC/AP","fc"]),
 sync:idx(["Sync","sync"]),dxStar:idx(["DX ✦","dxStar"]),constant:idx(["定數","constant"])};
 if(col.song<0||col.achievement<0||col.difficulty<0)throw new Error("header mismatch: "+header.join("/"));
-var out=rows.slice(1).filter(function(r){return r[col.song]&&r[col.song].trim()}).map(function(r){
+/* +♂ 被 Sheets 當公式寫成 #ERROR! 的列直接略過，不讓它擋下整表 */
+var out=rows.slice(1).filter(function(r){return r[col.song]&&r[col.song].trim()&&r[col.song].trim()!=="#ERROR!"}).map(function(r){
 function g(k){return col[k]>=0?(r[col[k]]||"").trim():""}
 return{song:g("song"),category:g("category"),version:g("version"),chart:g("chart"),difficulty:g("difficulty"),
 level:g("level"),achievement:num(g("achievement")),rank:g("rank"),fc:g("fc"),sync:g("sync"),
 constant:num(g("constant")),dxStar:g("dxStar")}});
-if(!out.length)throw new Error("no data rows");
 return out}
-/* 合併後完整性檢查：列數／有成績數／版本數／四難度列數不足視為抓取失敗，
-   讓呼叫端 fallback（難度分頁→腳本暫存→快照），不顯示殘缺資料。 */
+/* 合併時以曲名＋譜面＋難度對照內建目錄（快照），補上表裡沒填的
+   分類／版本／定數（只打過的譜面、分類版本定數留空的表也能讀）。 */
+var CATALOG_BY_CHART=null;
+function enrichScores(out){
+if(!CATALOG_BY_CHART){CATALOG_BY_CHART={};
+SNAPSHOT_SCORES.forEach(function(r){
+var k=normSongKey(r.song)+"|"+r.chart+"|"+r.difficulty;
+if(!(k in CATALOG_BY_CHART))CATALOG_BY_CHART[k]=r})}
+out.forEach(function(r){
+var c=CATALOG_BY_CHART[normSongKey(r.song)+"|"+r.chart+"|"+r.difficulty];
+if(!c)return;
+if(!r.category)r.category=c.category;
+if(!r.version)r.version=c.version;
+if(r.constant==null)r.constant=c.constant});
+return out}
+/* 驗證只擋讀錯分頁（表頭不符、難度與分頁名不符在解析端擋下）與整體
+   空資料；列數多寡不再設門檻，只打過少數譜面的人也讀得到。 */
 function validateScores(out){
-if(out.length<1000)throw new Error("too few data rows");
+if(!out.length)throw new Error("no data rows");
 var played=out.filter(function(r){return r.achievement!=null});
 var maxAch=played.reduce(function(m,r){return Math.max(m,r.achievement)},0);
 if(played.length&&maxAch<=2.1)played.forEach(function(r){r.achievement*=100});
-var vers={},diffs={};
-out.forEach(function(r){vers[r.version]=1;diffs[r.difficulty]=(diffs[r.difficulty]||0)+1});
-if(out.length<5500||played.length<1500||Object.keys(vers).length<20||
-["BASIC","ADVANCED","EXPERT","MASTER"].some(function(d){return (diffs[d]||0)<1000})){
-throw new Error("live data sanity check failed: "+out.length+" rows, "+played.length+" played")}
-return dedupeScores(out)}
+return dedupeScores(enrichScores(out))}
 function scoresFromRows(rows){
-if(!rows||rows.length<100)throw new Error("too few rows");
 return validateScores(parseScoreRows(rows))}
 /* 六個難度分頁合併：每頁的列難度必須與分頁名一致（分頁不存在時 gviz 可能
-   回傳其他分頁的資料，靠這點擋下）；任一頁讀不到、為空或難度不符就整體
-   失敗，fallback 讀合併的「腳本暫存」。 */
+   回傳其他分頁的資料，靠這點擋下讀錯分頁）；空的難度分頁（只有表頭）
+   直接接受，任一頁讀不到或難度不符才整體失敗，fallback 讀「腳本暫存」。 */
 var DIFF_TABS=["BASIC","ADVANCED","EXPERT","MASTER","Re:MASTER","UTAGE"];
 function scoresFromDiffTabs(tabRows){
 var merged=[];
 for(var i=0;i<DIFF_TABS.length;i++){
 var tab=DIFF_TABS[i];
 var rows=parseScoreRows(tabRows[i]);
+if(!rows.length)continue;
 var matched=rows.filter(function(r){return r.difficulty===tab});
-if(!matched.length||matched.length<rows.length*0.9)
+if(matched.length<rows.length*0.9)
 throw new Error("difficulty tab mismatch: "+tab+" "+matched.length+"/"+rows.length);
 merged=merged.concat(matched)}
 return validateScores(merged)}
@@ -1853,13 +1863,16 @@ dataRefreshPending=true;render()}
 function applyOwned(data){OWNED_TITLES=data;dataRefreshPending=true;render()}
 function rowsFromGviz(data){
 if(!data||data.status!=="ok"||!data.table||!data.table.rows)throw new Error("gviz status");
-return data.table.rows.map(function(r){
+/* headers=1 時表頭列被 gviz 收進 cols label（數字欄的標題如等級／達成率
+   也在這裡），rows 不含表頭，補回第一列讓解析端以表頭名稱對欄。 */
+var header=(data.table.cols||[]).map(function(c){return c&&c.label?String(c.label):""});
+return [header].concat(data.table.rows.map(function(r){
 return (r.c||[]).map(function(cell){
 if(cell==null)return "";
 var v=cell.f!=null?cell.f:cell.v;
-return v==null?"":String(v)})})}
+return v==null?"":String(v)})}))}
 function fetchSheetRows(name){
-var sheet="&headers=0&sheet="+encodeURIComponent(name);
+var sheet="&headers=1&sheet="+encodeURIComponent(name);
 function fetchCsv(){
 var url=base+"?tqx=out:csv"+sheet+"&_="+Date.now();
 var opts={cache:"no-store",mode:"cors",credentials:"omit",referrerPolicy:"no-referrer"};
@@ -1893,8 +1906,8 @@ return fetchSheetRows(name).then(function(rows){apply(parse(rows))})}
 var syncPending=false;
 function loadLive(){
 if(syncPending)return;syncPending=true;SYNC_STATE.pending=true;setSyncStatus("syncing");
-/* 成績優先讀六個難度分頁合併；任一頁讀不到或為空，fallback 讀合併的
-   「腳本暫存」；再失敗才回到快照。 */
+/* 成績優先讀六個難度分頁合併（空分頁接受）；任一頁讀不到或讀錯分頁，
+   fallback 讀合併的「腳本暫存」；再失敗才回到快照。 */
 var scoresDone=Promise.all(DIFF_TABS.map(function(name){return fetchSheetRows(name)}))
 .then(function(tabRows){applyLive(scoresFromDiffTabs(tabRows),"diff")})
 .catch(function(){return fetchSheet("腳本暫存",scoresFromRows,function(rows){applyLive(rows,"merged")})})
