@@ -334,7 +334,7 @@ html[lang=en] .ach .val{letter-spacing:-.04em}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.22-3</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.22-4</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -420,12 +420,130 @@ var VERSIONS=[
 var NEW_VERSIONS={"CiRCLE":1,"CiRCLE PLUS":1};
 var DIFFS=["BASIC","ADVANCED","EXPERT","MASTER"];
 function versionRows(v){return SCORES.filter(function(r){return v.versions.indexOf(r.version)>=0&&DIFFS.indexOf(r.difficulty)>=0&&!(v.key==="真"&&r.song==="ジングルベル")})}
-/* 舞進度（舞牌）＝FiNALE 以前 STD 譜全曲 BASIC～MASTER，加上 maimai DX 以前
-   就存在的 Re:MASTER（舊框既有白譜 62 首，含 39／妄想感傷代償連盟／ヒバナ）。
-   DX 譜與 DX 時代追加的白譜都不算；復活曲前前前世不計入舞牌。 */
+/* 舞進度（舞牌）對象以 DXRating 舞神國際版清單為準逐首核對
+   （https://dxrating.net/zh-hant/plates/mai-shin?region=intl）：
+   maimai～FiNALE 共 532 首 STD 譜 BASIC～MASTER，加上 maimai DX 以前
+   就存在的 Re:MASTER 62 首（含 39／妄想感傷代償連盟／ヒバナ），共 2190 張。
+   DX 譜與 DX 時代追加的白譜不算；不在清單內的（如復活曲前前前世、
+   國際版清單沒有的ダブルラリアット）一律排除，MAI_SONGS 即該 532 首白名單
+   （曲名已正規化、後綴版本；同名 Link 以版本區分 maimai PLUS／ORANGE 兩首）。 */
 var MAI_VERSIONS={"maimai":1,"maimai PLUS":1,"GreeN":1,"GreeN PLUS":1,"ORANGE":1,"ORANGE PLUS":1,"PiNK":1,"PiNK PLUS":1,"MURASAKi":1,"MURASAKi PLUS":1,"MiLK":1,"MiLK PLUS":1,"FiNALE":1};
 var MAI_REM={};["PANDORA PARADOXXX","QZKago Requiem","Schwarzschild","the EmpErroR","Alea jacta est!","Garakuta Doll Play","In Chaos","雷切-RAIKIRI-","ガラテアの螺旋","Fragrance","AMAZING MIGHTYYYY!!!!","FFT","ナイト・オブ・ナイツ","Panopticon","Beat Of Mind","ジングルベル","ロストワンの号哭","カゲロウデイズ","Sun Dance","患部で止まってすぐ溶ける～狂気の優曇華院","Burning Hearts ～炎のANGEL～","CYBER Sparks","立ち入り禁止","花と、雪と、ドラムンベース。","Crush On You","Danza zandA","インビジブル","最終鬼畜妹フランドール・S","緋色のDance","39","Blew Moon","Endless World","隠然","Bad Apple!! feat.nomico","Save This World νMIX","クレイジークレイジーダンサーズ","サドマミホリック","マトリョシカ","ロキ","ロミオとシンデレラ","ワールズエンド・ダンスホール","結ンデ開イテ羅刹ト骸","Rooftop Run: Act1","Tell Your World","ってゐ！ ～えいえんてゐVer～","はやくそれになりたい！","エピクロスの虹はもう見えない","ヒバナ","妄想感傷代償連盟","檄！帝国華撃団(改)","からくりピエロ","洗脳","ナイトメア☆パーティーナイト","City Escape: Act1","Future","Starlight Disco","いーあるふぁんくらぶ","だんだん早くなる","明星ロケット","若い力 -SEGA HARD GIRLS MIX-","Living Universe","ZIGG-ZAGG"].forEach(function(n){MAI_REM[n]=1});
-function maiRows(){return SCORES.filter(function(r){return r.chart==="STD"&&MAI_VERSIONS[r.version]&&r.song!=="前前前世"&&(DIFFS.indexOf(r.difficulty)>=0||(r.difficulty==="Re:MASTER"&&MAI_REM[r.song]))})}
+var MAI_SONGS={};[
+"ジングルベル|maimai","reachforthestars|maimai","jacky[remix]|maimai","urbancrusher[remix]|maimai","ウッーウッーウマウマ(ﾟ∀ﾟ)|maimai","天国と地獄|maimai",
+"炭★坑★節|maimai","ワールズエンド・ダンスホール|maimai","虹と太陽|maimai","catchthefuture|maimai","源平大戦絵巻テーマソング|maimai","cityescape:act1|maimai",
+"怪盗rのテーマ|maimai","ネコ日和。|maimai","baban!!－甘い罠－|maimai","beatofmind|maimai","inchaos|maimai","showtime|maimai",
+"きみのためなら死ねる|maimai","ハッピーシンセサイザ|maimai","colormyworld|maimai","comeagain|maimai","jelly|maimai","rooftoprun:act1|maimai",
+"truelovesong|maimai","オレンジの夏|maimai","パンダヒーロー|maimai","教えて!!魔法のlyric|maimai","マリアをはげませ|maimai","loveorlies|maimai",
+"loveyou|maimai","nightoffire|maimai","マトリョシカ|maimai","メグメグ☆ファイアーエンドレスナイト|maimai","メランコリック|maimai","ルカルカ★ナイトフィーバー|maimai",
+"crushonyou|maimai","sweets×sweets|maimai","zigg-zagg|maimai","sundance|maimai","future|maimai","檄！帝国華撃団(改)|maimai",
+"美しく燃える森|maimai","fragrance|maimai PLUS","nerverakes|maimai PLUS","likethewind[reborn]|maimai PLUS","dororoderoderoondororo|maimai PLUS","feelalive|maimai PLUS",
+"streak|maimai PLUS","turnaround|maimai PLUS","wegonnaparty|maimai PLUS","炎歌-ほむらうた-|maimai PLUS","腐れ外道とチョコレゐト|maimai PLUS","spaceharriermaintheme[reborn]|maimai PLUS",
+"おちゃめ機能|maimai PLUS","bad∞end∞night|maimai PLUS","acceleration|maimai PLUS","lionheart|maimai PLUS","spinmeharder|maimai PLUS","ya･da･yo[reborn]|maimai PLUS",
+"ソーラン☆節|maimai PLUS","air'sgravity|maimai PLUS","blackout|maimai PLUS","sprintrances|maimai PLUS","feelmyfire|maimai PLUS","nightfly|maimai PLUS",
+"泣き虫o'clock|maimai PLUS","超絶！superlative|maimai PLUS","采配の刻poweroforder|maimai PLUS","39|maimai PLUS","endlessworld|maimai PLUS","quartettheme[reborn]|maimai PLUS",
+"ぴぴぱぷぅ！|maimai PLUS","skyhigh[reborn]|maimai PLUS","ダンシング☆サムライ|maimai PLUS","ロミオとシンデレラ|maimai PLUS","地上の戦士|maimai PLUS","御旗のもとに|maimai PLUS",
+"naturalflow|maimai PLUS","ゴーゴー幽霊船|maimai PLUS","link|maimai PLUS","maimaiちゃんのテーマ|maimai PLUS","starlightdisco|maimai PLUS","sweetiex2|maimai PLUS",
+"tellyourworld|maimai PLUS","スイートマジック|maimai PLUS","犬日和。|maimai PLUS","デコボコ体操第二|maimai PLUS","system\"z\"|GreeN","garakutadollplay|GreeN",
+"脳漿炸裂ガール|GreeN","ウサテイ|GreeN","裏表ラバーズ|GreeN","beatofgettingentangled|GreeN","daddymulk-grooveremix-|GreeN","deathscythe|GreeN",
+"gethappy|GreeN","nyancatex|GreeN","ココロスキャンのうた|GreeN","トルコ行進曲-オワタ＼(^o^)／|GreeN","夜咄ディセイブ|GreeN","breakyou!!|GreeN",
+"l'épilogue|GreeN","みんなのマイマイマー|GreeN","記憶、記録|GreeN","blewmoon|GreeN","grip&breakdown!!|GreeN","konnanじゃないっ！|GreeN",
+"terminalstorm|GreeN","jumpin'jumpin'|GreeN","mysteriousdestiny|GreeN","savethisworldνmix|GreeN","セツナトリップ|GreeN","チルノのパーフェクトさんすう教室|GreeN",
+"ナイト・オブ・ナイツ|GreeN","ぽっぴっぽー|GreeN","円舞曲、君に|GreeN","天ノ弱|GreeN","放課後ストライド|GreeN","魔理沙は大変なものを盗んでいきました|GreeN",
+"awake|GreeN","lucia|GreeN","maiム・maiムfeat.週刊少年マガジン|GreeN","カゲロウデイズ|GreeN","ローリンガール|GreeN","全人類ノ非想天則|GreeN",
+"セガサターン起動音[h.][remix]|GreeN","＊ハロー、プラネット。|GreeN","pixelvoyage|GreeN","backyun!－悪い女－|GreeN","burninghearts~炎のangel~|GreeN","i♥|GreeN",
+"しゅわスパ大作戦☆|GreeN","モザイクロール|GreeN","弱虫モンブラン|GreeN","時空を超えて久しぶり！|GreeN","神室雪月花|GreeN","igniteinfinity|GreeN",
+"ridersofthelight|GreeN","badapple!!feat.nomico|GreeN","cosmictrain|GreeN","helpme,erinnnnnn!!(bandver.)|GreeN","いーあるふぁんくらぶ|GreeN","herdreamistobeafantasticsorceress|GreeN",
+"livinguniverse|GreeN","イアイア★ナイトオブデザイア|GreeN","mythos|GreeN PLUS","jack-the-ripper◆|GreeN PLUS","幻想のサテライト|GreeN PLUS","火炎地獄|GreeN PLUS",
+"outlaw'slullaby|GreeN PLUS","dragonlady|GreeN PLUS","電車で電車でopa!opa!opa!-gmtmashup-|GreeN PLUS","back2back|GreeN PLUS","lifefeelsgood|GreeN PLUS","magician'soperation|GreeN PLUS",
+"オパ!オパ!racer-gmtmashup-|GreeN PLUS","コトバ・カラフル|GreeN PLUS","患部で止まってすぐ溶ける~狂気の優曇華院|GreeN PLUS","リッジでリッジでgo!go!go!-gmtmashup-|GreeN PLUS","タカハせ！名人マン|GreeN PLUS","danzazanda|GreeN PLUS",
+"ridgeracersteps-gmtremix-|GreeN PLUS","sweetlittlesister|GreeN PLUS","windyhill-zone1|GreeN PLUS","ファンタジーゾーンopa-opa!-gmtremix-|GreeN PLUS","言ノ葉カルマ|GreeN PLUS","cycles|GreeN PLUS",
+"endless,sleeplessnight|GreeN PLUS","live&learn|GreeN PLUS","レッツゴー!陰陽師|GreeN PLUS","鼓動|GreeN PLUS","endoftwilight|GreeN PLUS","heartbeats|GreeN PLUS",
+"キズナの物語|GreeN PLUS","待チ人ハ来ズ。|GreeN PLUS","深海少女|GreeN PLUS","monochromerainbow|GreeN PLUS","お嫁にしなさいっ！|GreeN PLUS","brand-newjapanesque|GreeN PLUS",
+"神々の祈り|GreeN PLUS","m.s.s.planet|GreeN PLUS","からくりピエロ|GreeN PLUS","ぐるぐるwash！コインランドリー・ディスコ|GreeN PLUS","最速最高シャッターガール|GreeN PLUS","かせげ！ジャリンコヒーロー|GreeN PLUS",
+"林檎華憐歌|GreeN PLUS","電車で電車でgo!go!go!gc!-gmtremix-|GreeN PLUS","バラライカ|GreeN PLUS","ハロ／ハワユ|GreeN PLUS","エピクロスの虹はもう見えない|GreeN PLUS","yatta!|GreeN PLUS",
+"popstar|GreeN PLUS","シアワセうさぎ|GreeN PLUS","リリリリ★バーニングナイト|GreeN PLUS","vertex|ORANGE","fujinrumble|ORANGE","ignisdanse|ORANGE",
+"caliburne~storyofthelegendarysword~|ORANGE","きたさいたま2000|ORANGE","gotmoreraves？|ORANGE","b.b.k.k.b.k.k.|ORANGE","cosmicmagicshooter|ORANGE","flower|ORANGE",
+"scarsoffauna|ORANGE","oboro|ORANGE","ピーマンたべたら|ORANGE","dragoon|ORANGE","アンハッピーリフレイン|ORANGE","おこちゃま戦争|ORANGE",
+"緋色のdance|ORANGE","mirrorofmagic|ORANGE","planetdancer|ORANGE","おても☆yan|ORANGE","betterchoice|ORANGE","dreampainter|ORANGE",
+"onestepahead|ORANGE","不毛！|ORANGE","究極焼肉レストラン！お燐の地獄亭！|ORANGE","link|ORANGE","shakeit!|ORANGE","明星ロケット|ORANGE",
+"heartbeats|ORANGE","thegreatjourney|ORANGE","ガラテアの螺旋|ORANGE PLUS","axeria|ORANGE PLUS","oshamascramble!|ORANGE PLUS","aiolos|ORANGE PLUS",
+"最終鬼畜妹・一部声|ORANGE PLUS","d✪n'tst✪pr✪ckin'|ORANGE PLUS","lance|ORANGE PLUS","デッドレッドガールズ|ORANGE PLUS","六兆年と一夜物語|ORANGE PLUS","l9|ORANGE PLUS",
+"どうしてこうなった|ORANGE PLUS","赤心性：カマトト荒療治|ORANGE PLUS","ロストワンの号哭|ORANGE PLUS","changeourmirai！|ORANGE PLUS","ウミユリ海底譚|ORANGE PLUS","キャプテン・ムラサのケツアンカー|ORANGE PLUS",
+"四次元跳躍機関|ORANGE PLUS","ストリーミングハート|ORANGE PLUS","東方スイーツ！~鬼畜姉妹と受難メイド~|ORANGE PLUS","ケロ⑨destiny|ORANGE PLUS","響縁|ORANGE PLUS","welcometomaimai!!withマイマイマー|ORANGE PLUS",
+"悪戯|ORANGE PLUS","若い力-segahardgirlsmix-|ORANGE PLUS","yetanother\"drizzlyrain\"|ORANGE PLUS","ってゐ！~えいえんてゐver~|ORANGE PLUS","ナミダと流星|ORANGE PLUS","みくみくにしてあげる♪|ORANGE PLUS",
+"gloriouscrown|PiNK","7thsense|PiNK","gemini-m-|PiNK","初音ミクの消失|PiNK","少女幻葬戦慄曲~necrofantasia|PiNK","閃鋼のブリューナク|PiNK",
+"revivetherave|PiNK","スリップフリップ|PiNK","厨病激発ボーイ|PiNK","頓珍漢の宴|PiNK","afterburner|PiNK","party4u\"holynitemix\"|PiNK",
+"feelthebeats|PiNK","ありふれたせかいせいふく|PiNK","gardenofthedragon|PiNK","アージェントシンメトリー|PiNK","+♂|PiNK","物凄い勢いでけーねが物凄いうた|PiNK",
+"蒼空に舞え、墨染の桜|PiNK","jimangshot|PiNK","オモイヨシノ|PiNK","幾四音-ixion-|PiNK","東方妖々夢~themaximummovingabout~|PiNK","橙の幻想郷音頭|PiNK",
+"himitsuスパーク|PiNK","yu-mu|PiNK","フラグメンツ-t.v.maimaiedit-|PiNK","イノコリ先生|PiNK","言ノ葉遊戯|PiNK","囲い無き世は一期の月影|PiNK",
+"ラブリー☆えんじぇる!!|PiNK","願いを呼ぶ季節|PiNK","counselor|PiNK","りばーぶ|PiNK","amazingmightyyyy!!!!|PiNK PLUS","prophesyone|PiNK PLUS",
+"citrusmonster|PiNK PLUS","contrapasso-paradiso-|PiNK PLUS","metatron|PiNK PLUS","jumblerumble|PiNK PLUS","nitrousfury|PiNK PLUS","hyperactive|PiNK PLUS",
+"infantoonfantasy|PiNK PLUS","儚きもの人間|PiNK PLUS","高気圧ねこロック|PiNK PLUS","エテルニタス・ルドロジー|PiNK PLUS","無敵weareone!!|PiNK PLUS","木彫り鯰と右肩ゾンビ|PiNK PLUS",
+"echo|PiNK PLUS","noroutine|PiNK PLUS","ハート・ビート|PiNK PLUS","パーフェクト生命|PiNK PLUS","brilliantbetter|PiNK PLUS","セハガガガンバッちゃう！！|PiNK PLUS",
+"ひれ伏せ愚民どもっ！|PiNK PLUS","やめろ！聴くな！|PiNK PLUS","connectingwithyou|PiNK PLUS","月に叢雲華に風|PiNK PLUS","barbedeye|PiNK PLUS","invitation|PiNK PLUS",
+"キミノヨゾラ哨戒班|PiNK PLUS","fake!fake!|PiNK PLUS","handinhand|PiNK PLUS","終わりなき物語|PiNK PLUS","洗脳|PiNK PLUS","恋愛裁判|PiNK PLUS",
+"東京リアルワールド|PiNK PLUS","ourwrenally|MURASAKi","ねぇ、壊れタ人形ハ何処へ棄テらレるノ？|MURASAKi","panopticon|MURASAKi","hera|MURASAKi","conflict|MURASAKi",
+"lividi|MURASAKi","thewheeltotheright|MURASAKi","分からない|MURASAKi","夜明けまであと３秒|MURASAKi","天火明命|MURASAKi","sakurafubuki|MURASAKi",
+"screamout!-maimaisonicwasheredit-|MURASAKi","四月の雨|MURASAKi","detaramerock&rolltheory|MURASAKi","lastbrave~gotozero|MURASAKi","selector|MURASAKi","吉原ラメント|MURASAKi",
+"stairwaytogeneration|MURASAKi","いっしそう電☆舞舞神拳！|MURASAKi","すーぱーぬこになりたい|MURASAKi","ネトゲ廃人シュプレヒコール|MURASAKi","空威張りビヘイビア|MURASAKi","goodmen|MURASAKi",
+"imitation:loudlounge|MURASAKi","phantasmbrigade|MURASAKi","tabootearsyouup|MURASAKi","私の中の幻想的世界観及びその顕現を想起させたある現実での出来事に関する一考察|MURASAKi","clubibukiinbreakall|MURASAKi","チュルリラ・チュルリラ・ダッダッダ！|MURASAKi",
+"幽闇に目醒めしは|MURASAKi","生きてるおばけは生きている|MURASAKi","ゴーストルール|MURASAKi","ドキドキdream!!!|MURASAKi","stargazer|MURASAKi","starlightvision|MURASAKi",
+"きらっせ☆ウッド村ファーム|MURASAKi","その群青が愛しかったようだった|MURASAKi","フォルテシモbell|MURASAKi","ポップミュージックは僕のもの|MURASAKi","色は匂へど散りぬるを|MURASAKi","だんだん早くなる|MURASAKi",
+"踊れオーケストラ|MURASAKi","moonofnoon|MURASAKi PLUS","calamityfortune|MURASAKi PLUS","maxi|MURASAKi PLUS","ultranova|MURASAKi PLUS","人里に下ったアタイがいつの間にか社畜になっていた件|MURASAKi PLUS",
+"幸せになれる隠しコマンドがあるらしい|MURASAKi PLUS","goback2yourrave|MURASAKi PLUS","kingisback!!|MURASAKi PLUS","デスパレイト|MURASAKi PLUS","リンカーネイション|MURASAKi PLUS","オーディエンスを沸かす程度の能力feat.タイツォン|MURASAKi PLUS",
+"光線チューニング|MURASAKi PLUS","夢花火|MURASAKi PLUS","猛進ソリストライフ！|MURASAKi PLUS","相思創愛|MURASAKi PLUS","kisscandyflavor|MURASAKi PLUS","limitbreak|MURASAKi PLUS",
+"チルノのパーフェクトさんすう教室⑨周年バージョン|MURASAKi PLUS","バッド・ダンス・ホール|MURASAKi PLUS","心象蜃気楼|MURASAKi PLUS","曖昧mind|MURASAKi PLUS","白ゆき|MURASAKi PLUS","真・ハンサム体操でズンドコホイ|MURASAKi PLUS",
+"arrow|MURASAKi PLUS","mydearestsong|MURASAKi PLUS","ユビキリ|MURASAKi PLUS","天国と地獄-言ノ葉リンネ-|MURASAKi PLUS","妖精村の月誕祭~lunateelf|MURASAKi PLUS","日本の米は世界一|MURASAKi PLUS",
+"オトヒメモリー☆ウタゲーション|MURASAKi PLUS","ヘルシーエンド|MURASAKi PLUS","宿題が終わらないっ！|MURASAKi PLUS","エイリアンエイリアン|MURASAKi PLUS","フラジール|MURASAKi PLUS","華鳥風月|MURASAKi PLUS",
+"ないせんのうた|MURASAKi PLUS","starlightdancefloor|MURASAKi PLUS","get!!夢&dream|MURASAKi PLUS","ラブチーノ|MURASAKi PLUS","excalibur~revivedresolution~|MiLK","credits|MiLK",
+"エンドマークに希望と涙を添えて|MiLK","麒麟|MiLK","justified|MiLK","もうみんなしねばいいのに|MiLK","maremaris|MiLK","candytallwoman|MiLK",
+"dolljudgment|MiLK","milk|MiLK","人生リセットボタン|MiLK","拝啓ドッペルゲンガー|MiLK","reviverオルタンシア・サーガ-蒼の騎士団-オリジナルver.|MiLK","疾走あんさんぶる|MiLK",
+"ドーナツホール|MiLK","ナンセンス文学|MiLK","signature|MiLK","咲キ誇レ常世ノ華|MiLK","spicyswingystyle|MiLK","still|MiLK",
+"ドクハク|MiLK","猫祭り|MiLK","magicalflavor|MiLK","spillovercolors|MiLK","アウターサイエンス|MiLK","アンノウン・マザーグース|MiLK",
+"ダンスロボットダンス|MiLK","砂の惑星feat.hatsunemiku|MiLK","bangbabangbang!!!|MiLK","共感覚おばけ|MiLK","trust|MiLK","キレキャリオン|MiLK",
+"しねばいいのに|MiLK","kindaway|MiLK","シャルル|MiLK","天狗の落とし文feat.ｙｔｒ|MiLK","アルカリレットウセイ|MiLK","ミラクル・ショッピング|MiLK",
+"warning×warning×warning|MiLK","バレリーコ|MiLK","フリィダムロリィタ|MiLK","永遠のメロディ|MiLK","泡沫、哀のまほろば|MiLK","tictacdreamin'|MiLK",
+"larva|MiLK PLUS","silentblue|MiLK PLUS","怒槌|MiLK PLUS","初音ミクの激唱|MiLK PLUS","worldvanquisher|MiLK PLUS","xevel|MiLK PLUS",
+"花と、雪と、ドラムンベース。|MiLK PLUS","freedomdive(tpzovercuteremix)|MiLK PLUS","ragnarok|MiLK PLUS","energysynergymatrix|MiLK PLUS","keephopping|MiLK PLUS","ultrab+k|MiLK PLUS",
+"wegonnajourney|MiLK PLUS","アマノジャクリバースfeat.ｙｔｒ|MiLK PLUS","myfirstphone|MiLK PLUS","rodeomachine|MiLK PLUS","にじよめちゃん体操第一億|MiLK PLUS","なるとなぎのパーフェクトロックンロール教室|MiLK PLUS",
+"進め！イッスン軍団-rebellionofthedwarfs-|MiLK PLUS","進捗どうですか？|MiLK PLUS","brainpower|MiLK PLUS","festivalight|MiLK PLUS","このピアノでお前を8759632145回ぶん殴る|MiLK PLUS","seyana.~何でも言うことを聞いてくれるアカネチャン~|MiLK PLUS",
+"あねぺったん|MiLK PLUS","ジンギスカン|MiLK PLUS","フィクサー|MiLK PLUS","fistbump|MiLK PLUS","let'sgoaway|MiLK PLUS","loveeast|MiLK PLUS",
+"sessionhigh⤴|MiLK PLUS","おねがいダーリン|MiLK PLUS","conquistaciela|MiLK PLUS","helpme,あーりん！|MiLK PLUS","infiniteworld|MiLK PLUS","cybersparks|MiLK PLUS",
+"サドマミホリック|MiLK PLUS","みんなの|MiLK PLUS","彗星ハネムーン|MiLK PLUS","インビジブル|MiLK PLUS","はやくそれになりたい！|MiLK PLUS","妄想感傷代償連盟|MiLK PLUS",
+"pandoraparadoxxx|FiNALE","qzkagorequiem|FiNALE","theemperror|FiNALE","endtime|FiNALE","tiamat:fminor|FiNALE","雷切-raikiri-|FiNALE",
+"aleajactaest!|FiNALE","極圏|FiNALE","schwarzschild|FiNALE","b.m.s.|FiNALE","scarletlance|FiNALE","fft|FiNALE",
+"魔法少女になるしかねぇ|FiNALE","goodbye,mr.jack|FiNALE","セイクリッドルイン|FiNALE","imperishablenight2006(2016refine)|FiNALE","ネクロファンタジア~arr.demetori|FiNALE","奏者はただ背中と提琴で語るのみ|FiNALE",
+"altale|FiNALE","kattobikeikyurider|FiNALE","終点|FiNALE","-outsider:requiem-|FiNALE","evergreen|FiNALE","秘神マターラfeat.魂音泉|FiNALE",
+"believetherainbow|FiNALE","whitetravelinggirl|FiNALE","敗北の少年|FiNALE","l4ts:2018(feat.あひる&kta)|FiNALE","不思議の国のクリスマス|FiNALE","moneymoney|FiNALE",
+"ラブって♡ジュエリー♪えんじぇる☆ブレイク！！|FiNALE","enjoypolis|FiNALE","ネ！コ！|FiNALE","イロトリドリのメロディ|FiNALE","命ばっかり|FiNALE","ロールプレイングゲーム|FiNALE",
+"truemyheart-lovablemix-|FiNALE","world'sendumbrella|FiNALE","隠然|FiNALE","最終鬼畜妹フランドール・s|FiNALE","立ち入り禁止|FiNALE","ヒバナ|FiNALE",
+"結ンデ開イテ羅刹ト骸|FiNALE","ナイトメア☆パーティーナイト|FiNALE","ロキ|FiNALE","クレイジークレイジーダンサーズ|FiNALE"
+].forEach(function(n){MAI_SONGS[n]=1});
+/* 成績表曲名與 DXRating 寫法不同／重複的兩首，統一成表內寫法再對白名單：
+   みくみく…表內短名（未打列）與長名（已打 EXPERT／MASTER）是同一首，
+   合併後同難度留成績較好的一列；秘神マターラ表內為短名。 */
+var MAI_NAME={"みくみくにしてあげる♪【してやんよ】":"みくみくにしてあげる♪","【東方ニコカラ】秘神マターラ feat.魂音泉【IOSYS】":"秘神マターラ feat.魂音泉"};
+function maiRows(){var seen={},out=[];
+function rank(r){var fc={"AP+":5,AP:4,"FC+":3,FC:2}[r.fc]||0;
+var sy={"FSD+":5,FSD:4,"FS+":3,FS:2,SYNC:1}[r.sync]||0;
+return (r.achievement==null?-1:r.achievement)*100+fc*10+sy}
+SCORES.forEach(function(r){
+if(r.chart!=="STD"||!MAI_VERSIONS[r.version])return;
+if(!(DIFFS.indexOf(r.difficulty)>=0||(r.difficulty==="Re:MASTER"&&MAI_REM[r.song])))return;
+var song=MAI_NAME[r.song]||r.song;
+if(!MAI_SONGS[normSongKey(song)+"|"+r.version])return;
+var row=song===r.song?r:Object.assign({},r,{song:song});
+var k=normSongKey(song)+"|"+r.version+"|"+r.difficulty;
+if(k in seen){if(rank(row)>rank(out[seen[k]]))out[seen[k]]=row}
+else{seen[k]=out.length;out.push(row)}});
+/* ジングルベル STD 的 BASIC／ADVANCED／EXPERT 在成績表裡沒有列
+   （只有 MASTER／Re:MASTER），依 DXRating 清單補未打列，
+   等級／定數照 DXRating：6（6.0）／7+（7.9）／10+（10.9）。 */
+[["BASIC","6",6],["ADVANCED","7+",7.9],["EXPERT","10+",10.9]].forEach(function(d){
+var k=normSongKey("ジングルベル")+"|maimai|"+d[0];
+if(!(k in seen))out.push({song:"ジングルベル",category:"maimai",version:"maimai",chart:"STD",difficulty:d[0],level:d[1],achievement:null,rank:"",fc:"",sync:"",constant:d[2],dxStar:""})});
+return out}
 function coeff(a){if(a>=100.5)return 22.4;if(a===100.4999)return 22.2;if(a>=100)return 21.6;if(a===99.9999)return 21.4;if(a>=99.5)return 21.1;if(a>=99)return 20.8;if(a===98.9999)return 20.6;if(a>=98)return 20.3;if(a>=97)return 20.0;if(a===96.9999)return 17.6;if(a>=94)return 16.8;if(a>=90)return 15.2;if(a>=80)return 13.6;if(a===79.9999)return 12.8;if(a>=75)return 12.0;if(a>=70)return 11.2;if(a>=60)return 9.6;if(a>=50)return 8.0;if(a>=40)return 6.4;if(a>=30)return 4.8;if(a>=20)return 3.2;if(a>=10)return 1.6;return 0}
 function playRating(r){if(r.achievement==null||r.constant==null||r.difficulty==="UTAGE")return 0;var ach=Math.min(r.achievement,100.5);return Math.floor(r.constant*coeff(r.achievement)*(ach/100))+((r.fc==="AP"||r.fc==="AP+")?1:0)}
 function isSSS(r){return r.achievement!=null&&((r.achievement>=100&&r.achievement<=101)||r.achievement>=200)}
@@ -827,7 +945,7 @@ return'<section class="card"><div style="display:flex;flex-wrap:nowrap;align-ite
 +'<h2 style="margin:20px 0 8px;font-size:18px;font-weight:900">'+L("版本牌子進度","Version Plate Progress")+'</h2>'
 +segmented("home-plate",PLATES,plate)
 +'<div class="xf" data-xf="home-tiles"><div class="tiles">'+tiles+'</div></div>'
-+'<p class="note">'+L("将＝SSS（達成率 100% 以上）、極＝FC、神＝AP、舞舞＝FDX。進度分母為該版本 BASIC～MASTER 譜面數（舞進度為 FiNALE 以前 STD 全譜面 BASIC～MASTER＋舊框既有白譜，DX 譜與 DX 時代追加白譜不計，U·TA·GE 為 UTAGE 宴譜）。","将 = SSS (achievement 100%+), 極 = FC, 神 = AP, 舞舞 = FDX. Totals count each version's BASIC–MASTER charts (舞 covers all pre-FiNALE STD charts BASIC–MASTER plus the Re:MASTER charts that existed before maimai DX; DX charts and DX-era Re:MASTER additions excluded; U·TA·GE covers UTAGE charts).")
++'<p class="note">'+L("将＝SSS（達成率 100% 以上）、極＝FC、神＝AP、舞舞＝FDX。進度分母為該版本 BASIC～MASTER 譜面數（舞進度以 DXRating 舞神國際版清單為準：maimai～FiNALE 共 532 首 STD 譜 BASIC～MASTER＋DX 以前既有白譜 62 首，共 2190 張，DX 譜與 DX 時代追加白譜不計，U·TA·GE 為 UTAGE 宴譜）。","将 = SSS (achievement 100%+), 極 = FC, 神 = AP, 舞舞 = FDX. Totals count each version's BASIC–MASTER charts (舞 follows the DXRating international 舞神 list: 532 STD songs from maimai–FiNALE, BASIC–MASTER, plus the 62 Re:MASTER charts that existed before maimai DX, 2190 charts in total; DX charts and DX-era Re:MASTER additions excluded; U·TA·GE covers UTAGE charts).")
 +(plate==="sss"?'<span style="font-weight:700;color:#dc2626">'+L("注意：真代沒有将名牌版，真代的将（SSS）數字僅供參考。","Note: maimai / PLUS has no 将 plate; its 将 (SSS) count is for reference only.")+'</span>':"")
 +L("點任一版本看總覽與各難度明細。","Tap a version for its overview and per-difficulty details.")+'</p>'}
 /* ---------- version ---------- */
