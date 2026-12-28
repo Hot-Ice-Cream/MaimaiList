@@ -386,7 +386,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.27-9</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.28-1</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -407,7 +407,7 @@ function renderSyncBar(){
 var dot=document.getElementById("sync-dot"),txt=document.getElementById("sync-text"),btn=document.getElementById("sync-refresh");
 if(!dot||!txt||!btn)return;
 dot.className="sync-dot "+SYNC_STATE.kind;
-txt.textContent=SYNC_STATE.kind==="live"?L("已同步 ","Synced ")+SYNC_STATE.time
+txt.textContent=SYNC_STATE.kind==="live"?L("已同步 ","Synced ")+SYNC_STATE.time+(SOURCE_LABEL?" · "+SOURCE_LABEL:"")+(window.__maimaiVerify?" · "+window.__maimaiVerify:"")
 :SYNC_STATE.kind==="snapshot"?L("抓取失敗，顯示快照 "+SNAPSHOT_AT,"Sync failed · Snapshot "+SNAPSHOT_AT)
 :L("同步中…","Syncing…");
 btn.disabled=SYNC_STATE.pending;
@@ -438,7 +438,7 @@ function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"
 function num(v){if(v==null||v==="")return null;var n=Number(String(v).replace("%",""));return isNaN(n)?null:n}
 function toScore(a){return{song:a[0],category:a[1],version:a[2],chart:a[3],difficulty:a[4],level:String(a[5]),achievement:num(a[6]),rank:a[7]||"",fc:a[8]||"",sync:a[9]||"",constant:num(a[10]),dxStar:String(a[11]==null?"":a[11]),dxScore:String(a[12]==null?"":a[12])}}
 function normSongKey(s){return String(s).toLowerCase().replace(/腦/g,"脳")
-.replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/［/g,"[").replace(/］/g,"]")
+.replace(/[’‘]/g,"'").replace(/[“”"]/g,"").replace(/［/g,"[").replace(/］/g,"]")
 .replace(/（/g,"(").replace(/）/g,")").replace(/～/g,"~").replace(/\s+/g,"")}
 function dedupeScores(rows){
 var seen={},out=[];
@@ -619,7 +619,7 @@ function homeData(){var b=b50();var versions=VERSIONS.map(function(v){var vr=ver
 var rem=maiRows();var remSongs={};rem.forEach(function(r){remSongs[normSongKey(r.song)+"|"+r.version]=1});
 var utage=SCORES.filter(function(r){return r.difficulty==="UTAGE"});
 return{rating:b.total,freshTotal:b.freshTotal,oldTotal:b.oldTotal,versions:versions,special:[{key:"舞",label:L("舞進度（全譜面）","舞 · All Charts"),songs:Object.keys(remSongs).length,progress:progress(rem)},{key:"宴会場",label:"ex. U·TA·GE",songs:utage.length,progress:progress(utage)}]}}
-function normTitle(s){return s.toLowerCase().replace(/腦/g,"脳").replace(/[\[]*[\]】]/g,"").replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/［/g,"[").replace(/］/g,"]").replace(/（/g,"(").replace(/）/g,")").replace(/～/g,"~").replace(/\s+/g,"")}
+function normTitle(s){return s.toLowerCase().replace(/腦/g,"脳").replace(/[\[]*[\]】]/g,"").replace(/[’‘]/g,"'").replace(/[“”"]/g,"").replace(/［/g,"[").replace(/］/g,"]").replace(/（/g,"(").replace(/）/g,")").replace(/～/g,"~").replace(/\s+/g,"")}
 function artistOf(song){return DATA.artists[normTitle(song)]||""}
 function aliasesOf(song){return DATA.aliases.exact[song]||DATA.aliases.norm[normTitle(song)]||""}
 function aliasesOfField(f){var seen={},out=[];f.split(/[/、]/).forEach(function(p){var a=aliasesOf(p.trim());if(a&&!seen[a]){seen[a]=1;out.push(a)}});return out.join(" ")}
@@ -976,7 +976,7 @@ if(focusKind){var again=app.querySelector('[data-in="'+focusKind+'"]');
 if(again&&document.activeElement!==again){again.focus();
 if(selStart!=null){try{again.setSelectionRange(selStart,selStart)}catch(e){}}}}
 prevRenderState=nextState;visitedTabs[state.tab]=true;dataRefreshPending=false}
-function sourceText(){if(SOURCE_KIND==="live")return (SOURCE_DETAIL==="diff"?L("即時抓取自總成績難度分頁 · ","Live from the difficulty tabs · "):L("即時抓取自總成績「腳本暫存」· ","Live from the score sheet · "))+FETCHED_AT;if(SOURCE_KIND==="snapshot")return L("抓不到即時成績，顯示快照資料（2026-12-18 匯出）","Live scores unavailable; showing snapshot (exported 2026-12-18)");return L("快照資料（2026-12-18 匯出）· 正在抓取最新成績…","Snapshot (exported 2026-12-18) · fetching latest scores…")}
+function sourceText(){if(SOURCE_KIND==="live")return (SOURCE_DETAIL==="single"?L("即時抓取自「資料」分頁（書籤更新）","Live from the 資料 tab (bookmark)")+(SINGLE_SYNCED_AT?L(" · 同步時間 "," · synced ")+SINGLE_SYNCED_AT:"")+" · ":SOURCE_DETAIL==="diff"?L("即時抓取自總成績難度分頁 · ","Live from the difficulty tabs · "):L("即時抓取自總成績「腳本暫存」· ","Live from the score sheet · "))+FETCHED_AT;if(SOURCE_KIND==="snapshot")return L("抓不到即時成績，顯示快照資料（2026-12-18 匯出）","Live scores unavailable; showing snapshot (exported 2026-12-18)");return L("快照資料（2026-12-18 匯出）· 正在抓取最新成績…","Snapshot (exported 2026-12-18) · fetching latest scores…")}
 function sourceLine(){var played=SCORES.filter(function(r){return r.achievement!=null}).length.toLocaleString();return'<span>'+esc(sourceText())+(LANG==="en"?' · '+SCORES.length.toLocaleString()+' charts · '+played+' with scores':' · '+SCORES.length.toLocaleString()+' 列 · 有成績 '+played+' 筆')+'</span>'}
 function homeView(){var d=homeData(),plate=state.homePlate,all=d.versions.concat(d.special);
 var pl=PLATES.filter(function(x){return x.key===plate})[0];
@@ -1752,7 +1752,7 @@ return charts.some(function(r){return chartMeets(r,req)})}
 var SONG_KANJI={"腦": "脳", "號": "号", "樂": "楽", "氣": "気", "劍": "剣", "擊": "撃", "戰": "戦", "關": "関", "靈": "霊", "龜": "亀", "國": "国", "學": "学", "畫": "画", "說": "説", "讀": "読", "寫": "写", "圖": "図", "點": "点", "錢": "銭", "賣": "売", "條": "条", "壞": "壊", "勵": "励", "勸": "勧", "勞": "労", "應": "応", "讓": "譲", "帶": "帯", "歲": "歳", "歷": "歴", "廣": "広", "廳": "庁", "櫻": "桜", "龍": "竜", "歡": "歓", "靜": "静", "搖": "揺", "轉": "転", "歸": "帰", "邊": "辺", "鄉": "郷", "區": "区", "藝": "芸", "戲": "戯", "臺": "台", "觀": "観", "眾": "衆", "聽": "聴", "覺": "覚", "觸": "触", "淨": "浄", "亂": "乱", "齊": "斉", "滿": "満", "輕": "軽", "壓": "圧", "麵": "麺", "圓": "円", "裡": "里", "鐵": "鉄", "綠": "緑", "黃": "黄", "來": "来", "聲": "声", "稅": "税", "蟲": "虫", "戀": "恋", "會": "会", "盜": "盗", "體": "体", "廚": "厨", "變": "変", "顏": "颜", "鹽": "塩", "舊": "旧", "萬": "万", "惡": "悪", "醫": "医", "圍": "囲", "榮": "栄", "奧": "奥", "假": "仮", "價": "価", "繪": "絵", "擴": "拡", "犧": "犠", "據": "拠", "舉": "挙", "虛": "虚", "曉": "暁", "勳": "勲", "薰": "薫", "惠": "恵", "揭": "掲", "攜": "携", "繼": "継", "莖": "茎", "螢": "蛍", "縣": "県", "險": "険", "顯": "顕", "驗": "験", "嚴": "厳", "恆": "恒", "鑛": "鉱", "濟": "済", "劑": "剤", "齋": "斎", "碎": "砕", "雜": "雑", "參": "参", "產": "産", "絲": "糸", "辭": "辞", "濕": "湿", "實": "実", "釋": "釈", "壽": "寿", "收": "収", "從": "従", "澀": "渋", "獸": "獣", "縱": "縦", "肅": "粛", "處": "処", "敘": "叙", "燒": "焼", "稱": "称", "證": "証", "乘": "乗", "剩": "剰", "狀": "状", "疊": "畳", "繩": "縄", "壤": "壌", "釀": "醸", "寢": "寝", "眞": "真", "愼": "慎", "盡": "尽", "醉": "酔", "隨": "随", "髓": "髄", "數": "数", "攝": "摂", "竊": "窃", "專": "専", "淺": "浅", "潛": "潜", "纖": "繊", "禪": "禅", "總": "総", "騷": "騒", "增": "増", "臟": "臓", "屬": "属", "續": "続", "墮": "堕", "滯": "滞", "澤": "沢", "擔": "担", "單": "単", "癡": "痴", "遲": "遅", "晝": "昼", "鑄": "鋳", "徵": "徴", "懲": "懲", "敕": "勅", "鎭": "鎮", "遞": "逓", "傳": "伝", "黨": "党", "燈": "灯", "鬥": "闘", "獨": "独", "屆": "届", "貳": "弐", "廢": "廃", "拜": "拝", "麥": "麦", "發": "発", "髮": "髪", "蠻": "蛮", "祕": "秘", "濱": "浜", "貧": "貧", "拂": "払", "佛": "仏", "辨": "弁", "步": "歩", "穗": "穂", "寶": "宝", "豐": "豊", "沒": "没", "譯": "訳", "藥": "薬", "餘": "余", "與": "与", "譽": "誉", "樣": "様", "謠": "謡", "賴": "頼", "覽": "覧", "兩": "両", "獵": "猟", "淚": "涙", "壘": "塁", "禮": "礼", "齡": "齢", "爐": "炉", "樓": "楼", "灣": "湾"};
 function songNormKey(x){x=String(x);if(x.normalize)x=x.normalize("NFKC");
 return x.toLowerCase().split("").map(function(c){return SONG_KANJI[c]||c}).join("")
-.replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[〜～]/g,"~").replace(/[\s　]+/g,"")}
+.replace(/[’‘]/g,"'").replace(/[“”"]/g,"").replace(/[〜～]/g,"~").replace(/[\s　]+/g,"")}
 var catBySong={},normCatBySong={},normSongName={};
 SCORES.forEach(function(r){if(!catBySong[r.song])catBySong[r.song]=r.category});
 Object.keys(catBySong).forEach(function(name){var k=songNormKey(name);
@@ -2119,6 +2119,76 @@ if(at&&(!syncedAt||(atTime&&atTime>syncedTime)||(!atTime&&at>syncedAt))){
 syncedAt=at;syncedTime=atTime||syncedTime}});
 if(!count)throw new Error("no owned title rows");
 return{set:set,byName:byName,count:count,syncedAt:syncedAt}}
+
+/* 「資料」分頁書籤單包：[基本資料]/[全曲成績]/[稱號] 三段，只列有成績
+   譜面，分類/版本/等級/定數由內建目錄補。段落標記須整列只有標記本身，
+   曲名 [X] 等不會被誤判。 */
+var SINGLE_TITLES=null,SINGLE_SYNCED_AT="";
+function parseSingle(rows){
+if(!rows||!rows.length)throw new Error("no single rows");
+var sec={},cur=null;
+rows.forEach(function(r,ri){if(!Array.isArray(r))return;var a=String(r[0]||"").trim();
+if((a==="[基本資料]"||a==="[全曲成績]"||a==="[稱號]")&&!r.slice(1).some(function(c){return String(c||"").trim()})){cur=a.slice(1,-1);sec[cur]=sec[cur]||[]}
+else if(ri===0&&a==="[基本資料]"){cur="基本資料";sec[cur]=[]}
+else if(cur&&r.some(function(c){return String(c||"").trim()}))sec[cur].push(r)
+else if(!cur&&r.some(function(c){return String(c||"").trim()})){(sec["基本資料"]=sec["基本資料"]||[]).push(r)}});
+if(!sec["全曲成績"]||sec["全曲成績"].length<2)throw new Error("no single scores");
+var head=sec["全曲成績"][0].map(function(h){return String(h||"").trim()});
+if(head.indexOf("歌曲")<0||head.indexOf("達成率")<0||head.indexOf("難度")<0)throw new Error("single header mismatch");
+var body=sec["全曲成績"].slice(1).filter(function(r){return String(r[0]||"").trim()}).map(function(r){
+return [String(r[0]).trim().replace(/^'([+=])/,"$1"),"","",String(r[1]||"").trim(),String(r[2]||"").trim(),"",r[3],"",r[4]||"",r[5]||"","","",r[6]||""]});
+if(!body.length)throw new Error("no single score rows");
+var scores=scoresFromRows([["歌曲","分類","版本","譜面","難度","等級","達成率","Rank","FC/AP","Sync","DX ✦","定數","DX 分數"]].concat(body));
+if(!scores.some(function(r){return r.achievement!=null}))throw new Error("no played single rows");
+SINGLE_TITLES=null;SINGLE_SYNCED_AT="";window.__maimaiCard="";window.__maimaiRating="";
+(sec["基本資料"]||[]).forEach(function(r){var k=String(r[0]||"").trim();
+if(k==="卡名"&&r[1])window.__maimaiCard=String(r[1]).trim();
+if(k==="Rating"&&r[1])window.__maimaiRating=String(r[1]).trim();
+if(k==="同步時間"&&r[1])SINGLE_SYNCED_AT=String(r[1]).trim()});
+if(sec["稱號"]&&sec["稱號"].length>1){
+try{SINGLE_TITLES=ownedFromRows([["稱號","稀有度"]].concat(sec["稱號"].slice(1)))}catch(e){SINGLE_TITLES=null}}
+return scores}
+/* 單包只有有成績譜面：疊回內建目錄複本（不動快照，fallback 還要用），
+   目錄提供分類/版本/等級/定數與總譜面數，單包 total 不採用。 */
+function mergeCatalog(rows){
+var catalog=SNAPSHOT_SCORES.map(function(r){var c=Object.assign({},r);
+c.achievement=null;c.rank="";c.fc="";c.sync="";c.dxStar="";c.dxScore="";return c});
+function lv(r){return String(r.level||"").replace(/\?$/,"")}
+var byKey={},bySongDiff={},bySongChartDiff={};
+catalog.forEach(function(r){
+byKey[normSongKey(r.song)+"|"+r.chart+"|"+r.version+"|"+r.difficulty+"|"+(r.difficulty==="UTAGE"?lv(r):"")]=r;
+var k2=normSongKey(r.song)+"|"+r.difficulty+"|"+(r.difficulty==="UTAGE"?lv(r):"");
+(bySongDiff[k2]=bySongDiff[k2]||[]).push(r);
+var k3=normSongKey(r.song)+"|"+r.chart+"|"+r.difficulty+"|"+(r.difficulty==="UTAGE"?lv(r):"");
+(bySongChartDiff[k3]=bySongChartDiff[k3]||[]).push(r);
+if(r.difficulty==="UTAGE"){
+(bySongDiff[normSongKey(r.song)+"|UTAGE|"]=bySongDiff[normSongKey(r.song)+"|UTAGE|"]||[]).push(r);
+(bySongChartDiff[normSongKey(r.song)+"|"+r.chart+"|UTAGE|"]=bySongChartDiff[normSongKey(r.song)+"|"+r.chart+"|UTAGE|"]||[]).push(r)}});
+var used=new Set(),extra=[];
+function pick(cands,r){
+if(!cands||!cands.length)return null;
+var free=cands.filter(function(c){return !used.has(c)});
+var pool=free.length?free:cands;
+if(pool.length===1)return pool[0];
+var byLevel=pool.filter(function(c){return r.level&&lv(c)===lv(r)});
+if(byLevel.length===1)return byLevel[0];
+if(byLevel.length)pool=byLevel;
+var byConst=pool.filter(function(c){return r.constant!=null&&c.constant===r.constant});
+if(byConst.length)return byConst[0];
+return pool[0]}
+rows.forEach(function(r){
+var baseRow=byKey[normSongKey(r.song)+"|"+r.chart+"|"+r.version+"|"+r.difficulty+"|"+(r.difficulty==="UTAGE"?lv(r):"")];
+if(!baseRow||used.has(baseRow)){
+baseRow=pick(bySongChartDiff[normSongKey(r.song)+"|"+r.chart+"|"+r.difficulty+"|"+(r.difficulty==="UTAGE"?lv(r):"")],r)
+||pick(bySongDiff[normSongKey(r.song)+"|"+r.difficulty+"|"+(r.difficulty==="UTAGE"?lv(r):"")],r)
+||(r.difficulty==="UTAGE"?(pick(bySongChartDiff[normSongKey(r.song)+"|"+r.chart+"|UTAGE|"],r)
+||pick(bySongDiff[normSongKey(r.song)+"|UTAGE|"],r)):null)}
+if(baseRow){used.add(baseRow);
+baseRow.achievement=r.achievement;baseRow.rank=r.rank;baseRow.fc=r.fc;baseRow.sync=r.sync;
+baseRow.dxStar=r.dxStar;baseRow.dxScore=r.dxScore||"";
+if(r.constant!=null)baseRow.constant=r.constant;if(r.category)baseRow.category=r.category}
+else extra.push(r)});
+return dedupeScores(catalog.concat(extra))}
 render();preloadArt();
 /* Live data: fetch each gviz CSV first (CORS-open, credentials omitted so
    no Google cookies ride along). Some published-page environments block
@@ -2132,10 +2202,14 @@ render();preloadArt();
 (function(){
 var base="https://docs.google.com/spreadsheets/d/141S519qkuVMQnGStr5Nt4viHpW16veEywEuJeTGV9w0/gviz/tq";
 var jsonpSeq=0;
-function applyLive(rows,detail){SCORES=rows;
+function applyLive(rows,detail){SCORES=detail==="single"?mergeCatalog(rows):rows;
 var now=new Date();FETCHED_AT=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0")+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
 SOURCE_KIND="live";SOURCE_DETAIL=detail||"";
-SOURCE_LABEL=(detail==="diff"?"即時抓取自總成績難度分頁 · ":"即時抓取自總成績「腳本暫存」· ")+FETCHED_AT;
+SOURCE_LABEL=detail==="single"?L("資料分頁（書籤更新）","資料 tab (bookmark)")+(SINGLE_SYNCED_AT?" · "+SINGLE_SYNCED_AT:""):detail==="diff"?L("難度分頁","difficulty tabs"):L("腳本暫存","score sheet");
+if(window.__maimaiCard){var pn=document.querySelector(".player-name");if(pn)pn.textContent=window.__maimaiCard+(window.__maimaiRating?" · Rating "+window.__maimaiRating:"")}
+window.__maimaiVerify="";
+if(window.__maimaiRating){try{var calc=b50().total,off=parseInt(String(window.__maimaiRating).replace(/[^0-9]/g,""),10);
+if(!isNaN(off))window.__maimaiVerify=calc===off?L("Rating 驗證一致","Rating verified"):L("Rating 不一致：網站計算 ","Rating mismatch: calculated ")+calc+L("／官方 "," / official ")+off+L("（差 "," (diff ")+(calc-off)+L("，可能定數版本差異或新歌未入目錄）",")")}catch(e){}}
 setSyncStatus("live",String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+":"+String(now.getSeconds()).padStart(2,"0"));
 dataRefreshPending=true;render()}
 function applyOwned(data){OWNED_TITLES=data;dataRefreshPending=true;render()}
@@ -2147,9 +2221,9 @@ var header=(data.table.cols||[]).map(function(c){return c&&c.label?String(c.labe
 return [header].concat(data.table.rows.map(function(r){
 return (r.c||[]).map(function(cell){
 if(cell==null)return "";
-var v=cell.f!=null?cell.f:cell.v;
+var v=(cell.f!=null&&/%$/.test(cell.f)&&typeof cell.v==="number")?(cell.v*100).toFixed(4)+"%":(cell.f!=null?cell.f:cell.v);
 return v==null?"":String(v)})}))}
-function fetchSheetRows(name){
+function fetchSheetRows(name,jsonpFirst){
 var sheet="&headers=1&sheet="+encodeURIComponent(name);
 function fetchCsv(){
 var url=base+"?tqx=out:csv"+sheet+"&_="+Date.now();
@@ -2175,7 +2249,7 @@ script.onerror=function(){cleanup();reject(new Error("jsonp load"))};
 script.referrerPolicy="no-referrer";
 script.src=base+"?tqx=out:json;responseHandler:"+handler+sheet+"&_="+Date.now();
 document.head.appendChild(script)})}
-return fetchCsv().catch(function(){return jsonp()})}
+return jsonpFirst?jsonp().catch(function(){return fetchCsv()}):fetchCsv().catch(function(){return jsonp()})}
 function fetchSheet(name,parse,apply){
 return fetchSheetRows(name).then(function(rows){apply(parse(rows))})}
 /* 開頁與手動「重新同步」共用：只重抓成績與稱號，不重新整理整頁；
@@ -2184,14 +2258,28 @@ return fetchSheetRows(name).then(function(rows){apply(parse(rows))})}
 var syncPending=false;
 function loadLive(){
 if(syncPending)return;syncPending=true;SYNC_STATE.pending=true;setSyncStatus("syncing");
-/* 成績優先讀六個難度分頁合併（空分頁接受）；任一頁讀不到或讀錯分頁，
-   fallback 讀合併的「腳本暫存」；再失敗才回到快照。 */
-var scoresDone=Promise.all(DIFF_TABS.map(function(name){return fetchSheetRows(name)}))
-.then(function(tabRows){applyLive(scoresFromDiffTabs(tabRows),"diff")})
-.catch(function(){return fetchSheet("腳本暫存",scoresFromRows,function(rows){applyLive(rows,"merged")})})
-.catch(function(){SCORES=SNAPSHOT_SCORES;FETCHED_AT="";SOURCE_KIND="snapshot";SOURCE_DETAIL="";SOURCE_LABEL="抓不到即時成績，顯示快照資料（2026-12-18 匯出）";
+/* 優先讀「資料」分頁書籤單包（JSONP 先行保達成率原始值四位小數）；
+   缺分頁/空白/格式不符/無成績列就 fallback 六個難度分頁，再退「腳本暫存」，
+   最後快照，不白屏。 */
+var usedSingle=false;
+function basicInfo(rows){return fetchSheetRows("基本資料").then(function(br){
+br.forEach(function(r){var k=String(r[0]||"").trim();
+if(k==="卡名"&&r[1])window.__maimaiCard=String(r[1]).trim();
+if(k==="Rating"&&r[1])window.__maimaiRating=String(r[1]).trim()});
+return rows}).catch(function(){return rows})}
+var scoresDone=fetchSheetRows("資料",true).then(function(rows){return parseSingle(rows)})
+.then(function(rows){usedSingle=true;applyLive(rows,"single")})
+.catch(function(){usedSingle=false;SINGLE_TITLES=null;
+return Promise.all(DIFF_TABS.map(function(name){return fetchSheetRows(name)}))
+.then(function(tabRows){return basicInfo(scoresFromDiffTabs(tabRows))})
+.then(function(rows){applyLive(rows,"diff")})
+.catch(function(){return fetchSheetRows("腳本暫存").then(function(rows){return basicInfo(scoresFromRows(rows))})
+.then(function(rows){applyLive(rows,"merged")})})})
+.catch(function(){SCORES=SNAPSHOT_SCORES;FETCHED_AT="";SOURCE_KIND="snapshot";SOURCE_DETAIL="";SOURCE_LABEL="";window.__maimaiVerify="";
 setSyncStatus("snapshot");dataRefreshPending=true;render()});
-var ownedDone=fetchSheet("已取得稱號",ownedFromRows,applyOwned)
+var ownedDone=scoresDone.then(function(){
+if(usedSingle&&SINGLE_TITLES){applyOwned(SINGLE_TITLES);return}
+return fetchSheet("已取得稱號",ownedFromRows,applyOwned)})
 .catch(function(){/* no owned list: keep score-based title inference */});
 Promise.all([scoresDone,ownedDone]).then(function(){syncPending=false;SYNC_STATE.pending=false;renderSyncBar()})}
 document.getElementById("sync-refresh").addEventListener("click",loadLive);
