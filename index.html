@@ -363,15 +363,15 @@ body{font-family:"Noto Sans TC","Noto Sans JP",sans-serif!important}.alltile[dat
 .sd-designer{color:var(--dim);white-space:normal;min-width:72px}
 .sd-bpm{font-weight:800}
 @media(max-width:560px){.sd-overlay{align-items:flex-end;padding:0}.sd-panel{width:100%;max-height:92vh;border-radius:20px 20px 0 0;transform:translateY(28px) scale(.99)}.sd-jacket{width:82px;height:82px}.sd-title{font-size:18px}}
-.region-panel{width:min(720px,100%)}
-.region-map{position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#fff}.region-sectors{position:absolute;inset:0;width:100%;height:100%;display:block}
-.region-pin-icon{width:clamp(76px,19vw,116px);height:clamp(76px,19vw,116px);object-fit:contain;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:filter .18s ease}
+.region-panel{width:min(580px,100%);padding:14px}.region-panel .sd-title{font-size:19px}
+.region-map{position:relative;width:100%;aspect-ratio:16/11;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#fff}.region-sectors{position:absolute;inset:0;width:100%;height:100%;display:block}
+.region-pin-icon{width:clamp(58px,15vw,88px);height:clamp(58px,15vw,88px);object-fit:contain;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:filter .18s ease}
 .region-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:none;background:none;color:var(--tc,#fff);cursor:pointer;transition:transform .18s ease;white-space:nowrap;text-shadow:0 1px 3px rgba(255,255,255,.55),0 0 8px rgba(255,255,255,.35)}
 .region-pin:hover,.region-pin:focus-visible{transform:translate(-50%,-50%) scale(1.06);outline:none;z-index:2}
 .region-pin.on{color:var(--tc,#fff)}.region-pin.on .region-pin-icon{filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 16px var(--c))}
-.region-pin-name{font-weight:900;font-size:14px;white-space:nowrap}
+.region-pin-name{font-weight:900;font-size:13px;white-space:nowrap}
 .region-pin-count{font-size:11px;font-weight:800;opacity:.92;white-space:nowrap}
-@media(max-width:560px){.region-pin-icon{width:62px;height:62px}.region-pin-name{font-size:11px}.region-pin-count{font-size:10px}}
+@media(max-width:560px){.region-panel{width:calc(100% - 20px);margin:0 auto 10px;border-radius:18px;padding:12px}.region-pin-icon{width:54px;height:54px}.region-pin-name{font-size:11px}.region-pin-count{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.sd-backdrop,.sd-panel{transition:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><style>
@@ -395,7 +395,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-9</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-10</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
