@@ -120,6 +120,9 @@ html[data-theme=dark] .warnbig{background:rgba(127,29,29,.4);color:#fecaca}
 .song{background:var(--surface);border-radius:16px;padding:12px;margin-top:8px}
 .song h3{margin:0;font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;min-width:0}
 .songhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.songtitle{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;min-width:0;flex:1}
+.songtitle h3{flex:0 1 auto}
+.songhead .artist{margin-top:0;min-width:0;flex:0 1 auto}
 .artist{margin-top:2px;font-size:12px;color:var(--dim);overflow-wrap:anywhere}
 .alias{margin-top:2px;font-size:12px;font-weight:700;color:var(--accent)}
 .achgrid{display:grid;gap:6px;margin-top:8px}
@@ -417,7 +420,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-40</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-41</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -1102,9 +1105,8 @@ body=cs.map(function(c){return'<div class="achrow"><span style="width:76px;flex-
 +'<div style="flex:1;min-width:0">'+achCell(c,s.plate)+'</div>'
 +'<span class="dim" style="width:48px;flex-shrink:0;text-align:right;font-size:12px">'+(c.dxStar?"DX★"+esc(c.dxStar):"")+'</span></div>'}).join("")}
 var ma=matchedAliases(x.aliases,s.query);
-return head+'<article class="song'+tileCls()+'" data-songkey="'+esc(x.song+"|"+x.chart+"|"+x.version+"|"+(x.charts[0]?x.charts[0].difficulty+"|"+x.charts[0].level:""))+'" style="animation-delay:'+(Math.min(si,10)*30)+'ms"><div class="songhead"><h3>'+esc(dispSong(x.song))+'</h3>'
+return head+'<article class="song'+tileCls()+'" data-songkey="'+esc(x.song+"|"+x.chart+"|"+x.version+"|"+(x.charts[0]?x.charts[0].difficulty+"|"+x.charts[0].level:""))+'" style="animation-delay:'+(Math.min(si,10)*30)+'ms"><div class="songhead"><div class="songtitle"><h3>'+esc(dispSong(x.song))+'</h3>'+(x.artist?'<span class="artist">'+esc(x.artist)+'</span>':"")+'</div>'
 +'<span style="display:flex;flex-shrink:0;gap:4px">'+(x.buddy?'<span class="buddychip" title="'+L("BUDDY 譜（雙人譜面，達成率上限 202%）","BUDDY chart (2-player, achievement up to 202%)")+'">BUDDY</span>':"")+chip(x.chart,x.chart==="DX"?"#8ef3ef":"#5e9eff")+(CAT_COLOR[x.category]?chip(x.category.replace("＆VOCALOID™",""),CAT_COLOR[x.category]):"")+'</span></div>'
-+(x.artist?'<div class="artist">'+esc(x.artist)+'</div>':"")
 +(ma.length?'<div class="alias">'+L("暱稱：","Alias: ")+esc(ma.join("、"))+'</div>':"")+body+'</article>'}).join("");
 return'<div style="display:flex;align-items:center;gap:12px"><div style="height:56px;width:168px;max-width:45vw;flex-shrink:0;padding:0 8px"><div class="xf xf-logo" data-xf="ver-logo"><div class="xf-inner-center">'+logoHtml+'</div></div></div>'
 +'<div style="margin-left:auto;display:flex;flex-shrink:0;gap:8px">'
