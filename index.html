@@ -397,11 +397,24 @@ body{font-family:"Noto Sans TC","Noto Sans JP",sans-serif!important}.alltile[dat
 html[data-theme=light] .sd-ach-gold{color:#a87b00!important}
 html[data-theme=light] .sd-ach-ss{color:#b8860b!important}
 html[data-theme=light] .sd-ach-s{color:#54677f!important}
+
+/* v39 版本進度格子：四難度色框＋定數上標＋FC/AP・FS/FDX logo */
+.achgrid .dlab{font-size:15px;line-height:1.15;margin-bottom:3px;letter-spacing:.01em}
+.achgrid .dlab sup{font-size:.62em;font-weight:900;vertical-align:super;line-height:0;margin-left:1px}
+.ach{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.ach .val{font-weight:900}
+.ach .rankline{font-size:11px}
+.ach .chips{flex-wrap:nowrap;gap:3px}
+.ach .vlogo{display:inline-flex;flex:1 1 0;min-width:0;max-width:46px;align-items:center;justify-content:center;padding:2px 5px;border-radius:5px;font-size:10px;font-weight:900;line-height:1.25;color:#222;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.25);white-space:nowrap}
+.ach .vlogo-empty{visibility:hidden}
+.ach.unplayed{opacity:.55}
+.ach-empty{color:var(--dim)}
+@media(max-width:480px){.achgrid .dlab{font-size:13px}.ach .vlogo{padding:2px 2px;font-size:9px}}
 </style></head>
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-38</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-39</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -1029,13 +1042,18 @@ var disp=f.song.replace(/腦/g,"脳").replace(/[“”]/g,'"');
 return{song:disp,artist:artistOf(f.song),aliases:aliasesOf(f.song),category:f.category,chart:f.chart,version:f.version,buddy:rs.some(isBuddyChart),charts:rs}});
 var diffs=key==="舞"?DIFFS.concat(["Re:MASTER"]):key==="宴会場"?["UTAGE"]:DIFFS;
 return{key:key,label:label,progress:progress(sel),byDifficulty:diffs.map(function(d){return{difficulty:d,progress:progress(sel.filter(function(r){return r.difficulty===d}))}}),songs:songs}}
-function achCell(c,plate){if(!c)return'<div class="ach-empty dim">—</div>';
+function constSup(c){if(!c)return"—";var plus=String(c.level||"").indexOf("+")>=0?"<sup>+</sup>":"";
+if(c.constant==null)return esc(String(c.level||"").replace("+",""))+plus;
+var t=c.constant.toFixed(1).split(".");return t[0]+plus+"."+t[1]}
+function vLogo(text,color){return text?'<span class="vlogo" style="background:'+color+'">'+esc(text)+'</span>':'<span class="vlogo vlogo-empty" aria-hidden="true">—</span>'}
+function achCell(c,plate,diff){if(!c)return'<div class="ach-empty dim"'+(diff?' style="background:color-mix(in srgb,'+DIFF_COLOR[diff]+' 28%,var(--surface2))"':"")+'>—</div>';
 var achieved=plate&&chartAchieved(c,plate),rank=rankLabel(c.achievement);
-return'<div class="ach'+(achieved?" done":"")+'" style="background:'+achColor(c.achievement)+'">'
+var fg=(c.difficulty==="ADVANCED"||c.difficulty==="Re:MASTER")?"#2b2100":"#fff";
+return'<div class="ach'+(achieved?" done":"")+(c.achievement==null?" unplayed":"")+'" title="'+esc(c.difficulty+" "+c.level+(c.constant!=null?" · "+c.constant.toFixed(1):""))+'" style="background:'+(DIFF_COLOR[c.difficulty]||achColor(c.achievement))+';color:'+fg+'">'
 +(achieved?'<span class="check" aria-label="'+L("已達成","Achieved")+'">✓</span>':"")
-+'<div class="val">'+(c.achievement==null?L("未打","No play"):c.achievement.toFixed(4))+'</div>'
 +'<div class="rankline">'+(rank?(rank.indexOf("SSS")===0?'<span class="rainbow-plain">'+rank+'</span>':rank):"—")+'</div>'
-+'<div class="chips">'+(FC_COLOR[c.fc]?chip(c.fc,FC_COLOR[c.fc]):"")+(SYNC_LABEL[c.sync]?chip(SYNC_LABEL[c.sync],SYNC_COLOR[SYNC_LABEL[c.sync]]):"")+'</div></div>'}
++'<div class="val">'+(c.achievement==null?L("未打","No play"):c.achievement.toFixed(4))+'</div>'
++'<div class="chips">'+vLogo(FC_COLOR[c.fc]?c.fc:"",FC_COLOR[c.fc])+vLogo(SYNC_LABEL[c.sync]||"",SYNC_COLOR[SYNC_LABEL[c.sync]])+'</div></div>'}
 var LEVELS=["全部難度","1","2","3","4","5","6","7","7+","8","8+","9","9+","10","10+","11","11+","12","12+","13","13+","14","14+","15"];
 function catSelect(id,value,includeOther,includeMedley){var opts=["全部"].concat(CAT_ORDER.filter(function(c){return c!=="宴会場"}));
 if(includeOther)opts.push("其他");if(includeMedley)opts.push("組曲");
@@ -1075,7 +1093,7 @@ var body;
 if(s.diff==="總覽"&&!isSpecial){var hasRe=x.charts.some(function(c){return c.difficulty==="Re:MASTER"});
 var ds=DIFFS.concat(hasRe?["Re:MASTER"]:[]);
 body='<div class="achgrid" style="grid-template-columns:repeat('+ds.length+',1fr)">'+ds.map(function(d){var c=chartOf(x,d);
-return'<div><div class="dlab" style="color:'+DIFF_COLOR[d]+'">'+DIFF_SHORT[d]+(c?" "+esc(c.level):"")+'</div>'+achCell(c,s.plate)+'</div>'}).join("")+'</div>'}
+return'<div><div class="dlab" style="color:'+DIFF_COLOR[d]+'" title="'+esc(d+(c?" "+c.level:""))+'" aria-label="'+esc(d+(c?" "+c.level+(c.constant!=null?" "+c.constant.toFixed(1):""):""))+'">'+(c?constSup(c):DIFF_SHORT[d])+'</div>'+achCell(c,s.plate,d)+'</div>'}).join("")+'</div>'}
 else{var cs=s.diff==="總覽"?x.charts:x.charts.filter(function(c){return c.difficulty===s.diff});
 body=cs.map(function(c){return'<div class="achrow"><span style="width:76px;flex-shrink:0;white-space:nowrap;font-size:12px;font-weight:900;color:'+DIFF_COLOR[c.difficulty]+'">'+DIFF_SHORT[c.difficulty]+' '+esc(c.level)+'</span>'
 +'<span class="dim" style="width:56px;flex-shrink:0;font-size:12px">'+(c.constant!=null?L("定數 ","Const. ")+c.constant.toFixed(1):"")+'</span>'
