@@ -364,14 +364,14 @@ body{font-family:"Noto Sans TC","Noto Sans JP",sans-serif!important}.alltile[dat
 .sd-bpm{font-weight:800}
 @media(max-width:560px){.sd-overlay{align-items:flex-end;padding:0}.sd-panel{width:100%;max-height:92vh;border-radius:20px 20px 0 0;transform:translateY(28px) scale(.99)}.sd-jacket{width:82px;height:82px}.sd-title{font-size:18px}}
 .region-panel{width:min(720px,100%)}
-.region-map{position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(circle at 50% 55%,rgba(255,93,162,.35),transparent 34%),linear-gradient(135deg,#2b2f6b,#173a6b 45%,#123a4a)}
+.region-map{position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#fff}.region-sectors{position:absolute;inset:0;width:100%;height:100%;display:block}
 .region-pin-icon{width:clamp(68px,17vw,100px);height:clamp(68px,17vw,100px);object-fit:cover;border-radius:50%;flex:none;border:3px solid rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(0,0,0,.45);transition:box-shadow .18s ease}
-.region-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:none;background:none;color:#fff;cursor:pointer;transition:transform .18s ease;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.8),0 0 10px rgba(0,0,0,.55)}
+.region-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:none;background:none;color:var(--tc,#fff);cursor:pointer;transition:transform .18s ease;white-space:nowrap;text-shadow:0 1px 3px rgba(255,255,255,.55),0 0 8px rgba(255,255,255,.35)}
 .region-pin:hover,.region-pin:focus-visible{transform:translate(-50%,-50%) scale(1.06);outline:none;z-index:2}
-.region-pin.on{color:#fff}.region-pin.on .region-pin-icon{border-color:var(--c);box-shadow:0 0 0 4px var(--c),0 0 26px 6px var(--c)}
+.region-pin.on{color:var(--tc,#fff)}.region-pin.on .region-pin-icon{border-color:var(--c);box-shadow:0 0 0 4px var(--c),0 0 26px 6px var(--c)}
 .region-pin-name{font-weight:900;font-size:14px;white-space:nowrap}
-.region-pin-count{font-size:11px;font-weight:800;opacity:.92;white-space:nowrap}.region-six{display:flex;gap:3px;margin-top:12px;height:16px}.region-six-seg{flex:1;border:none;border-radius:5px;cursor:pointer;padding:0;opacity:.85;transition:opacity .15s ease,transform .15s ease,box-shadow .15s ease}.region-six-seg:hover,.region-six-seg:focus-visible{opacity:1;transform:scaleY(1.25);outline:none}.region-six-seg.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 14px 2px currentColor;transform:scaleY(1.25)}
-@media(max-width:560px){.region-pin-icon{width:62px;height:62px;border-width:2px}.region-pin-name{font-size:11px}.region-pin-count{font-size:10px}}
+.region-pin-count{font-size:11px;font-weight:800;opacity:.92;white-space:nowrap}
+@media(max-width:560px){.region-pin-icon{width:54px;height:54px;border-width:2px}.region-pin-name{font-size:11px}.region-pin-count{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.sd-backdrop,.sd-panel{transition:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><style>
@@ -395,7 +395,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-7</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-8</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -1196,18 +1196,17 @@ function closeRegionMap(){if(!regionOverlay)return;var ov=regionOverlay;regionOv
 function openRegionMap(){
 closeRegionMap();
 var counts={};allCards().forEach(function(x){regionsOf(x).forEach(function(r){counts[r]=(counts[r]||0)+1})});
-var pos={"初始地區":[24,17],"終末地區":[16,50],"世界樹地區":[26,84],"Black Rose地區":[66,84],"神樣地區":[81,50],"青春地區":[70,17],"PRiSM地區":[48,52]};
+var pos={"初始地區":[25,19],"終末地區":[16,50],"世界樹地區":[25,81],"Black Rose地區":[75,81],"神樣地區":[84,50],"青春地區":[75,19],"PRiSM地區":[50,50]};var sectorBg='<svg class="region-sectors" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+'<polygon points="0,0 50,0 50,32 33,42 0,20" fill="#f7e600"/>'+'<polygon points="50,0 100,0 100,20 67,42 50,32" fill="#8fd3e8"/>'+'<polygon points="0,20 33,42 33,58 0,80" fill="#808080"/>'+'<polygon points="100,20 67,42 67,58 100,80" fill="#e8dcb0"/>'+'<polygon points="0,80 33,58 50,68 50,100 0,100" fill="#ed1c24"/>'+'<polygon points="100,80 67,58 50,68 50,100 100,100" fill="#a03ba0"/>'+'<polygon points="50,32 67,42 67,58 50,68 33,58 33,42" fill="#ffffff"/>'+'<g fill="none" stroke="#111" stroke-width=".45"><path d="M50 0V32M0 20L33 42M100 20L67 42M0 80L33 58M100 80L67 58M50 68V100"/><polygon points="50,32 67,42 67,58 50,68 33,58 33,42"/></g></svg>';var pinTc={"初始地區":"#222","青春地區":"#173a4a","神樣地區":"#333","PRiSM地區":"#222"};
 var ov=document.createElement("div");ov.className="sd-overlay region-overlay";
 ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label",L("原創區域篩選","Original region filter"));
 ov.innerHTML='<div class="sd-backdrop" data-region-close="1"></div>'
 +'<div class="sd-panel region-panel"><button type="button" class="sd-close" data-region-close="1" aria-label="'+L("關閉","Close")+'">✕</button>'
 +'<h3 class="sd-title" style="padding-right:40px">'+L("原創區域篩選","Original Region Filter")+'</h3>'
 +'<p class="dim" style="margin:2px 0 12px;font-size:13px">'+L("點地圖上的地區，只看該區的 maimai 原創曲；再點一次已選地區可取消。","Tap a region on the map to show only its maimai originals; tap the selected region again to clear.")+'</p>'
-+'<div class="region-map" role="group" aria-label="'+L("maimai 世界地圖","maimai world map")+'">'
++'<div class="region-map" role="group" aria-label="'+L("maimai 世界地圖","maimai world map")+'">'+sectorBg
 +REGION_ORDER.slice(0,7).map(function(r){var on=state.all.region===r;
-return'<button type="button" class="region-pin'+(on?" on":"")+'" data-region="'+esc(r)+'" aria-pressed="'+on+'" style="left:'+pos[r][0]+'%;top:'+pos[r][1]+'%;--c:'+REGION_COLOR[r]+'"><img class="region-pin-icon" src="'+REGION_ICON[r]+'" alt="" aria-hidden="true"><span class="region-pin-name">'+esc(r)+'</span><span class="region-pin-count">'+(counts[r]||0)+' '+L("首","songs")+'</span></button>'}).join("")
+return'<button type="button" class="region-pin'+(on?" on":"")+'" data-region="'+esc(r)+'" aria-pressed="'+on+'" style="left:'+pos[r][0]+'%;top:'+pos[r][1]+'%;--c:'+REGION_COLOR[r]+';--tc:'+(pinTc[r]||'#fff')+'"><img class="region-pin-icon" src="'+REGION_ICON[r]+'" alt="" aria-hidden="true"><span class="region-pin-name">'+esc(r)+'</span><span class="region-pin-count">'+(counts[r]||0)+' '+L("首","songs")+'</span></button>'}).join("")
 +'</div>'
-+'<div class="region-six" role="group" aria-label="'+L("六個地區顏色劃分","Six region colors")+'">'+["初始地區","青春地區","終末地區","神樣地區","世界樹地區","Black Rose地區"].map(function(r){return'<button type="button" class="region-six-seg'+(state.all.region===r?" on":"")+'" data-region="'+esc(r)+'" aria-pressed="'+(state.all.region===r)+'" title="'+esc(r)+'" aria-label="'+esc(r)+'" style="background:'+REGION_COLOR[r]+'"></button>'}).join("")+'</div>'
 +'<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">'
 +["舊框曲目","Legend曲目","King Of Performai","其他"].map(function(r){return'<button type="button" class="chk'+(state.all.region===r?" on":"")+'" data-region="'+esc(r)+'" aria-pressed="'+(state.all.region===r)+'" style="--c:'+REGION_COLOR[r]+';--cf:#333">'+esc(r)+'（'+(counts[r]||0)+' '+L("首","songs")+'）</button>'}).join("")
 +(state.all.region?'<button type="button" class="chk" data-region="">'+L("清除篩選","Clear filter")+'</button>':"")
