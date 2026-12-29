@@ -363,6 +363,16 @@ body{font-family:"Noto Sans TC","Noto Sans JP",sans-serif!important}.alltile[dat
 .sd-designer{color:var(--dim);white-space:normal;min-width:72px}
 .sd-bpm{font-weight:800}
 @media(max-width:560px){.sd-overlay{align-items:flex-end;padding:0}.sd-panel{width:100%;max-height:92vh;border-radius:20px 20px 0 0;transform:translateY(28px) scale(.99)}.sd-jacket{width:82px;height:82px}.sd-title{font-size:18px}}
+.region-panel{width:min(680px,100%)}
+.region-map{position:relative;height:min(58vh,520px);min-height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(160deg,#1b2140,#2a1e4a 55%,#123a4a)}
+.region-map-bg{position:absolute;inset:0;width:100%;height:100%}
+.region-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;max-width:34%;padding:8px 12px;border-radius:14px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 22%,rgba(10,12,24,.72));color:#fff;cursor:pointer;transition:transform .18s ease,background .18s ease;backdrop-filter:blur(2px)}
+.region-pin:hover,.region-pin:focus-visible{transform:translate(-50%,-50%) scale(1.06);outline:none}
+.region-pin.on{background:var(--c);color:#222;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 8px 22px rgba(0,0,0,.4)}
+.region-pin-name{font-weight:900;font-size:15px;white-space:nowrap}
+.region-pin-sub{font-size:10px;opacity:.85;text-align:center;line-height:1.3}
+.region-pin-count{font-size:11px;font-weight:800;opacity:.9}
+@media(max-width:560px){.region-map{min-height:440px}.region-pin{padding:6px 8px;max-width:38%}.region-pin-name{font-size:13px}.region-pin-sub{display:none}}
 @media(prefers-reduced-motion:reduce){.sd-backdrop,.sd-panel{transition:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><style>
@@ -386,7 +396,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.28-2</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-1</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -706,7 +716,7 @@ function matchedAliases(aliases,query){var q=query.trim().toLowerCase();if(!q||!
 var state={tab:"home",versionKey:"廻",homePlate:"ap",
  ver:{diff:"總覽",query:"",sort:"constant",cat:"全部",level:"全部難度",onlyMissing:false,plate:"ap"},
  tit:{query:"",filter:"all",cat:"全部",otherCat:"全部",level:"全部難度",sort:"category",ver:"全部版本",obtainable:true,jp:false,deleted:false},
- all:{query:"",cats:[],ver:"全部版本",charts:[],diffs:[],levelMin:"",levelMax:"",levelMode:"level",sort:"constant",sortDir:"desc",shown:100,mode:"grid"}};
+ all:{query:"",cats:[],region:"",ver:"全部版本",charts:[],diffs:[],levelMin:"",levelMax:"",levelMode:"level",sort:"constant",sortDir:"desc",shown:100,mode:"grid"}};
 var app=document.getElementById("app"),mainEl=document.getElementById("main");
 /* ---------- crossfade animation (ported from original Crossfade) ----------
    Switches keep the previous content as an overlay layer that fades/slides
@@ -1182,6 +1192,38 @@ ov.classList.remove("open");ov.classList.add("closing");
 setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov)},240);
 document.body.style.overflow="";
 if(detailLastFocus&&detailLastFocus.focus)try{detailLastFocus.focus()}catch(e){}}
+var regionOverlay=null;
+function closeRegionMap(){if(!regionOverlay)return;var ov=regionOverlay;regionOverlay=null;ov.classList.add("closing");ov.classList.remove("open");document.body.style.overflow="";setTimeout(function(){ov.remove()},260)}
+function openRegionMap(){
+closeRegionMap();
+var counts={};allCards().forEach(function(x){var r=regionOf(x);if(r)counts[r]=(counts[r]||0)+1});
+var pos={"初始地區":[50,6],"終末地區":[12,30],"世界樹地區":[88,30],"Black Rose地區":[12,72],"神樣地區":[88,72],"青春地區":[50,88],"PRiSM地區":[50,47]};
+var ov=document.createElement("div");ov.className="sd-overlay region-overlay";
+ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label",L("原創區域篩選","Original region filter"));
+ov.innerHTML='<div class="sd-backdrop" data-region-close="1"></div>'
++'<div class="sd-panel region-panel"><button type="button" class="sd-close" data-region-close="1" aria-label="'+L("關閉","Close")+'">✕</button>'
++'<h3 class="sd-title" style="padding-right:40px">'+L("原創區域篩選","Original Region Filter")+'</h3>'
++'<p class="dim" style="margin:2px 0 12px;font-size:13px">'+L("點地圖上的地區，只看該區的 maimai 原創曲；再點一次已選地區可取消。","Tap a region on the map to show only its maimai originals; tap the selected region again to clear.")+'</p>'
++'<div class="region-map" role="group" aria-label="'+L("maimai 世界地圖","maimai world map")+'">'
++'<svg class="region-map-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="rmg" cx="50%" cy="47%" r="65%"><stop offset="0%" stop-color="#ff5da2" stop-opacity=".35"/><stop offset="45%" stop-color="#4a9eff" stop-opacity=".22"/><stop offset="100%" stop-color="#9b4dff" stop-opacity=".30"/></radialGradient></defs><rect width="100" height="100" fill="url(#rmg)"/><circle cx="50" cy="47" r="17" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".7" stroke-dasharray="2 2"/><path d="M50 47 L50 12 M50 47 L16 32 M50 47 L84 32 M50 47 L16 70 M50 47 L84 70 M50 47 L50 84" stroke="rgba(255,255,255,.35)" stroke-width=".7" stroke-dasharray="2 2"/></svg>'
++REGION_ORDER.slice(0,7).map(function(r){var on=state.all.region===r;
+return'<button type="button" class="region-pin'+(on?" on":"")+'" data-region="'+esc(r)+'" aria-pressed="'+on+'" style="left:'+pos[r][0]+'%;top:'+pos[r][1]+'%;--c:'+REGION_COLOR[r]+'"><span class="region-pin-name">'+esc(r)+'</span><span class="region-pin-sub">'+esc(REGION_SUB[r])+'</span><span class="region-pin-count">'+(counts[r]||0)+' '+L("首","songs")+'</span></button>'}).join("")
++'</div>'
++'<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">'
++'<button type="button" class="chk'+(state.all.region==="其他"?" on":"")+'" data-region="其他" aria-pressed="'+(state.all.region==="其他")+'" style="--c:'+REGION_COLOR["其他"]+';--cf:#333">'+L("其他","Other")+'（'+(counts["其他"]||0)+' '+L("首","songs")+'）</button>'
++(state.all.region?'<button type="button" class="chk" data-region="">'+L("清除篩選","Clear filter")+'</button>':"")
++'</div></div>';
+document.body.appendChild(ov);regionOverlay=ov;document.body.style.overflow="hidden";
+requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add("open")})});
+ov.addEventListener("click",function(ev){
+if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("data-region-close")){closeRegionMap();return}
+var b=ev.target&&ev.target.closest?ev.target.closest("[data-region]"):null;if(!b)return;
+var r=b.getAttribute("data-region");
+state.all.region=(r&&state.all.region!==r)?r:"";
+if(state.all.region)state.all.cats=["maimai"];
+state.all.shown=100;closeRegionMap();render()});
+var cb=ov.querySelector(".sd-close");if(cb)cb.focus()}
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&regionOverlay)closeRegionMap()});
 function openSongDetail(x,focusDiff,focusLevel){
 closeSongDetail();
 var charts=x.charts.slice();
@@ -1219,7 +1261,7 @@ ov.innerHTML='<div class="sd-backdrop" data-sd-close="1"></div>'
 +(jacket?'<img class="sd-jacket" src="'+jacket+'" alt="" referrerpolicy="no-referrer">':'<div class="sd-jacket sd-nojacket">'+esc(dispSong(x.song).slice(0,2))+'</div>')
 +'<div class="sd-titlewrap"><h3 class="sd-title">'+esc(dispSong(x.song))+'</h3>'
 +(x.artist?'<div class="sd-artist">'+esc(x.artist)+'</div>':"")
-+'<div class="sd-meta">'+allMeta(x,false)+(bpm!=null?'<span class="chip sd-bpm">BPM '+esc(String(bpm))+'</span>':"")+'</div>'
++'<div class="sd-meta">'+allMeta(x,false)+(regionOf(x)&&regionOf(x)!=="其他"?'<span class="chip" style="background:'+REGION_COLOR[regionOf(x)]+';color:#333;font-weight:800">'+esc(regionOf(x))+'</span>':"")+(bpm!=null?'<span class="chip sd-bpm">BPM '+esc(String(bpm))+'</span>':"")+'</div>'
 +'</div></div>'
 +'<div class="sd-tablewrap"><table class="sd-table"><thead><tr>'
 +'<th>'+L("難度","Diff.")+'</th><th>'+L("定數","Const.")+'</th><th>'+L("成績","Score")+'</th><th>FC / Sync</th><th>DX</th><th>'+L("音符","Notes")+'</th><th>'+L("譜師","Designer")+'</th>'
@@ -1294,6 +1336,14 @@ var pool=exact.length?exact:list.filter(function(e){return c.difficulty!=="UTAGE
 var names=[];pool.forEach(function(e){if(names.indexOf(e.designer)<0)names.push(e.designer)});
 return names.length===1?names[0]:names.join(" ")}
 function designerHit(x,c,q){var d=designerOf(x,c);return !!d&&keywordHit(d,q)}
+/* 原創區域對照（2026-12-29）：gamerch 各エリア頁ちほー報酬/解禁/Perfect Challenge＋KALEIDXSCOPE 門曲，
+   Black Rose 另含言ノ葉 STD 與故事曲、神様/PRiSM 另含 bonus 清單中的關連原創曲；未列的 maimai 分類曲＝其他 */
+var REGION_ORDER=["初始地區","終末地區","世界樹地區","Black Rose地區","神樣地區","青春地區","PRiSM地區","其他"];
+var REGION_SUB={"初始地區":"はじまり・しゅわしゅわ・宇宙すてーしょん・ハピフェス・パーリィ・なないろ・トリコロ","終末地區":"メトロポリス・kawaii","世界樹地區":"ドラゴン","Black Rose地區":"BLACK ROSE","神樣地區":"天界・高天原","青春地區":"青春・みかんヶ岡・スカイストリート","PRiSM地區":"7sRef","其他":"未歸入七區的原創曲"};
+var REGION_COLOR={"初始地區":"#f5c542","終末地區":"#5a5f7a","世界樹地區":"#e05252","Black Rose地區":"#9b4dff","神樣地區":"#dfe6f2","青春地區":"#4a9eff","PRiSM地區":"#ff5da2","其他":"#9aa0b5"};
+var REGION_SONGS={"初始地區": ["でらっくmaimai♪てんてこまい!", "超常マイマイン", "P-qoq", "MAXRAGE", "ここからはじまるプロローグ。", "絡めトリック利己ライザー", "モ°ルモ°ル", "UniTas", "ぼくたちいつでも　しゅわっしゅわ！", "Boys O’Clock", "居並ぶ穀物と溜息まじりの運送屋", "ARAIS", "Paradisoda", "VANTABLACK RAVER", "時計の国のジェミニ", "Xenovcipher", "とびだせ！TO THE COSMIC!!", "噛み係", "トリアージ", "NAGAREBOSHI☆ROCKET", "ミルキースター・シューティングスター", "ｉｓｏｐｈｏｔｅ", "パラマウント☆ショータイム！！", "Strive against fate", "ホシシズク", "Rainbow Rush Story", "Tricolor⁂circuS", "[X]", "トノサマビーム", "Comet Panto Men!", "ツムギボシ", "NOIZY BOUNCE", "サンバディ！", "Horoscope Express", "Party☆People☆Princess", "エスオーエス", "のじゃロリック", "Edelweiss", "QuiQ", "Fraq", "ウタヒメナイトストーム", "Feel The Luv", "Åntinomiε", "CiRCLE CAMPAiGN", "Magical Paradox", "殿ッ！？ご乱心！？", "KNØCK ØUT!!", "Aides", "Treasure Chest Expedition", "ソテリア", "プリズム△▽リズム"], "終末地區": ["Scarlet Wings", "Technicians High", "魔ジョ狩リ", "TwisteD! XD", "Blows Up Everything", "Flashkick", "STEEL TRANSONIC", "Stardust Memories", "My My My", "Aetheric Energy", "Komplexe", "Beautiful Future", "Mutation", "Never Give Up!", "Starry Colors", "ほしぞらスペクタクル", "VIIIbit Explorer", "Round Round Spinning Around", "Alcyone", "Raven Emperor", "Yorugao", "Irresistible", "HAGAKIRI", "HECATONCHEIR", "N3V3R G3T OV3R", "You Mean the World to Me", "Neon Kingdom", "#狂った民族２ PRAVARGYAZOOQA", "VSpook!", "ぽわわん劇場", "my flow", "POWER OF UNITY", "Energizing Flame", "Cider P@rty", "勦滅", "Lunatic Vibes", "Bloody Trail", "Flashback", "Colorfull:Encounter", "雨露霜雪", "宙天", "真空都市", "Eternal Return", "ぱぱぱらビーチ", "Get U ♭ack", "TAKE CONTROL", "HyperdrivE", "Paradoxical Empress", "RONDØ"], "世界樹地區": ["キリキリ舞Mine", "福宿音屋魂音泉", "Now or Never", "一か罰", "隠密あんみつDX", "地球", "Churros Parlor", "超熊猫的周遊記（ワンダーパンダートラベラー）", "RE:INCARNATED DRAGNER", "Beginning together!", "Shining Ray ～僕らの絆～", "DEVOTION", "概して過誤", "Unfinished Epic", "忙シー日", "FLΛME/FRΦST"], "Black Rose地區": ["Secret Sleuth", "BLACK ROSE", "シアトリカル・ケース", "パーフェクション", "デーモンベット", "分解収束テイル", "にゃーにゃー冒険譚", "Mystic Parade", "Cry Cry Cry", "地獄", "シスターシスター", "オールマスター", "STRAY", "クロノイデア", "有明/Ariake", "言ノ葉カルマ", "悪戯", "言ノ葉遊戯", "りばーぶ", "洗脳", "Barbed Eye", "空威張りビヘイビア", "分からない", "天国と地獄 -言ノ葉リンネ-", "相思創愛", "咲キ誇レ常世ノ華", "ヤミツキ", "ワードワードワード", "ステップアンドライム", "届かない花束", "アンビバレンス"], "神樣地區": ["アポカリプスに反逆の焔を焚べろ", "TEmPTaTiON", "GRÄNDIR", "渦状銀河のシンフォニエッタ", "封焔の135秒", "ワンダーシャッフェンの法則", "BIRTH", "Regulus", "Last Samurai", "蒼穹舞楽", "AMABIE", "華の集落、秋のお届け", "星詠みとデスペラード", "BLACK SWAN", "星空パーティーチューン", "チューリングの跡", "Swift Swing", "Sage", "Beat Opera op.1", "星見草", "\"411Ψ892\"", "康莊大道", "Geranium", "The Cursed Doll", "RondeauX of RagnaroQ", "ℝ∈Χ LUNATiCA", "Ourania", "天蓋", "Deicide", "ミクマリ", "雲外蒼電 -Dreaming Voltage-", "鬼女紅妖", "華天月兎", "Story Continued", "SERAPHIC SYNDROME", "終幕の傀儡", "Aegisfortia", "氷滅の135小節", "Revive The Rave", "SILENT BLUE", "U&iVERSE -銀河鸞翔-", "Latent Kingdom", "ここからはじまるプロローグ。 (Kanon Remix)", "False Amber (from the Black Bazaar, Or by A Kervan Trader from the Lands Afar, Or Buried Beneath the Shifting Sands That Lead Everywhere but Nowhere)"], "青春地區": ["STEREOSCAPE", "Crazy Circle", "シエルブルーマルシェ", "ブレインジャックシンドローム", "共鳴", "Ututu", "REAL VOICE", "ユメヒバナ", "オリフィス", "パラボラ", "星めぐり、果ての君へ。", "スローアライズ", "生命不詳", "チエルカ／エソテリカ", "RIFFRAIN", "Falling", "ピリオドサイン", "群青シグナル", "アンバークロニクル", "リフヴェイン", "宵の鳥", "Kairos", "フェイクフェイス・フェイルセイフ", "シックスプラン", "フタタビ", "ふらふらふら、", "パラドクスイヴ", "YKWTD", "184億回のマルチトニック", "果ての空、僕らが見た光。", "スローグロー", "ECHO,", "Phase: Theatre", "Sky Trails"], "PRiSM地區": ["Trick tear", "前衛的Landscape", "ヨミビトシラズ", "躯樹の墓守", "Jouez Avec Moi?", "白花の天使", "Metamorphosism", "World's end loneliness", "Redemption", "Ether Second", "The Great Banquet", "Straight into the lights", "IMBRUED:FLUX", "砂の函", "Amereistr", "World's end BLACKBOX", "Xaleid◆scopiX", "7thSense", "Hyper Active", "天火明命", "PANDORA PARADOXXX", "AFTER PANDORA", "BREaK! BREaK! BREaK!"]};
+var REGION_MAP={};Object.keys(REGION_SONGS).forEach(function(r){REGION_SONGS[r].forEach(function(x){REGION_MAP[x]=r})});
+function regionOf(x){if(!x||catName(x.category)!=="maimai")return null;return REGION_MAP[x.rawSong]||REGION_MAP[x.song]||"其他"}
 function allView(){var s=state.all,q=s.query.trim().toLowerCase(),cards=allCards();
 var mode=s.mode==="list"?"list":"grid";
 var diffOpts=["BASIC","ADVANCED","EXPERT","MASTER","Re:MASTER","UTAGE"];
@@ -1316,15 +1366,16 @@ var maxInvalid=constMode?maxConst===-1:maxRank===-1;
 var rangeInvalid=minInvalid||maxInvalid;
 var rangeReversed=constMode?(minConst!=null&&minConst>=0&&maxConst!=null&&maxConst>=0&&minConst>maxConst):(minRank>0&&maxRank>0&&minRank>maxRank);
 var rangeLabel=constMode?L("定數","Constant"):L("等級","Level");
-var anyChecked=s.cats.length+s.charts.length+s.diffs.length>0;
+var anyChecked=s.cats.length+s.charts.length+s.diffs.length+(s.region?1:0)>0;
 /* 勾選組內 OR、組間 AND；版本選單與等級範圍也一起 AND。某勾選組未勾＝該組全部 */
 var list=cards.filter(function(x){
 if(s.cats.length&&s.cats.indexOf(catName(x.category))<0)return false;
+if(s.region&&regionOf(x)!==s.region)return false;
 if(effVer!=="全部版本"&&!(effVer==="宴会場"?x.utage:x.versionKey===effVer))return false;
 if(s.charts.length&&s.charts.indexOf(x.type)<0)return false;
 x._songHit=!q||keywordHit(x.song,q)||keywordHit(x.artist,q)||keywordHit(x.aliases,q)
 ||(x.buddy&&keywordHit("buddy バディ",q))||(x.utage&&keywordHit("utage 宴会場",q))
-||allEnAliases(x.rawSong).some(function(a){return keywordHit(a,q)});
+||allEnAliases(x.rawSong).some(function(a){return keywordHit(a,q)})||(regionOf(x)&&keywordHit(regionOf(x)+" "+(REGION_SUB[regionOf(x)]||""),q));
 if(q&&!x._songHit&&!x.charts.some(function(c){return designerHit(x,c,q)}))return false;
 return true});
 /* 一格／一列一張譜面：同一首歌的各難度分開成獨立項目 */
@@ -1377,6 +1428,7 @@ return'<h2 style="margin:0;font-size:20px;font-weight:900">'+L("全曲","All Son
 +'<input type="search" aria-label="'+L("搜尋曲名、曲師或別名","Search title, artist, or alias")+'" placeholder="'+L("例如：FREEDOM DiVE、消失、buddy…","e.g. FREEDOM DiVE, 消失, buddy…")+'" data-in="all-query" value="'+esc(s.query)+'" style="margin-top:12px;width:100%;padding:10px 16px;font-size:16px">'
 +'<div class="allfilters">'
 +allChkGroup(L("分類","Category"),"cats",catOpts.map(function(c){return{v:c,label:catLabel(c),color:CAT_COLOR[c],fg:"#333"}}),s.cats)
++'<div class="fgroup"><span class="flab" aria-hidden="true">'+L("原創","Original")+'</span><button type="button" class="chk regionbtn'+(s.region?" on":"")+'" data-act="all-region-open" aria-haspopup="dialog" title="'+L("用地圖選原創曲所屬地區","Pick an original-song region on the map")+'"'+(s.region?' style="--c:'+REGION_COLOR[s.region]+';--cf:#333"':"")+'>'+(s.region?esc(s.region):L("原創區域篩選","Region filter"))+'</button>'+(s.region?'<button type="button" class="chk" data-act="all-region-clear" aria-label="'+L("清除原創區域篩選","Clear region filter")+'">✕</button>':"")+'</div>' 
 +'<div class="fgroup"><label class="flab" for="all-ver-select">'+L("版本","Version")+'</label>'
 +'<select id="all-ver-select" class="allversel" aria-label="'+L("樂曲版本篩選","Filter by version")+'" data-in="all-ver"><option value="全部版本"'+(effVer==="全部版本"?" selected":"")+'>'+L("全部版本","All versions")+'</option>'
 +verOpts.map(function(v){return'<option value="'+esc(v.key)+'"'+(effVer===v.key?" selected":"")+'>'+esc(versionName(v.key)+" · "+v.label)+'</option>'}).join("")
@@ -1994,7 +2046,9 @@ var lb=app.querySelector('[data-act="all-level-link"]');if(lb)lb.focus({preventS
 else if(act==="all-level-mode"){state.all.levelMode=state.all.levelMode==="constant"?"level":"constant";
 state.all.levelMin="";state.all.levelMax="";state.all.shown=100;render();
 var mb=app.querySelector('[data-act="all-level-mode"]');if(mb)mb.focus({preventScroll:true})}
-else if(act==="all-clear"){state.all.cats=[];state.all.charts=[];state.all.diffs=[];state.all.shown=100;render()}
+else if(act==="all-clear"){state.all.cats=[];state.all.charts=[];state.all.diffs=[];state.all.region="";state.all.shown=100;render()}
+else if(act==="all-region-open"){openRegionMap()}
+else if(act==="all-region-clear"){state.all.region="";state.all.shown=100;render()}
 else if(el.id==="dl-b50")downloadB50()});
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="dl-b50")downloadB50()});
 function bindInputs(){app.querySelectorAll("[data-in]").forEach(function(el){
