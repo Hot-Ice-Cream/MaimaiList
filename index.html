@@ -401,7 +401,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-35</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-36</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -640,7 +640,7 @@ function artistOf(song){return DATA.artists[normTitle(song)]||""}
 function aliasesOf(song){return DATA.aliases.exact[song]||DATA.aliases.norm[normTitle(song)]||""}
 function aliasesOfField(f){var seen={},out=[];f.split(/[/、]/).forEach(function(p){var a=aliasesOf(p.trim());if(a&&!seen[a]){seen[a]=1;out.push(a)}});return out.join(" ")}
 function artistsOf(f){var seen={},out=[];f.split(/[/、]/).forEach(function(p){var a=artistOf(p.trim());if(a&&!seen[a]){seen[a]=1;out.push(a)}});return out.join(" / ")}
-var DIFF_COLOR={BASIC:"#58b368",ADVANCED:"#e8a812",EXPERT:"#e84a4a",MASTER:"#9b4dff","Re:MASTER":"#8a8fa8",UTAGE:"#e84393"};
+var DIFF_COLOR={BASIC:"#58b368",ADVANCED:"#e8a812",EXPERT:"#e84a4a",MASTER:"#9b4dff","Re:MASTER":"#8f7fc0",UTAGE:"#e84393"};
 var DIFF_SHORT={BASIC:"BAS",ADVANCED:"ADV",EXPERT:"EXP",MASTER:"MAS","Re:MASTER":"Re:M",UTAGE:"U·TA·GE"};
 /* BUDDY 宴譜清單：成績資料的譜面欄全為 UTAGE、無 Buddy 之分，故依
    SilentBlue.RemyWiki 宴会場一覽的 (B) 標記逐張對照（2026-12-20 核對，
@@ -1133,7 +1133,7 @@ var v=SONG_ALIAS[k];(allEnAlias[v]=allEnAlias[v]||[]).push(k)})}
 return allEnAlias[song]||[]}
 function allRank(c){return rankLabel(c.achievement)}
 function allSyncLabel(c){return SYNC_LABEL[c.sync]||(c.sync==="SYNC"?"SYNC":"")}
-function allDiffChip(c,useConst){var bg=c.difficulty==="Re:MASTER"?"#f2f3f8":(DIFF_COLOR[c.difficulty]||"#9b4dff");
+function allDiffChip(c,useConst){var bg=c.difficulty==="Re:MASTER"?"#e6def6":(DIFF_COLOR[c.difficulty]||"#9b4dff");
 var fg=c.difficulty==="Re:MASTER"?"#43256e":"#fff";
 return'<span class="alldiff" title="'+esc(c.difficulty)+'" style="background:'+bg+';color:'+fg+'">'+esc(c.difficulty==="UTAGE"?"宴":(DIFF_SHORT[c.difficulty]||c.difficulty))+' '+esc(useConst&&c.constant!=null?c.constant.toFixed(1):c.level)+'</span>'}
 function allBadges(c){var sy=allSyncLabel(c);
@@ -1443,7 +1443,7 @@ return'<h2 style="margin:0;font-size:20px;font-weight:900">'+L("全曲","All Son
 +(hasUtage?'<option value="宴会場"'+(effVer==="宴会場"?" selected":"")+'>宴会場 · U·TA·GE</option>':"")
 +'</select></div>'
 +allChkGroup(L("譜面","Chart"),"charts",[{v:"STD",label:"STD",color:"#5e9eff"},{v:"DX",label:"DX",color:"#14b8c4"},{v:"UTAGE",label:"UTAGE",color:DIFF_COLOR.UTAGE},{v:"BUDDY",label:"BUDDY",color:"#9b4dff"}],s.charts)
-+allChkGroup(L("難度","Difficulty"),"diffs",diffOpts.map(function(d){return{v:d,label:d,color:d==="Re:MASTER"?"#e8eaf2":DIFF_COLOR[d],fg:(d==="ADVANCED"||d==="Re:MASTER")?"#333":undefined}}),s.diffs)
++allChkGroup(L("難度","Difficulty"),"diffs",diffOpts.map(function(d){return{v:d,label:d,color:d==="Re:MASTER"?"#dcd0f2":DIFF_COLOR[d],fg:d==="ADVANCED"?"#333":(d==="Re:MASTER"?"#43256e":undefined)}}),s.diffs)
 /* 等級範圍旁的「定數」勾選：沒勾＝等級模式、勾了＝定數模式（樣式同其他勾選） */
 +'<div class="fgroup"><span class="flab" aria-hidden="true">'+L("等級","Level")+'</span>'
 +'<button type="button" class="chk'+(constMode?" on":"")+'" data-act="all-level-mode" aria-pressed="'+constMode+'" title="'+L("勾選後改用定數範圍篩選，例如 13.7～14.0","Filter by constant range instead, e.g. 13.7–14.0")+'">'+L("定數","Constant")+'</button>'
