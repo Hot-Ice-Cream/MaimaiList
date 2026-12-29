@@ -420,7 +420,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-43</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-44</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -679,7 +679,7 @@ function isBuddyChart(r){return r.difficulty==="UTAGE"&&(!!BUDDY_UTAGE[normSongK
 var CAT_COLOR={maimai:"#e58683","オンゲキ＆CHUNITHM":"#77caf9","GAME＆VARIETY":"#83ed88","niconico＆VOCALOID™":"#80f7bf","niconico＆VOCALOID":"#80f7bf","東方Project":"#c18ef7","POPS＆ANIME":"#ef9936","宴会場":"#ffb3d9","組曲":"#f4b8d0","其他":"#d9d9d9"};
 var FC_COLOR={"AP+":"#ffa975",AP:"#ffd160","FC+":"#d1fc7a",FC:"#7aeb96"};
 var SYNC_LABEL={"FSD+":"FDX+",FSD:"FDX","FS+":"FS+",FS:"FS",SYNC:"SYNC"};
-var SYNC_COLOR={"FDX+":"#ffc8aa",FDX:"#ffe5a0","FS+":"#bfe1f6",FS:"#bfe1f6",SYNC:"#ffffff"};
+var SYNC_COLOR={"FDX+":"#ffc8aa",FDX:"#ffe5a0","FS+":"#35b6ff",FS:"#35b6ff",SYNC:"#ffffff"};
 function achColor(a){if(a==null)return"#d9d9d9";var v=a>101?a/2:a;if(v>=101)return"#ffa975";if(v>=100.5)return v<100.625?"#ffecb3":v<100.75?"#ffe082":v<100.875?"#ffd54f":"#ffc107";if(v>=100)return v<100.125?"#cfe2f3":v<100.25?"#a9cdec":v<100.375?"#7fb2e5":"#5b9bd5";if(v>=97)return"#d9ead3";return"#f4cccc"}
 var PLATES=[{key:"sss",label:"将",sub:"SSS",color:"#39d0e8"},{key:"fc",label:"極",sub:"FC",color:"#7aeb96"},{key:"ap",label:"神",sub:"AP",color:"#ffd160"},{key:"fdx",label:"舞舞",sub:"FDX",color:"#ff5da2"}];
 function chartAchieved(c,plate){if(plate==="sss")return isSSS(c);if(plate==="fc")return isFC(c);if(plate==="ap")return isAP(c);return isFDX(c)}
@@ -1602,7 +1602,7 @@ ctx.shadowColor="rgba(0,0,0,0.85)";ctx.shadowBlur=5;ctx.fillStyle="#fff";
 ctx.font="900 "+(12.5*u)+"px Verdana, sans-serif";ctx.textBaseline="middle";
 ctx.fillText(String(x.rating),tx+pad2+22.2*u,ty+pad2+chipH/2+.5);ctx.textBaseline="alphabetic";
 if(FC_COLOR[x.fc])drawChip(x.fc,FC_COLOR[x.fc],"#222",tx+tileW-pad2-21*u,ty+pad2,21*u);
-if(SYNC_LABEL[x.sync])drawChip(SYNC_LABEL[x.sync],SYNC_COLOR[SYNC_LABEL[x.sync]]||"#bfe1f6",SYNC_LABEL[x.sync]==="SYNC"?"#2470d8":"#222",tx+tileW-pad2-21*u,ty+pad2+chipH+1.6*u,21*u);
+if(SYNC_LABEL[x.sync])drawChip(SYNC_LABEL[x.sync],SYNC_COLOR[SYNC_LABEL[x.sync]]||"#35b6ff",SYNC_LABEL[x.sync]==="SYNC"?"#2470d8":"#222",tx+tileW-pad2-21*u,ty+pad2+chipH+1.6*u,21*u);
 ctx.shadowColor="rgba(0,0,0,0.85)";ctx.shadowBlur=5;ctx.fillStyle="#fff";
 ctx.font="900 "+(9.5*u)+"px Verdana, 'Noto Sans TC', sans-serif";
 var title2=dispSong(x.song);while(ctx.measureText(title2).width>90*u&&title2.length>1)title2=title2.slice(0,-1);
@@ -1692,7 +1692,7 @@ var T2S={"當":"当","為":"为","僕":"仆","與":"与","專":"专","東":"东"
 function simpify(s){return s.split("").map(function(c){return T2S[c]||c}).join("")}
 function keywordHit(hay,q){if(!q)return true;var AL={"初音未來":"初音ミク","初音未来":"初音ミク","鏡音鈴":"鏡音リン","镜音铃":"鏡音リン","鏡音連":"鏡音レン","镜音连":"鏡音レン","巡音流歌":"巡音ルカ","結月緣":"結月ゆかり","结月缘":"結月ゆかり","音街鰻":"音街ウナ","音街鳗":"音街ウナ","歌愛雪":"歌愛ユキ","歌爱雪":"歌愛ユキ","重音teto":"重音テト","重音泰特":"重音テト","洛天依":"洛天依","言和":"言和","樂正綾":"樂正綾","乐正绫":"樂正綾","東方":"東方","东方":"東方","寶可夢":"ポケモン","宝可梦":"ポケモン","神奇寶貝":"ポケモン","數碼寶貝":"デジモン","数码宝贝":"デジモン","哆啦a夢":"ドラえもん","哆啦a梦":"ドラえもん","小叮噹":"ドラえもん","蠟筆小新":"クレヨンしんちゃん","蜡笔小新":"クレヨンしんちゃん","櫻桃小丸子":"ちびまる子ちゃん","樱桃小丸子":"ちびまる子ちゃん","海賊王":"ONE PIECE","海贼王":"ONE PIECE","航海王":"ONE PIECE","火影忍者":"NARUTO","鬼滅之刃":"鬼滅の刃","鬼灭之刃":"鬼滅の刃","進擊的巨人":"進撃の巨人","进击的巨人":"進撃の巨人","咒術迴戰":"呪術廻戦","咒术回战":"呪術廻戦","間諜家家酒":"SPY×FAMILY","间谍过家家":"SPY×FAMILY","我推的孩子":"推しの子","葬送的芙莉蓮":"葬送のフリーレン","葬送的芙莉莲":"葬送のフリーレン","藥師少女的獨語":"薬屋のひとりごと","药师少女的独语":"薬屋のひとりごと","人龍":"龍が如く","如龍":"龍が如く","人中之龍":"龍が如く","人中之龙":"龍が如く"};for(var k in AL){if(q.indexOf(k)>=0)q=q.split(k).join(AL[k].toLowerCase())}var h=hay.toLowerCase();return h.indexOf(q)>=0||simpify(h).indexOf(simpify(q))>=0}
 var OTHER_CATS=["PLAY","RATING","段位","CIRCLE","オトモダチ対戦","全國大賽","KALEIDXSCOPE","地圖關聯","旅伴覺醒","夥伴親密度","音擊連動","實績","舊框引繼","舊框","樂曲成績","特殊","其他"];
-var OTHER_CAT_COLOR={PLAY:"#bfe1f6",RATING:"#ffd160","段位":"#f4cccc",CIRCLE:"#d9ead3","オトモダチ対戦":"#ffe5a0","全國大賽":"#f9cb9c",KALEIDXSCOPE:"#d9d2e9","地圖關聯":"#b6d7a8","旅伴覺醒":"#f4b8d0","夥伴親密度":"#ffc8dd","音擊連動":"#a9cdec","實績":"#e6d7b8","舊框引繼":"#d9d9d9","舊框":"#cbb8a6","樂曲成績":"#cfe2f3","特殊":"#e8b4f0","其他":"#e8e8e8"};
+var OTHER_CAT_COLOR={PLAY:"#35b6ff",RATING:"#ffd160","段位":"#f4cccc",CIRCLE:"#d9ead3","オトモダチ対戦":"#ffe5a0","全國大賽":"#f9cb9c",KALEIDXSCOPE:"#d9d2e9","地圖關聯":"#b6d7a8","旅伴覺醒":"#f4b8d0","夥伴親密度":"#ffc8dd","音擊連動":"#a9cdec","實績":"#e6d7b8","舊框引繼":"#d9d9d9","舊框":"#cbb8a6","樂曲成績":"#cfe2f3","特殊":"#e8b4f0","其他":"#e8e8e8"};
 function isMedley(song,condition){if(!song)return false;
 if(song.indexOf("/ /")>=0||/ \/ \[[^\]]+\]/.test(song)||song.indexOf("、 /")>=0||song.trim().slice(-1)==="/")return true;
 if(/一道/.test(condition)&&!/3\s*回/.test(condition)&&/[/、]/.test(song))return true;
