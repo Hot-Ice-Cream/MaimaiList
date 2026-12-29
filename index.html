@@ -420,7 +420,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-42</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-43</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -471,7 +471,8 @@ var SCORES=[];var SOURCE_LABEL="";var SOURCE_KIND="loading";var SOURCE_DETAIL=""
 function dispSong(s){return s==="x0o0x_"?"（無曲名）":s}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function num(v){if(v==null||v==="")return null;var n=Number(String(v).replace("%",""));return isNaN(n)?null:n}
-function toScore(a){return{song:a[0],category:a[1],version:a[2],chart:a[3],difficulty:a[4],level:String(a[5]),achievement:num(a[6]),rank:a[7]||"",fc:a[8]||"",sync:a[9]||"",constant:num(a[10]),dxStar:String(a[11]==null?"":a[11]),dxScore:String(a[12]==null?"":a[12])}}
+function normSync(v){v=String(v||"").trim().toUpperCase();return{"SYNC PLAY":"SYNC",FDX:"FSD","FDX+":"FSD+"}[v]||v}
+function toScore(a){return{song:a[0],category:a[1],version:a[2],chart:a[3],difficulty:a[4],level:String(a[5]),achievement:num(a[6]),rank:a[7]||"",fc:a[8]||"",sync:normSync(a[9]),constant:num(a[10]),dxStar:String(a[11]==null?"":a[11]),dxScore:String(a[12]==null?"":a[12])}}
 function normSongKey(s){return String(s).toLowerCase().replace(/腦/g,"脳")
 .replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/［/g,"[").replace(/］/g,"]")
 .replace(/（/g,"(").replace(/）/g,")").replace(/～/g,"~").replace(/\s+/g,"")}
@@ -677,8 +678,8 @@ var BUDDY_UTAGE={};
 function isBuddyChart(r){return r.difficulty==="UTAGE"&&(!!BUDDY_UTAGE[normSongKey(r.song)]||/buddy/i.test(r.chart||"")||(r.achievement!=null&&r.achievement>101))}
 var CAT_COLOR={maimai:"#e58683","オンゲキ＆CHUNITHM":"#77caf9","GAME＆VARIETY":"#83ed88","niconico＆VOCALOID™":"#80f7bf","niconico＆VOCALOID":"#80f7bf","東方Project":"#c18ef7","POPS＆ANIME":"#ef9936","宴会場":"#ffb3d9","組曲":"#f4b8d0","其他":"#d9d9d9"};
 var FC_COLOR={"AP+":"#ffa975",AP:"#ffd160","FC+":"#d1fc7a",FC:"#7aeb96"};
-var SYNC_LABEL={"FSD+":"FDX+",FSD:"FDX","FS+":"FS+",FS:"FS"};
-var SYNC_COLOR={"FDX+":"#ffc8aa",FDX:"#ffe5a0","FS+":"#bfe1f6",FS:"#bfe1f6"};
+var SYNC_LABEL={"FSD+":"FDX+",FSD:"FDX","FS+":"FS+",FS:"FS",SYNC:"SYNC"};
+var SYNC_COLOR={"FDX+":"#ffc8aa",FDX:"#ffe5a0","FS+":"#bfe1f6",FS:"#bfe1f6",SYNC:"#ffffff"};
 function achColor(a){if(a==null)return"#d9d9d9";var v=a>101?a/2:a;if(v>=101)return"#ffa975";if(v>=100.5)return v<100.625?"#ffecb3":v<100.75?"#ffe082":v<100.875?"#ffd54f":"#ffc107";if(v>=100)return v<100.125?"#cfe2f3":v<100.25?"#a9cdec":v<100.375?"#7fb2e5":"#5b9bd5";if(v>=97)return"#d9ead3";return"#f4cccc"}
 var PLATES=[{key:"sss",label:"将",sub:"SSS",color:"#39d0e8"},{key:"fc",label:"極",sub:"FC",color:"#7aeb96"},{key:"ap",label:"神",sub:"AP",color:"#ffd160"},{key:"fdx",label:"舞舞",sub:"FDX",color:"#ff5da2"}];
 function chartAchieved(c,plate){if(plate==="sss")return isSSS(c);if(plate==="fc")return isFC(c);if(plate==="ap")return isAP(c);return isFDX(c)}
@@ -724,7 +725,7 @@ return VERSIONS.filter(function(v){return v.versions.some(function(x){return pre
 function homeTileName(k,plate){if(k==="宴会場")return versionName(k);return plateName(k,plate)||versionName(k)}
 function ratingFrame(r){if(r>=16000)return["虹（極）","Rainbow MAX"];if(r>=15000)return["虹","Rainbow"];if(r>=14500)return["白金","Platinum"];if(r>=14000)return["金","Gold"];if(r>=13000)return["銀","Silver"];if(r>=12000)return["銅","Bronze"];if(r>=10000)return["紫","Purple"];return null}
 function frameLabel(r,zhOnly){var f=ratingFrame(r);if(!f)return"";return zhOnly||LANG!=="en"?f[0]+"框":f[1]+" frame"}
-function chip(text,color){if(!text)return'<span class="dim">—</span>';return'<span class="chip"'+(color?' style="background:'+color+';color:#222"':"")+'>'+esc(text)+'</span>'}
+function chip(text,color){if(!text)return'<span class="dim">—</span>';return'<span class="chip"'+(color?' style="background:'+color+';color:'+(text==="SYNC"?"#2470d8":"#222")+'"':"")+'>'+esc(text)+'</span>'}
 function bar(label,done,total,color,dimmed){var pct=total?Math.round(done/total*1000)/10:0;
 return'<div class="bar"'+(dimmed?' style="opacity:.65"':"")+'><div class="lab"><b>'+esc(label)+' </b><span>'+done+'/'+total+'</span></div><div class="track" role="img" aria-label="'+esc(label)+' '+done+'/'+total+'"><div class="fill" style="width:'+pct+'%;background:'+color+'"></div></div></div>'}
 function progressBars(p,plate,subOnly,onlySelected){var shown=onlySelected&&plate?PLATES.filter(function(pl){return pl.key===plate}):PLATES;
@@ -1051,7 +1052,7 @@ return{key:key,label:label,progress:progress(sel),byDifficulty:diffs.map(functio
 function constSup(c){if(!c)return"—";var plus=String(c.level||"").indexOf("+")>=0?"<sup>+</sup>":"";
 if(c.constant==null)return esc(String(c.level||"").replace("+",""))+plus;
 var t=c.constant.toFixed(1).split(".");return t[0]+plus+"."+t[1]}
-function vLogo(text,color){return text?'<span class="vlogo" style="background:'+color+'">'+esc(text)+'</span>':'<span class="vlogo vlogo-empty" aria-hidden="true">—</span>'}
+function vLogo(text,color){return text?'<span class="vlogo" style="background:'+color+(text==="SYNC"?';color:#2470d8':"")+'">'+esc(text)+'</span>':'<span class="vlogo vlogo-empty" aria-hidden="true">—</span>'}
 function achCell(c,plate,diff){if(!c)return'<div class="ach-empty dim"'+(diff?' style="background:color-mix(in srgb,'+DIFF_COLOR[diff]+' 28%,var(--surface2))"':"")+'>—</div>';
 var achieved=plate&&chartAchieved(c,plate),rank=rankLabel(c.achievement);
 var fg=(c.difficulty==="ADVANCED"||c.difficulty==="Re:MASTER")?"#2b2100":"#fff";
@@ -1521,7 +1522,7 @@ return'<article class="b50tile">'
 +'<div class="shade1"></div><div class="shade2"></div><div class="info">'
 +'<div class="top"><span class="rankrow"><span class="num">#'+(index+1)+'</span><span class="rating">'+x.rating+'</span></span>'
 +'<span class="fcstack"><span class="fcslot">'+(FC_COLOR[x.fc]?'<span class="fcchip" style="background:'+FC_COLOR[x.fc]+'">'+esc(x.fc)+'</span>':"")+'</span>'
-+'<span class="fcslot">'+(SYNC_LABEL[x.sync]?'<span class="fcchip" style="background:'+SYNC_COLOR[SYNC_LABEL[x.sync]]+'">'+SYNC_LABEL[x.sync]+'</span>':"")+'</span></span></div>'
++'<span class="fcslot">'+(SYNC_LABEL[x.sync]?'<span class="fcchip" style="background:'+SYNC_COLOR[SYNC_LABEL[x.sync]]+(SYNC_LABEL[x.sync]==="SYNC"?';color:#2470d8':"")+'">'+SYNC_LABEL[x.sync]+'</span>':"")+'</span></span></div>'
 +'<div><h4 title="'+esc(dispSong(x.song))+'">'+esc(dispSong(x.song))+'</h4>'
 +'<div class="diffrow"><span class="diffchip" style="background:'+chipC.bg+';color:'+chipC.fg+'"><span>'+DIFF_SHORT[x.difficulty]+' '+esc(x.level.replace(/\+$/,""))+'</span>'
 +(x.level.slice(-1)==="+"?'<span class="plus">+</span>':"")
@@ -1601,7 +1602,7 @@ ctx.shadowColor="rgba(0,0,0,0.85)";ctx.shadowBlur=5;ctx.fillStyle="#fff";
 ctx.font="900 "+(12.5*u)+"px Verdana, sans-serif";ctx.textBaseline="middle";
 ctx.fillText(String(x.rating),tx+pad2+22.2*u,ty+pad2+chipH/2+.5);ctx.textBaseline="alphabetic";
 if(FC_COLOR[x.fc])drawChip(x.fc,FC_COLOR[x.fc],"#222",tx+tileW-pad2-21*u,ty+pad2,21*u);
-if(SYNC_LABEL[x.sync])drawChip(SYNC_LABEL[x.sync],SYNC_COLOR[SYNC_LABEL[x.sync]]||"#bfe1f6","#222",tx+tileW-pad2-21*u,ty+pad2+chipH+1.6*u,21*u);
+if(SYNC_LABEL[x.sync])drawChip(SYNC_LABEL[x.sync],SYNC_COLOR[SYNC_LABEL[x.sync]]||"#bfe1f6",SYNC_LABEL[x.sync]==="SYNC"?"#2470d8":"#222",tx+tileW-pad2-21*u,ty+pad2+chipH+1.6*u,21*u);
 ctx.shadowColor="rgba(0,0,0,0.85)";ctx.shadowBlur=5;ctx.fillStyle="#fff";
 ctx.font="900 "+(9.5*u)+"px Verdana, 'Noto Sans TC', sans-serif";
 var title2=dispSong(x.song);while(ctx.measureText(title2).width>90*u&&title2.length>1)title2=title2.slice(0,-1);
@@ -2138,7 +2139,7 @@ if(col.song<0||col.achievement<0||col.difficulty<0)throw new Error("header misma
 var out=rows.slice(1).filter(function(r){return r[col.song]&&r[col.song].trim()&&r[col.song].trim()!=="#ERROR!"}).map(function(r){
 function g(k){return col[k]>=0?(r[col[k]]||"").trim():""}
 return{song:g("song"),category:g("category"),version:g("version"),chart:g("chart"),difficulty:g("difficulty"),
-level:g("level"),achievement:num(g("achievement")),rank:g("rank"),fc:g("fc"),sync:g("sync"),
+level:g("level"),achievement:num(g("achievement")),rank:g("rank"),fc:g("fc"),sync:normSync(g("sync")),
 constant:num(g("constant")),dxStar:g("dxStar"),dxScore:g("dxScore")}});
 return out}
 /* 合併時以曲名＋譜面＋難度對照內建目錄（快照），補上表裡沒填的
