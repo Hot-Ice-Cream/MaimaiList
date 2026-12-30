@@ -457,7 +457,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important} .sd-ach-a{color:#ff525
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-64</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-65</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -801,6 +801,8 @@ function tileCls(){return suppressTileIn?"":" tile-in"}
 function allItemAnim(i){if(allAnimFrom>=0&&i>=allAnimFrom)return[" all-in",(allAnimFrom===0?90:0)+Math.min(i-allAnimBase,14)*16];return[tileCls(),Math.min(i,10)*30]}
 function versionKeys(){return VERSIONS.map(function(v){return v.key}).concat(["舞","宴会場"])}
 function plateDirOf(from,to){var ks=PLATES.map(function(x){return x.key});return ks.indexOf(to)>=ks.indexOf(from)?1:-1}
+/* 切難度方向：往右（較高難度）新內容從右進、舊往左出（dir=1）；往左（較低難度／總覽）新從左進、舊往右出（dir=-1） */
+function diffDirOf(from,to){var ks=["總覽"].concat(DIFFS,["Re:MASTER"]);return ks.indexOf(to)>=ks.indexOf(from)?1:-1}
 function planAnim(prev,next){
 var plan={tab:false,regions:{},plateSlide:null,suppressTile:true,flipList:false,allRefresh:false,allMoreFrom:null,verRefresh:false};
 if(!prev){plan.suppressTile=false;return plan}
@@ -839,7 +841,7 @@ if(next.ver.mode==="grid"){plan.verRefresh=true;
 plan.regions["ver-list"]={axis:"y",dir:1,distance:0,exitMs:150,enterMs:720,noInner:true,noHeight:true,prune:true}}
 else plan.flipList=true}
 else if(prev.ver.diff!==next.ver.diff||prev.ver.sort!==next.ver.sort||prev.ver.cat!==next.ver.cat||prev.ver.level!==next.ver.level||prev.ver.onlyMissing!==next.ver.onlyMissing){
-plan.regions["ver-list"]={axis:"x",dir:1,distance:24}}}
+plan.regions["ver-list"]={axis:"x",dir:prev.ver.diff!==next.ver.diff?diffDirOf(prev.ver.diff,next.ver.diff):1,distance:24}}}
 else if(next.tab==="all"){
 var aa=prev.all,bb=next.all;
 var ak=[aa.query,aa.cats.join(","),aa.ver,aa.charts.join(","),aa.diffs.join(","),aa.levelMin,aa.levelMax,aa.levelMode,aa.sort,aa.sortDir,aa.mode].join("|");
