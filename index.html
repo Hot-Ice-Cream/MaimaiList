@@ -109,7 +109,9 @@ html[data-theme=dark] .warnbig{background:rgba(127,29,29,.4);color:#fecaca}
 .platefull{width:100%;height:100%;aspect-ratio:396/63;border-radius:6px;object-fit:cover;display:block}
 .platecss{width:100%;height:100%;aspect-ratio:396/63;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:900;letter-spacing:.3em;background:linear-gradient(100deg,#2b2f4a,#4a2b5a 55%,#7a2b4a)}
 .diffgrid{display:grid;gap:8px;text-align:center;font-size:11px;margin-top:12px}
-.diffgrid>div{background:var(--surface2);border-radius:8px;padding:8px 4px}
+.diffgrid>div{background:var(--surface2);border-radius:8px;padding:8px 4px;overflow:hidden}
+.diffcell-in{will-change:opacity,transform}
+.xf-text-exit>div{background:transparent!important}
 .difftabs{display:flex;gap:6px;margin-top:12px}
 .difftabs button{flex:1;border-radius:999px;padding:8px 2px;font-size:13px;font-weight:900;background:var(--surface);color:var(--dim)}
 .difftabs button.on{color:#fff}
@@ -457,7 +459,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important} .sd-ach-a{color:#ff525
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-65</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-66</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -823,14 +825,16 @@ if(prev.versionKey!==next.versionKey){
 var ks2=versionKeys(),vd=ks2.indexOf(next.versionKey)>=ks2.indexOf(prev.versionKey)?1:-1;
 plan.regions["ver-logo"]={axis:"y",dir:vd,distance:12};
 plan.regions["ver-head"]={axis:"y",dir:vd,distance:24};
-plan.regions["ver-bars"]={axis:"y",dir:vd,distance:36};
+plan.regions["ver-bar"]={axis:"y",dir:vd,distance:0};
+plan.regions["ver-diff"]={axis:"y",dir:vd,distance:20,textOnly:true,noHeight:true};
 plan.regions["ver-list"]={axis:"y",dir:vd,distance:24};
 plan.plateSlide={axis:"y",dir:vd,fromKey:prev.versionKey,fromPlate:prev.ver.plate};
 plan.suppressTile=false}
 else if(prev.ver.plate!==next.ver.plate){
 var pd=plateDirOf(prev.ver.plate,next.ver.plate);
 plan.regions["ver-head"]={axis:"x",dir:pd,distance:24};
-plan.regions["ver-bars"]={axis:"x",dir:pd,distance:36};
+plan.regions["ver-bar"]={axis:"x",dir:pd,distance:0};
+plan.regions["ver-diff"]={axis:"x",dir:pd,distance:20,textOnly:true,noHeight:true};
 plan.regions["ver-list"]={axis:"x",dir:pd,distance:24};
 plan.plateSlide={axis:"x",dir:pd,fromKey:prev.versionKey,fromPlate:prev.ver.plate}}
 else if(prev.ver.mode!==next.ver.mode){
@@ -1016,20 +1020,34 @@ setTimeout(function(){enter.classList.remove(enterCls)},CROSS_MS+30)}}
 Object.keys(plan.regions).forEach(function(name){
 var spec=plan.regions[name],saved=cap.regions[name];
 var wrap=app.querySelector('[data-xf="'+name+'"]');
-if(!wrap||!saved)return;
+if(!wrap)return;
 var inner=wrap.firstElementChild;if(!inner)return;
 var enterMs=spec.enterMs||CROSS_MS,exitMs=spec.exitMs||CROSS_MS;
 wrap.classList.add("xf-active");
-if(!spec.noInner&&inner.animate)inner.animate(
+/* 四難度框：框底不動，只有框內文字（難度名＋數字）依切換方向滑入 */
+if(spec.textOnly){
+inner.querySelectorAll(".diffcell-in").forEach(function(el){
+if(el.animate)el.animate(
+[{opacity:0,transform:crossT(spec.axis,spec.dir*spec.distance)},{opacity:1,transform:"translate(0,0)"}],
+{duration:enterMs,easing:CROSS_EASE})})}
+else if(!spec.noInner&&inner.animate)inner.animate(
 [{opacity:0,transform:crossT(spec.axis,spec.dir*spec.distance)},{opacity:1,transform:"translate(0,0)"}],
 {duration:enterMs,easing:CROSS_EASE});
+if(!saved){setTimeout(function(){wrap.classList.remove("xf-active")},enterMs+30);return}
 var exit=saved.node;
 exit.classList.add("xf-exit","xf-exit-layer");
+if(spec.textOnly)exit.classList.add("xf-text-exit");
 /* 淡出層保留舊內容自然高度，避免 inset:0 把舊格子壓進新高度而瞬間上移/壓縮 */
 exit.style.height=saved.h+"px";exit.style.bottom="auto";exit.style.setProperty("margin-top",saved.mt||"0px","important");exit.style.setProperty("margin-left",saved.ml||"0px","important");
 exit.setAttribute("aria-hidden","true");try{exit.inert=true}catch(e){}
 wrap.appendChild(exit);
-if(exit.animate)exit.animate(
+/* 四難度舊文字滑出（框底已透明，不跟著動）；其餘區域整塊滑出，進度條 distance=0 即原地淡出 */
+if(spec.textOnly){
+exit.querySelectorAll(".diffcell-in").forEach(function(el){
+if(el.animate)el.animate(
+[{opacity:1,transform:"translate(0,0)"},{opacity:0,transform:crossT(spec.axis,-spec.dir*spec.distance)}],
+{duration:exitMs,easing:CROSS_EASE,fill:"forwards"})})}
+else if(exit.animate)exit.animate(
 [{opacity:1,transform:"translate(0,0)"},{opacity:0,transform:crossT(spec.axis,-spec.dir*spec.distance)}],
 {duration:exitMs,easing:spec.noInner?"ease-out":CROSS_EASE,fill:"forwards"});
 var toH=inner.offsetHeight;
@@ -1212,9 +1230,9 @@ return'<div style="display:flex;align-items:center;gap:12px"><div style="height:
 +'<div class="slot" data-slot="warn" data-open="'+(key==="真"&&s.plate==="sss"?"1":"0")+'" style="grid-template-rows:'+(key==="真"&&s.plate==="sss"?"1fr":"0fr")+';opacity:'+(key==="真"&&s.plate==="sss"?"1":"0")+'"><div class="slot-inner"><p class="warnbig" role="note">'+L("注意：真代沒有「真将」名牌版，将（SSS）進度僅供參考，不會拿到名牌版。","Note: maimai / PLUS has no 真将 plate. The 将 (SSS) progress is for reference only; no plate is awarded.")+'</p></div></div>'
 +'<div class="slot" data-slot="plate" data-open="'+(plateName(key,s.plate)?"1":"0")+'" style="grid-template-rows:'+(plateName(key,s.plate)?"1fr":"0fr")+';opacity:'+(plateName(key,s.plate)?"1":"0")+'"><div class="slot-inner"><div class="platebox" data-platebox><div class="plate-enter" data-plateenter>'+plateFull(key,s.plate)+'</div></div></div></div>'
 +'<div style="margin-top:12px">'+segmented("ver-plate",PLATES,s.plate)+'</div>'
-+'<div class="xf" data-xf="ver-bars" style="margin-top:12px"><div>'+progressBars(data.progress,s.plate,false,true)
-+(key!=="宴会場"?'<div class="diffgrid" style="grid-template-columns:repeat('+data.byDifficulty.length+',1fr)">'+data.byDifficulty.map(function(x){return'<div><div style="font-weight:900;color:'+DIFF_COLOR[x.difficulty]+'">'+DIFF_SHORT[x.difficulty]+'</div><div style="font-size:14px;font-weight:900">'+x.progress[s.plate]+'/'+x.progress.total+'</div></div>'}).join("")+'</div>':"")
-+'</div></div></section>'
++'<div class="xf" data-xf="ver-bar" style="margin-top:12px"><div>'+progressBars(data.progress,s.plate,false,true)+'</div></div>'
++(key!=="宴会場"?'<div class="xf" data-xf="ver-diff" style="margin-top:12px"><div class="diffgrid" style="margin-top:0;grid-template-columns:repeat('+data.byDifficulty.length+',1fr)">'+data.byDifficulty.map(function(x){return'<div class="diffcell"><div class="diffcell-in"><div style="font-weight:900;color:'+DIFF_COLOR[x.difficulty]+'">'+DIFF_SHORT[x.difficulty]+'</div><div style="font-size:14px;font-weight:900">'+x.progress[s.plate]+'/'+x.progress.total+'</div></div></div>'}).join("")+'</div></div>':"")
++'</section>'
 +'<div class="difftabs" role="group" aria-label="'+L("選擇難度","Choose difficulty")+'">'+diffTabs.map(function(d){var on=s.diff===d;
 var bg=on?(d==="總覽"?(isSpecial?DIFF_COLOR.UTAGE:"var(--accent)"):DIFF_COLOR[d]):"var(--surface)";
 return'<button type="button" data-act="ver-diff" data-v="'+esc(d)+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'" style="background-color:'+bg+(on&&d==="Re:MASTER"?";color:#43256e":(isSpecial&&d==="總覽"&&!on?";color:"+DIFF_COLOR.UTAGE:""))+'">'+(d==="總覽"?(isSpecial?"U·TA·GE":L("總覽","All")):DIFF_SHORT[d])+'</button>'}).join("")+'</div>'
