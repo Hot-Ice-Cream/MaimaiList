@@ -457,7 +457,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important} .sd-ach-a{color:#ff525
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-58</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-59</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -916,13 +916,14 @@ if(old!=null&&old!==fin){el.setAttribute("aria-checked",old);
 restores.push(function(){el.setAttribute("aria-checked",fin)})}});
 function flipBtn(el,key){var old=cap.btnColors[key];if(!old)return;
 var cs=getComputedStyle(el);
-var inlineBg=el.style.backgroundColor,inlineColor=el.style.color,inlineBorder=el.style.borderColor;
+var inlineStyle=el.getAttribute("style");
+function restoreStyle(){if(inlineStyle==null)el.removeAttribute("style");else el.setAttribute("style",inlineStyle)}
 if(cs.backgroundColor!==old.bg){el.style.backgroundColor=old.bg;
-restores.push(function(){el.style.backgroundColor=inlineBg})}
+restores.push(restoreStyle)}
 if(cs.color!==old.color){el.style.color=old.color;
-restores.push(function(){el.style.color=inlineColor})}
+restores.push(restoreStyle)}
 if(old.border&&cs.borderColor!==old.border){el.style.borderColor=old.border;
-restores.push(function(){el.style.borderColor=inlineBorder})}}
+restores.push(restoreStyle)}}
 app.querySelectorAll("button[data-act]").forEach(function(el){
 flipBtn(el,el.getAttribute("data-act")+"|"+(el.getAttribute("data-g")||"")+"|"+el.getAttribute("data-v"))});
 var sdBtn=app.querySelector('[data-act="all-sort-dir"]');
@@ -1205,7 +1206,7 @@ return'<div style="display:flex;align-items:center;gap:12px"><div style="height:
 +'</div></div></section>'
 +'<div class="difftabs" role="group" aria-label="'+L("選擇難度","Choose difficulty")+'">'+diffTabs.map(function(d){var on=s.diff===d;
 var bg=on?(d==="總覽"?(isSpecial?DIFF_COLOR.UTAGE:"var(--accent)"):DIFF_COLOR[d]):"var(--surface)";
-return'<button type="button" data-act="ver-diff" data-v="'+esc(d)+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'" style="background:'+bg+(on&&d==="Re:MASTER"?";color:#43256e":(isSpecial&&d==="總覽"&&!on?";color:"+DIFF_COLOR.UTAGE:""))+'">'+(d==="總覽"?(isSpecial?"U·TA·GE":L("總覽","All")):DIFF_SHORT[d])+'</button>'}).join("")+'</div>'
+return'<button type="button" data-act="ver-diff" data-v="'+esc(d)+'" aria-pressed="'+on+'" class="'+(on?"on":"")+'" style="background-color:'+bg+(on&&d==="Re:MASTER"?";color:#43256e":(isSpecial&&d==="總覽"&&!on?";color:"+DIFF_COLOR.UTAGE:""))+'">'+(d==="總覽"?(isSpecial?"U·TA·GE":L("總覽","All")):DIFF_SHORT[d])+'</button>'}).join("")+'</div>'
 +'<div class="controls"><input type="search" aria-label="'+L("搜尋曲名、曲師或別名","Search title, artist, or alias")+'" placeholder="'+L("搜尋曲名、曲師、譜師或別名…","Search title, artist, or alias…")+'" data-in="ver-query" value="'+esc(s.query)+'">'
 +'<select aria-label="'+L("排序方式","Sort by")+'" data-in="ver-sort"><option value="constant"'+(s.sort==="constant"?" selected":"")+'>'+L("定數高→低","Constant ↓")+'</option><option value="achievement"'+(s.sort==="achievement"?" selected":"")+'>'+L("達成率高→低","Achievement ↓")+'</option><option value="song"'+(s.sort==="song"?" selected":"")+'>'+L("曲名","Title")+'</option>'+(isSpecial?"":'<option value="category"'+(s.sort==="category"?" selected":"")+'>'+L("分類","Category")+'</option>')+'</select>'
 +(isSpecial?"":catSelect("ver-cat",s.cat)+levelSelect("ver-level",s.level))
