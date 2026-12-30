@@ -382,6 +382,32 @@ body{font-family:"Noto Sans TC","Noto Sans JP",sans-serif!important}.alltile[dat
 .region-pin-count{font-size:11px;font-weight:800;opacity:.92;white-space:nowrap} .region-center-label{position:absolute;left:50%;top:auto;bottom:-14px;transform:translateX(-50%);--c:#22d3ee;color:#fff;z-index:2;margin-top:0;white-space:nowrap}.region-center-label::before{display:block}
 @media(max-width:560px){.region-panel{width:calc(100% - 20px);margin:0 auto 10px;border-radius:18px;padding:12px}.region-pin-icon{width:72px;height:72px}.region-pin-name{font-size:11px}.region-pin-count{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.sd-backdrop,.sd-panel{transition:none}}
+.vergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(min-width:640px){.vergrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.vergrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.vergrid .cathead{grid-column:1/-1;margin:8px 0 0}
+.vertile{position:relative;aspect-ratio:1/1.12;overflow:hidden;border-radius:12px;background:#23232e;color:#fff;container-type:inline-size;content-visibility:auto;contain-intrinsic-size:auto 220px}
+.vertile img.jacket{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.88)}
+.vertile .vshade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.12) 45%,transparent 65%)}
+.vertile .vghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30cqw;color:rgba(255,255,255,.16)}
+.vertile .vmeta{position:absolute;top:6px;right:6px;display:flex;gap:4px;z-index:2}
+.vertile .vtitle{position:absolute;left:0;right:0;bottom:0;padding:6px 8px 7px;font-weight:900;font-size:6.4cqw;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;z-index:2}
+.vertile .vartist{display:block;font-size:4.8cqw;font-weight:700;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.verbars{position:absolute;left:0;top:13cqw;bottom:29cqw;width:95%;display:flex;flex-direction:column;gap:1.6cqw;z-index:1}
+.verbars.single{top:auto;bottom:29cqw;height:17cqw}
+.verbars.single .verbar{justify-content:flex-start;gap:6px;padding-left:12px;padding-right:12px}
+.verbars.single .verbar .vscore{margin-right:auto}
+.verbars.single .verbar .vcheck{margin-left:0}
+.verbar{flex:1 1 0;min-height:0;display:flex;align-items:center;gap:4px;padding:0 7px 0 8px;border-radius:0 999px 999px 0;font-size:5.4cqw;font-weight:900;line-height:1.3;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.verbars.single .verbar{font-size:6.6cqw}
+.verbar.unplayed{opacity:.58}
+.verbar.missing{opacity:.4}
+.verbar .vconst{min-width:3.1em;font-variant-numeric:tabular-nums}
+.verbar .vconst sup{font-size:.68em}
+.verbar .vrank{min-width:2.7em;text-align:center;text-shadow:1px 0 0 rgba(0,0,0,.45),-1px 0 0 rgba(0,0,0,.45),0 1px 0 rgba(0,0,0,.45),0 -1px 0 rgba(0,0,0,.45)}
+.verbar .vscore{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.verbar .vlogo{flex:0 0 auto;max-width:none;font-size:.82em;line-height:1.25;padding:.55cqw 4px;border-radius:4px}
+.verbar .vcheck{margin-left:auto;font-size:.95em}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><style>
 /* level chip sweep: + levels must never clip */
@@ -420,7 +446,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-44</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-47</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -739,7 +765,7 @@ function matchedAliases(aliases,query){var q=query.trim().toLowerCase();if(!q||!
 <script>
 "use strict";
 var state={tab:"home",versionKey:"廻",homePlate:"ap",
- ver:{diff:"總覽",query:"",sort:"constant",cat:"全部",level:"全部難度",onlyMissing:false,plate:"ap"},
+ ver:{diff:"總覽",query:"",sort:"constant",cat:"全部",level:"全部難度",onlyMissing:false,plate:"ap",mode:"list"},
  tit:{query:"",filter:"all",cat:"全部",otherCat:"全部",level:"全部難度",sort:"category",ver:"全部版本",obtainable:true,jp:false,deleted:false},
  all:{query:"",cats:[],region:"",ver:"全部版本",charts:[],diffs:[],levelMin:"",levelMax:"",levelMode:"level",sort:"constant",sortDir:"desc",shown:100,mode:"grid"}};
 var app=document.getElementById("app"),mainEl=document.getElementById("main");
@@ -828,7 +854,7 @@ if(segPill)cap.segPill=segPill.style.transform;
 app.querySelectorAll(".tgl").forEach(function(el){cap.toggles[el.getAttribute("data-act")]=el.getAttribute("aria-checked")});
 app.querySelectorAll("button[data-act]").forEach(function(el){
 var act=el.getAttribute("data-act");
-if(["home-plate","ver-plate","ver-diff","tit-filter","all-check","all-level-mode","all-mode"].indexOf(act)<0)return;
+if(["home-plate","ver-plate","ver-diff","ver-mode","tit-filter","all-check","all-level-mode","all-mode"].indexOf(act)<0)return;
 var cs=getComputedStyle(el);
 cap.btnColors[act+"|"+(el.getAttribute("data-g")||"")+"|"+el.getAttribute("data-v")]={bg:cs.backgroundColor,color:cs.color,border:cs.borderColor}});
 var sdBtn0=app.querySelector('[data-act="all-sort-dir"]');
@@ -1105,6 +1131,31 @@ body=cs.map(function(c){return'<div class="achrow"><span style="width:76px;flex-
 +'<span class="dim" style="width:56px;flex-shrink:0;font-size:12px">'+(c.constant!=null?L("定數 ","Const. ")+c.constant.toFixed(1):"")+'</span>'
 +'<div style="flex:1;min-width:0">'+achCell(c,s.plate)+'</div>'
 +'<span class="dim" style="width:48px;flex-shrink:0;text-align:right;font-size:12px">'+(c.dxStar?"DX★"+esc(c.dxStar):"")+'</span></div>'}).join("")}
+if(s.mode==="grid"){
+var jacket=(typeof jacketSrc==="function")?jacketSrc(x.song):null;
+if(!jacket&&typeof remoteJacketSrc==="function")jacket=remoteJacketSrc(x.song,x.category);
+var barDiffs,barSingle=false;
+if(isSpecial){barDiffs=["UTAGE"];barSingle=true}
+else if(s.diff==="總覽"){var hasRe2=x.charts.some(function(c){return c.difficulty==="Re:MASTER"});barDiffs=DIFFS.concat(hasRe2?["Re:MASTER"]:[])}
+else{barDiffs=[s.diff];barSingle=true}
+var bars=barDiffs.map(function(d){var c=chartOf(x,d);
+if(!c)return'<div class="verbar missing" style="background:'+DIFF_COLOR[d]+';color:#fff"><span class="vconst">'+DIFF_SHORT[d]+'</span><span class="vrank">—</span></div>';
+var rank=rankLabel(c.achievement),fg=(d==="ADVANCED"||d==="Re:MASTER")?"#2b2100":"#fff";
+var achieved=s.plate&&chartAchieved(c,s.plate);
+return'<div class="verbar'+(c.achievement==null?" unplayed":"")+'" title="'+esc(d+" "+c.level+(c.constant!=null?" · "+c.constant.toFixed(1):""))+'" style="background:'+(DIFF_COLOR[d]||"#9b4dff")+';color:'+fg+'">'
++'<span class="vconst">'+(d==="UTAGE"?"宴"+esc(c.level):constSup(c))+'</span>'
++'<span class="vrank">'+(rank?(rank.indexOf("SSS")===0?'<span class="rainbow-plain">'+rank+'</span>':rank):"—")+'</span>'
++'<span class="vscore">'+(c.achievement==null?L("未打","No play"):c.achievement.toFixed(4))+'</span>'
++(FC_COLOR[c.fc]?vLogo(c.fc,FC_COLOR[c.fc]):"")
++(SYNC_LABEL[c.sync]?vLogo(SYNC_LABEL[c.sync],SYNC_COLOR[SYNC_LABEL[c.sync]]):"")
++(achieved?'<span class="vcheck" aria-label="'+L("已達成","Achieved")+'">✓</span>':"")
++'</div>'}).join("");
+return head+'<article class="vertile'+tileCls()+'" data-songkey="'+esc(x.song+"|"+x.chart+"|"+x.version+"|"+(x.charts[0]?x.charts[0].difficulty+"|"+x.charts[0].level:""))+'" style="animation-delay:'+(Math.min(si,10)*30)+'ms" title="'+esc(dispSong(x.song)+(x.artist?" · "+x.artist:""))+'">'
++(jacket?'<img class="jacket" referrerpolicy="no-referrer" loading="lazy" src="'+esc(jacket)+'" alt="">':'<div class="vghost" aria-hidden="true">'+esc(dispSong(x.song).slice(0,1))+'</div>')
++'<div class="vshade"></div>'
++'<span class="vmeta">'+(x.buddy?'<span class="buddychip">BUDDY</span>':"")+chip(x.chart,x.chart==="DX"?"#8ef3ef":x.chart==="STD"?"#5e9eff":"#ffb3d9")+'</span>'
++'<div class="verbars'+(barSingle?" single":"")+'">'+bars+'</div>'
++'<div class="vtitle">'+esc(dispSong(x.song))+(x.artist?'<span class="vartist">'+esc(x.artist)+'</span>':"")+'</div></article>'}
 var ma=matchedAliases(x.aliases,s.query);
 return head+'<article class="song'+tileCls()+'" data-songkey="'+esc(x.song+"|"+x.chart+"|"+x.version+"|"+(x.charts[0]?x.charts[0].difficulty+"|"+x.charts[0].level:""))+'" style="animation-delay:'+(Math.min(si,10)*30)+'ms"><div class="songhead"><div class="songtitle"><h3>'+esc(dispSong(x.song))+'</h3>'+(x.artist?'<span class="artist">'+esc(x.artist)+'</span>':"")+'</div>'
 +'<span style="display:flex;flex-shrink:0;gap:4px">'+(x.buddy?'<span class="buddychip" title="'+L("BUDDY 譜（雙人譜面，達成率上限 202%）","BUDDY chart (2-player, achievement up to 202%)")+'">BUDDY</span>':"")+chip(x.chart,x.chart==="DX"?"#8ef3ef":"#5e9eff")+(CAT_COLOR[x.category]?chip(x.category.replace("＆VOCALOID™",""),CAT_COLOR[x.category]):"")+'</span></div>'
@@ -1131,9 +1182,9 @@ return'<button type="button" data-act="ver-diff" data-v="'+esc(d)+'" aria-presse
 +'<div class="controls"><input type="search" aria-label="'+L("搜尋曲名、曲師或別名","Search title, artist, or alias")+'" placeholder="'+L("搜尋曲名、曲師、譜師或別名…","Search title, artist, or alias…")+'" data-in="ver-query" value="'+esc(s.query)+'">'
 +'<select aria-label="'+L("排序方式","Sort by")+'" data-in="ver-sort"><option value="constant"'+(s.sort==="constant"?" selected":"")+'>'+L("定數高→低","Constant ↓")+'</option><option value="achievement"'+(s.sort==="achievement"?" selected":"")+'>'+L("達成率高→低","Achievement ↓")+'</option><option value="song"'+(s.sort==="song"?" selected":"")+'>'+L("曲名","Title")+'</option>'+(isSpecial?"":'<option value="category"'+(s.sort==="category"?" selected":"")+'>'+L("分類","Category")+'</option>')+'</select>'
 +(isSpecial?"":catSelect("ver-cat",s.cat)+levelSelect("ver-level",s.level))
-+'<label><input type="checkbox" data-in="ver-missing"'+(s.onlyMissing?" checked":"")+'>'+(LANG==="en"?"Missing "+pl.sub+" only":"只看未"+pl.sub)+'</label></div>'
++'<label><input type="checkbox" data-in="ver-missing"'+(s.onlyMissing?" checked":"")+'>'+(LANG==="en"?"Missing "+pl.sub+" only":"只看未"+pl.sub)+'</label>'+'<div class="allmode" role="group" aria-label="'+L("顯示模式","Display mode")+'">'+'<button type="button" class="fbtn'+(s.mode!=="grid"?" on":"")+'" data-act="ver-mode" data-v="list" aria-pressed="'+(s.mode!=="grid")+'">'+L("清單模式","List")+'</button>'+'<button type="button" class="fbtn'+(s.mode==="grid"?" on":"")+'" data-act="ver-mode" data-v="grid" aria-pressed="'+(s.mode==="grid")+'">'+L("格子板","Grid")+'</button></div></div>'
 +'<p class="dim" style="margin:8px 0 0;font-size:12px">'+list.length+' '+(isSpecial?L("張譜面","charts"):L("首","songs"))+'</p>'
-+'<div class="xf" data-xf="ver-list"><div>'+(songsHtml||'<p class="dim" style="padding:40px 0;text-align:center">'+L("沒有符合的曲目。","No matching songs.")+'</p>')+'</div></div>'}
++'<div class="xf" data-xf="ver-list"><div'+(s.mode==="grid"?' class="vergrid"':"")+'>'+(songsHtml||'<p class="dim" style="padding:40px 0;text-align:center">'+L("沒有符合的曲目。","No matching songs.")+'</p>')+'</div></div>'}
 /* ---------- all songs ---------- */
 var allCacheSrc=null,allCacheCards=null,allEnAlias=null;
 function allCards(){
@@ -1512,7 +1563,7 @@ var CHART_ICON={DX:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKEAAABACAYAAA
 function jacketSrc(song){return DATA.jackets[song]||null}
 function remoteJacketSrc(song,category){if(typeof JACKET_REMOTE==="undefined"||!song)return null;var h=(category&&JACKET_REMOTE[song+"|"+category])||JACKET_REMOTE[song];return h?"https://shama.dxrating.net/images/cover/v2/"+h+".jpg":null}
 /* 全曲格子曲繪載入失敗時移除圖片，退回分類色漸層底與 ghost 字 */
-document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.classList.contains("jacket")&&t.closest&&t.closest(".alltile"))t.remove()},true);
+document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.classList.contains("jacket")&&t.closest&&(t.closest(".alltile")||t.closest(".vertile")))t.remove()},true);
 function b50Tile(x,index){var jacket=jacketSrc(x.song)||remoteJacketSrc(x.song,x.category),color=DIFF_COLOR[x.difficulty]||"#9b4dff",chipC=b50DiffChip(x.difficulty);
 var ach=x.achievement.toFixed(4),intPart=ach.split(".")[0],dec=ach.split(".")[1];
 var decHtml=[7.7,6.8,5.9,5.0].map(function(size,di){return'<span style="font-size:'+size+'cqw">'+(di===0?".":"")+dec[di]+'</span>'}).join("");
@@ -2062,7 +2113,7 @@ else if(act==="tit-obtainable"){state.tit.obtainable=!state.tit.obtainable;rende
 else if(act==="tit-jp"){state.tit.jp=!state.tit.jp;render()}
 else if(act==="tit-deleted"){state.tit.deleted=!state.tit.deleted;render()}
 else if(act==="all-more"){state.all.shown+=100;render()}
-else if(act==="all-mode"){state.all.mode=v;render()}
+else if(act==="ver-mode"){state.ver.mode=v;render()} else if(act==="all-mode"){state.all.mode=v;render()}
 else if(act==="all-sort-dir"){state.all.sortDir=state.all.sortDir==="asc"?"desc":"asc";
 state.all.shown=100;render();
 var db=app.querySelector('[data-act="all-sort-dir"]');if(db)db.focus({preventScroll:true})}
