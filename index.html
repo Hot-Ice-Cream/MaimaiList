@@ -279,12 +279,12 @@ html[data-theme=dark] .levelhint{color:#fca5a5}
 .b50tile .rankrow{display:flex;align-items:center;gap:2.2cqw;height:11.5cqw}
 .b50tile .num{display:flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:1.5cqw;background:rgba(0,0,0,.55);font-weight:900;line-height:1;width:20cqw;height:11.5cqw;font-size:7.5cqw}
 .b50tile .rating{white-space:nowrap;font-weight:900;line-height:1;width:30cqw;font-size:11.8cqw;flex-shrink:0}
-.b50tile .fcstack{display:flex;flex-direction:column;align-items:flex-end;gap:1.6cqw}
-.b50tile .fcslot{display:flex;align-items:center;justify-content:flex-end;width:21cqw;height:11.5cqw}
-.b50tile .fcchip{display:flex;align-items:center;justify-content:center;border-radius:1.5cqw;font-weight:900;line-height:1;color:#222;width:21cqw;height:11.5cqw;font-size:7.5cqw;text-shadow:none}
+.b50tile .fcstack{display:flex;flex-direction:row;align-items:center;gap:1.6cqw;flex-shrink:0}
+.b50tile .fcslot{display:flex;align-items:center;justify-content:flex-end;width:18cqw;height:11.5cqw}.b50tile .fcslot:last-child{width:21cqw}
+.b50tile .fcchip{display:flex;align-items:center;justify-content:center;border-radius:1.5cqw;font-weight:900;line-height:1;color:#222;width:100%;height:11.5cqw;font-size:7.2cqw;text-shadow:none}
 .b50tile h4{margin:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;line-height:1.25;font-size:9.5cqw}
 .b50tile .diffrow{display:flex;align-items:center;justify-content:space-between;height:11cqw;margin-top:3cqw}
-.b50tile .diffchip{display:flex;align-items:center;white-space:nowrap;overflow:visible;flex-shrink:0;border-radius:1.5cqw;font-weight:900;line-height:1;width:auto;min-width:52cqw;height:11.5cqw;padding:0 2.4cqw;font-size:7.9cqw;text-shadow:none}
+.b50tile .diffchip{display:flex;align-items:center;white-space:nowrap;overflow:visible;flex-shrink:0;border-radius:1.5cqw;font-weight:900;line-height:1;width:auto;min-width:42cqw;height:11.5cqw;padding:0 2.4cqw;font-size:7.9cqw;text-shadow:none}
 .b50tile .diffchip>span{align-self:center;flex-shrink:0}.b50tile .diffchip .plus{font-size:5.8cqw;line-height:0;position:relative;top:-2.1cqw;margin-left:.15cqw}
 .b50tile .diffchip .dec{font-size:5.8cqw;opacity:.92}
 .b50tile .achrow2{display:flex;align-items:baseline;white-space:nowrap;overflow:hidden;max-width:100%;font-weight:900;line-height:1;margin-top:2cqw;height:12cqw;font-size:8.8cqw;letter-spacing:-.01em}
@@ -457,7 +457,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important} .sd-ach-a{color:#ff525
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-52</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-53</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -1593,13 +1593,13 @@ return'<article class="b50tile">'
 :'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-weight:900;color:rgba(255,255,255,.4);font-size:16cqw;background:linear-gradient(135deg,'+color+'55,'+color+'22)">'+esc(dispSong(x.song).slice(0,2))+'</div>')
 +'<div class="shade1"></div><div class="shade2"></div><div class="info">'
 +'<div class="top"><span class="rankrow"><span class="num">#'+(index+1)+'</span><span class="rating">'+x.rating+'</span></span>'
-+'<span class="fcstack"><span class="fcslot">'+(FC_COLOR[x.fc]?'<span class="fcchip" style="background:'+FC_COLOR[x.fc]+'">'+esc(x.fc)+'</span>':"")+'</span>'
-+'<span class="fcslot">'+(SYNC_LABEL[x.sync]?'<span class="fcchip" style="background:'+SYNC_COLOR[SYNC_LABEL[x.sync]]+(SYNC_LABEL[x.sync]==="SYNC"?';color:#2470d8':"")+'">'+SYNC_LABEL[x.sync]+'</span>':"")+'</span></span></div>'
++'<img src="'+CHART_ICON[x.chart==="DX"?"DX":"STD"]+'" alt="'+(LANG==="en"?(x.chart==="DX"?"DX chart":"STD chart"):(x.chart==="DX"?"でらっくす譜面":"スタンダード譜面"))+'" decoding="async" style="display:block;flex-shrink:0;height:11cqw;width:27.66cqw"></div>'
 +'<div><h4 title="'+esc(dispSong(x.song))+'">'+esc(dispSong(x.song))+'</h4>'
 +'<div class="diffrow"><span class="diffchip" style="background:'+chipC.bg+';color:'+chipC.fg+'"><span>'+DIFF_SHORT[x.difficulty]+' '+esc(x.level.replace(/\+$/,""))+'</span>'
 +(x.level.slice(-1)==="+"?'<span class="plus">+</span>':"")
 +'<span class="dec" style="margin-left:'+(x.level.slice(-1)==="+"?".15cqw":".7cqw")+'">.'+x.constant.toFixed(1).split(".")[1]+'</span></span>'
-+'<img src="'+CHART_ICON[x.chart==="DX"?"DX":"STD"]+'" alt="'+(LANG==="en"?(x.chart==="DX"?"DX chart":"STD chart"):(x.chart==="DX"?"でらっくす譜面":"スタンダード譜面"))+'" decoding="async" style="display:block;flex-shrink:0;height:11cqw;width:27.66cqw"></div>'
++'<span class="fcstack"><span class="fcslot">'+(FC_COLOR[x.fc]?'<span class="fcchip" style="background:'+FC_COLOR[x.fc]+'">'+esc(x.fc)+'</span>':"")+'</span>'
++'<span class="fcslot">'+(SYNC_LABEL[x.sync]?'<span class="fcchip" style="background:'+SYNC_COLOR[SYNC_LABEL[x.sync]]+(SYNC_LABEL[x.sync]==="SYNC"?';color:#2470d8':"")+'">'+SYNC_LABEL[x.sync]+'</span>':"")+'</span></span></div>'
 +'<div class="achrow2"><span>'+intPart+'</span>'+decHtml+'<span style="font-size:4.8cqw">%</span>'
 +'<span'+rankStyle(rankLabel(x.achievement))+' style="flex-shrink:0;white-space:nowrap;font-size:11cqw;margin-left:2.2cqw'+(rankLabel(x.achievement).indexOf("SSS")===0?"":rankLabel(x.achievement).indexOf("SS")===0?";color:#ffd54f":rankLabel(x.achievement).indexOf("S")===0?";color:#e6ebf5":";color:"+rankColor(rankLabel(x.achievement)))+'">'+rankLabel(x.achievement)+'</span></div>'
 +'</div></div></article>'}
@@ -1654,7 +1654,7 @@ var diffScale=(function(){var max=0;d.fresh.concat(d.old).forEach(function(x){ct
 var w=ctx.measureText(DIFF_SHORT[x.difficulty]+" "+x.level.replace(/\+$/,"")).width;
 ctx.font="900 "+(5.8*u)+"px Verdana, sans-serif";
 if(x.level.slice(-1)==="+")w+=ctx.measureText("+").width+.15*u;
-w+=ctx.measureText("."+x.constant.toFixed(1).split(".")[1]).width+.7*u;if(w>max)max=w});return Math.min(1,46.8*u/max)})();
+w+=ctx.measureText("."+x.constant.toFixed(1).split(".")[1]).width+.7*u;if(w>max)max=w});return Math.min(1,36.8*u/max)})();
 function drawSection(title,list,top){ctx.fillStyle="#fff";ctx.font="900 36px Verdana, sans-serif";ctx.textAlign="left";ctx.textBaseline="alphabetic";
 ctx.fillText(title,pad,top+42);
 list.forEach(function(x,i){var tx=pad+(i%cols)*(tileW+gap),ty=top+sectionH+Math.floor(i/cols)*(tileH+gap);
@@ -1673,8 +1673,8 @@ drawChip("#"+(i+1),"rgba(0,0,0,0.55)","#fff",tx+pad2,ty+pad2,20*u);
 ctx.shadowColor="rgba(0,0,0,0.85)";ctx.shadowBlur=5;ctx.fillStyle="#fff";
 ctx.font="900 "+(12.5*u)+"px Verdana, sans-serif";ctx.textBaseline="middle";
 ctx.fillText(String(x.rating),tx+pad2+22.2*u,ty+pad2+chipH/2+.5);ctx.textBaseline="alphabetic";
-if(FC_COLOR[x.fc])drawChip(x.fc,FC_COLOR[x.fc],"#222",tx+tileW-pad2-21*u,ty+pad2,21*u);
-if(SYNC_LABEL[x.sync])drawChip(SYNC_LABEL[x.sync],SYNC_COLOR[SYNC_LABEL[x.sync]]||"#35b6ff",SYNC_LABEL[x.sync]==="SYNC"?"#2470d8":"#222",tx+tileW-pad2-21*u,ty+pad2+chipH+1.6*u,21*u);
+var chartIconTop=cache[CHART_ICON[x.chart==="DX"?"DX":"STD"]];
+if(chartIconTop)ctx.drawImage(chartIconTop,tx+tileW-pad2-27.66*u,ty+pad2+.25*u,27.66*u,11*u);
 ctx.shadowColor="rgba(0,0,0,0.85)";ctx.shadowBlur=5;ctx.fillStyle="#fff";
 ctx.font="900 "+(9.5*u)+"px Verdana, 'Noto Sans TC', sans-serif";
 var title2=dispSong(x.song);while(ctx.measureText(title2).width>90*u&&title2.length>1)title2=title2.slice(0,-1);
@@ -1683,15 +1683,15 @@ ctx.fillText(title2,tx+pad2,ty+64*u);
 var hasPlus=x.level.slice(-1)==="+",diffText=DIFF_SHORT[x.difficulty]+" "+x.level.replace(/\+$/,"");
 var decimalText="."+x.constant.toFixed(1).split(".")[1],diffY=ty+69.75*u;
 ctx.shadowBlur=0;var chipC=b50DiffChip(x.difficulty);ctx.fillStyle=chipC.bg;
-roundRect(tx+pad2,diffY,52*u,chipH,chipR);ctx.fill();ctx.fillStyle=chipC.fg;ctx.textBaseline="middle";
+roundRect(tx+pad2,diffY,42*u,chipH,chipR);ctx.fill();ctx.fillStyle=chipC.fg;ctx.textBaseline="middle";
 ctx.font="900 "+(8.5*u*diffScale)+"px Verdana, sans-serif";
 var diffTextW=ctx.measureText(diffText).width;ctx.fillText(diffText,tx+pad2+2.6*u,diffY+chipH/2+.5);
 ctx.font="900 "+(5.8*u*diffScale)+"px Verdana, sans-serif";
 var cursor=tx+pad2+2.6*u+diffTextW;
 if(hasPlus){cursor+=.15*u;ctx.fillText("+",cursor,diffY+chipH/2-2.1*u);cursor+=ctx.measureText("+").width}else cursor+=.7*u;
 ctx.globalAlpha=.92;ctx.fillText(decimalText,cursor+(hasPlus?.15*u:0),diffY+chipH/2+.5);ctx.globalAlpha=1;ctx.textBaseline="alphabetic";
-var chartIcon=cache[CHART_ICON[x.chart==="DX"?"DX":"STD"]];
-if(chartIcon)ctx.drawImage(chartIcon,tx+tileW-pad2-27.66*u,ty+70*u,27.66*u,11*u);
+if(FC_COLOR[x.fc])drawChip(x.fc,FC_COLOR[x.fc],"#222",tx+tileW-pad2-21*u-1.6*u-18*u,diffY,18*u);
+if(SYNC_LABEL[x.sync])drawChip(SYNC_LABEL[x.sync],SYNC_COLOR[SYNC_LABEL[x.sync]]||"#35b6ff",SYNC_LABEL[x.sync]==="SYNC"?"#2470d8":"#222",tx+tileW-pad2-21*u,diffY,21*u);
 ctx.shadowBlur=5;ctx.fillStyle="#fff";
 var achY=ty+92.5*u,achParts=[[x.achievement.toFixed(4).split(".")[0],8.8]];
 [7.7,6.8,5.9,5.0].forEach(function(size,di){achParts.push([(di===0?".":"")+x.achievement.toFixed(4).split(".")[1][di],size])});
