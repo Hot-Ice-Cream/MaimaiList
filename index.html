@@ -144,6 +144,12 @@ html[data-theme=dark] .warnbig{background:rgba(127,29,29,.4);color:#fecaca}
 .rainbow-plain{background-image:linear-gradient(90deg,#ec4899,#f97316 22%,#d97706 42%,#16a34a 62%,#0284c7 82%,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(1px 0 0 rgba(0,0,0,.5)) drop-shadow(-1px 0 0 rgba(0,0,0,.5)) drop-shadow(0 1px 0 rgba(0,0,0,.5)) drop-shadow(0 -1px 0 rgba(0,0,0,.5))}
 .controls label{min-width:0}.controls select{max-width:100%}
 .allmode{display:flex;gap:6px;margin-left:auto}
+.modeseg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;margin-left:auto;flex-shrink:0}
+.modeseg .pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/2);background:var(--accent);border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.modeseg button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 12px;font-size:13px;font-weight:800;color:var(--dim);border-radius:999px;white-space:nowrap;transition:color .25s ease}
+.modeseg button.on{color:#fff}
+.modeseg svg{width:15px;height:15px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.allcontrols .modeseg{margin-left:0}
 .allmode .fbtn{border:1px solid var(--border);white-space:nowrap;transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .15s}
 .allsort{display:flex;align-items:center;gap:8px}
 .allsort select{min-width:104px;min-height:42px;border-radius:12px;padding:8px 12px}
@@ -154,7 +160,7 @@ html[data-theme=dark] .warnbig{background:rgba(127,29,29,.4);color:#fecaca}
 .sortdir:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(hover:hover) and (pointer:fine){.sortdir:hover{border-color:var(--accent)}}
 @media(prefers-reduced-motion:reduce){.sortdir,.sortdir .arr-up,.sortdir .arr-down{transition:none}}
-@media(max-width:560px){.allmode{margin-left:0}}
+@media(max-width:560px){.allmode,.modeseg{margin-left:0}}
 /* 全曲篩選膠囊列（所有寬度，桌面＋手機）：分類／譜面／難度各一列不換行、左右滑動，標籤 sticky 固定在左不跟著滑；列尾漸層暗示還能拉，只在真的溢出且還沒滑到底時顯示（.can-scroll 由 markChkGroups 判斷，塞得下的列尾巴不淡出） */
 .fgroup.chkgroup{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin-right:-12px;padding:3px 0}
 .fgroup.chkgroup.can-scroll{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
@@ -187,7 +193,7 @@ body .version-badge{font-size:10px;padding:1px 6px;background:rgba(16,18,21,.42)
 .chk.on{color:var(--cf,#fff);border-color:var(--c,var(--accent));background:var(--c,var(--accent))}
 .chk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(hover:hover) and (pointer:fine){.chk:hover{border-color:var(--dim);color:var(--text)}.chk.on:hover{border-color:var(--c,var(--accent));color:var(--cf,#fff)}}
-@media(prefers-reduced-motion:reduce){.chk,.allmode .fbtn,.levellink{transition:none}}
+@media(prefers-reduced-motion:reduce){.chk,.allmode .fbtn,.levellink,.modeseg .pill,.modeseg button{transition:none}}
 /* 全曲版本選單與等級範圍：手機上佔滿標籤右側寬度，不擠壓 */
 .allversel{flex:1 1 240px;max-width:min(360px,calc(100% - 40px));min-width:0}
 .alllevel{display:flex;align-items:center;gap:6px;flex:1 1 200px;max-width:360px;min-width:0}
@@ -406,7 +412,12 @@ body{font-family:"Noto Sans TC","Noto Sans JP",sans-serif!important}.alltile[dat
 .verbar .vconst sup{font-size:.68em}
 .verbar .vrank{min-width:2.7em;text-align:center;text-shadow:.5px 0 0 rgba(0,0,0,.28),-.5px 0 0 rgba(0,0,0,.28),0 .5px 0 rgba(0,0,0,.28),0 -.5px 0 rgba(0,0,0,.28)}
 .verbar .vscore{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.verbar .vlogo{flex:0 0 auto;max-width:none;font-size:.82em;line-height:1.25;padding:.55cqw 4px;border-radius:4px}
+.verbar .vlogos{margin-left:auto;display:flex;gap:4px;align-items:center;flex:0 0 auto}
+.verbars.single .vlogos{gap:6px}
+.verbar .vlogo{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;max-width:none;font-size:.82em;line-height:1.25;padding:.55cqw 4px;border-radius:4px;color:#222;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.verbar .vlogo-fc{min-width:2.6em}
+.verbar .vlogo-sync{min-width:3.3em}
+.verbar .vlogo-empty{background:rgba(0,0,0,.16);color:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)}
 .verbar .vcheck{margin-left:auto;font-size:.95em}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><style>
@@ -446,7 +457,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-48</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-49</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -760,6 +771,12 @@ return onlySelected?'<div style="display:flex;gap:12px">'+inner+'</div>':'<div c
 function segmented(id,options,value){var idx=Math.max(0,options.map(function(o){return o.key}).indexOf(value));
 return'<div class="seg" role="group" aria-label="'+L("選擇進度類型","Choose progress type")+'"  style="grid-template-columns:repeat('+options.length+',1fr)"><div class="pill" style="width:calc((100% - 8px)/'+options.length+');transform:translateX('+(idx*100)+'%)"></div>'
 +options.map(function(o){return'<button type="button" data-act="'+id+'" data-v="'+o.key+'" aria-pressed="'+(value===o.key)+'" class="'+(value===o.key?"on":"")+'">'+esc(o.label)+(o.sub?'<span class="sub">'+esc(o.sub)+'</span>':"")+'</button>'}).join("")+'</div>'}
+function modeToggle(act,mode,gridLabel){var grid=mode==="grid";
+var listIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+var gridIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6" fill="currentColor" stroke="none"/><rect x="13" y="4" width="7" height="7" rx="1.6" fill="currentColor" stroke="none"/><rect x="4" y="13" width="7" height="7" rx="1.6" fill="currentColor" stroke="none"/><rect x="13" y="13" width="7" height="7" rx="1.6" fill="currentColor" stroke="none"/></svg>';
+return'<div class="modeseg" role="group" aria-label="'+L("顯示模式","Display mode")+'"><div class="pill" data-modepill="'+act+'" style="transform:translateX('+(grid?100:0)+'%)"></div>'
++'<button type="button" class="'+(grid?"":"on")+'" data-act="'+act+'" data-v="list" aria-pressed="'+(!grid)+'">'+listIcon+L("清單模式","List")+'</button>'
++'<button type="button" class="'+(grid?"on":"")+'" data-act="'+act+'" data-v="grid" aria-pressed="'+grid+'">'+gridIcon+gridLabel+'</button></div>'}
 function matchedAliases(aliases,query){var q=query.trim().toLowerCase();if(!q||!aliases)return[];return aliases.split(/\s+/).filter(function(a){return keywordHit(a,q)}).slice(0,2)}
 </script>
 <script>
@@ -812,6 +829,9 @@ plan.regions["ver-head"]={axis:"x",dir:pd,distance:24};
 plan.regions["ver-bars"]={axis:"x",dir:pd,distance:36};
 plan.regions["ver-list"]={axis:"x",dir:pd,distance:24};
 plan.plateSlide={axis:"x",dir:pd,fromKey:prev.versionKey,fromPlate:prev.ver.plate}}
+else if(prev.ver.mode!==next.ver.mode){
+plan.regions["ver-list"]={axis:"y",dir:1,distance:0,exitMs:160,enterMs:420,noInner:true,noHeight:true,prune:true};
+plan.suppressTile=false}
 else if(prev.ver.onlyMissing!==next.ver.onlyMissing&&prev.ver.diff===next.ver.diff&&prev.ver.sort===next.ver.sort&&prev.ver.cat===next.ver.cat&&prev.ver.level===next.ver.level){
 plan.flipList=true}
 else if(prev.ver.diff!==next.ver.diff||prev.ver.sort!==next.ver.sort||prev.ver.cat!==next.ver.cat||prev.ver.level!==next.ver.level||prev.ver.onlyMissing!==next.ver.onlyMissing){
@@ -832,7 +852,7 @@ return plan}
 function stripClone(el){var c=el.cloneNode(true);c.removeAttribute("id");
 c.querySelectorAll("[id]").forEach(function(n){n.removeAttribute("id")});return c}
 function captureAnim(plan){
-var cap={regions:{},tabNode:null,navPill:null,segPill:null,toggles:{},btnColors:{},fills:[],barOps:[],slots:{},listItems:null,sortDir:null,allCount:null,hadClear:false};
+var cap={regions:{},tabNode:null,navPill:null,segPill:null,modePills:{},toggles:{},btnColors:{},fills:[],barOps:[],slots:{},listItems:null,sortDir:null,allCount:null,hadClear:false};
 if(plan.flipList){cap.listItems={};
 app.querySelectorAll("[data-songkey]").forEach(function(el){
 var r=el.getBoundingClientRect();
@@ -841,8 +861,9 @@ if(plan.tab&&app.firstElementChild)cap.tabNode=stripClone(app.firstElementChild)
 Object.keys(plan.regions).forEach(function(name){
 var w=app.querySelector('[data-xf="'+name+'"]');
 if(w&&w.firstElementChild){var node=stripClone(w.firstElementChild);
-if(name==="all-list"){/* 舊結果淡出層只留畫面附近的格子，避免整批 100 格複製造成卡頓；上方格子隱藏保留版位 */
-var orig=w.querySelectorAll(".alltile,.allrow"),clones=node.querySelectorAll(".alltile,.allrow"),vh=window.innerHeight||800;
+if(name==="all-list"||plan.regions[name].prune){/* 舊結果淡出層只留畫面附近的格子，避免整批複製造成卡頓；上方格子隱藏保留版位 */
+var sel=name==="all-list"?".alltile,.allrow":"[data-songkey]";
+var orig=w.querySelectorAll(sel),clones=node.querySelectorAll(sel),vh=window.innerHeight||800;
 for(var pi=orig.length-1;pi>=0;pi--){var pr=orig[pi].getBoundingClientRect();
 if(pr.top>vh+80)clones[pi].remove();else if(pr.bottom<-80)clones[pi].style.visibility="hidden"}}
 cap.regions[name]={node:node,h:w.offsetHeight}}});
@@ -851,10 +872,11 @@ if(navPill)cap.navPill=navPill.style.transform;
 if(!plan.tab){
 var segPill=app.querySelector(".seg .pill");
 if(segPill)cap.segPill=segPill.style.transform;
+app.querySelectorAll(".modeseg .pill").forEach(function(el){cap.modePills[el.getAttribute("data-modepill")]=el.style.transform});
 app.querySelectorAll(".tgl").forEach(function(el){cap.toggles[el.getAttribute("data-act")]=el.getAttribute("aria-checked")});
 app.querySelectorAll("button[data-act]").forEach(function(el){
 var act=el.getAttribute("data-act");
-if(["home-plate","ver-plate","ver-diff","ver-mode","tit-filter","all-check","all-level-mode","all-mode"].indexOf(act)<0)return;
+if(["home-plate","ver-plate","ver-diff","tit-filter","all-check","all-level-mode"].indexOf(act)<0)return;
 var cs=getComputedStyle(el);
 cap.btnColors[act+"|"+(el.getAttribute("data-g")||"")+"|"+el.getAttribute("data-v")]={bg:cs.backgroundColor,color:cs.color,border:cs.borderColor}});
 var sdBtn0=app.querySelector('[data-act="all-sort-dir"]');
@@ -883,6 +905,7 @@ var navPill=document.querySelector("#bottomnav .pill");
 if(navPill&&cap.navPill)flip(navPill,"transform",cap.navPill,navPill.style.transform);
 if(cap.segPill){var segPill=app.querySelector(".seg .pill");
 if(segPill)flip(segPill,"transform",cap.segPill,segPill.style.transform)}
+app.querySelectorAll(".modeseg .pill").forEach(function(el){flip(el,"transform",cap.modePills[el.getAttribute("data-modepill")],el.style.transform)});
 app.querySelectorAll(".tgl").forEach(function(el){
 var old=cap.toggles[el.getAttribute("data-act")],fin=el.getAttribute("aria-checked");
 if(old!=null&&old!==fin){el.setAttribute("aria-checked",old);
@@ -1078,7 +1101,7 @@ return{key:key,label:label,progress:progress(sel),byDifficulty:diffs.map(functio
 function constSup(c){if(!c)return"—";var plus=String(c.level||"").indexOf("+")>=0?"<sup>+</sup>":"";
 if(c.constant==null)return esc(String(c.level||"").replace("+",""))+plus;
 var t=c.constant.toFixed(1).split(".");return t[0]+plus+"."+t[1]}
-function vLogo(text,color){return text?'<span class="vlogo" style="background:'+color+(text==="SYNC"?';color:#2470d8':"")+'">'+esc(text)+'</span>':'<span class="vlogo vlogo-empty" aria-hidden="true">—</span>'}
+function vLogo(text,color,cls){return text?'<span class="vlogo'+(cls?" "+cls:"")+'" style="background:'+color+(text==="SYNC"?';color:#2470d8':"")+'">'+esc(text)+'</span>':'<span class="vlogo vlogo-empty'+(cls?" "+cls:"")+'" aria-hidden="true">—</span>'}
 function achCell(c,plate,diff){if(!c)return'<div class="ach-empty dim"'+(diff?' style="background:color-mix(in srgb,'+DIFF_COLOR[diff]+' 28%,var(--surface2))"':"")+'>—</div>';
 var achieved=plate&&chartAchieved(c,plate),rank=rankLabel(c.achievement);
 var fg=(c.difficulty==="ADVANCED"||c.difficulty==="Re:MASTER")?"#2b2100":"#fff";
@@ -1146,9 +1169,8 @@ return'<div class="verbar'+(c.achievement==null?" unplayed":"")+'" title="'+esc(
 +'<span class="vconst">'+(d==="UTAGE"?"宴"+esc(c.level):constSup(c))+'</span>'
 +'<span class="vrank">'+(rank?(rank.indexOf("SSS")===0?'<span class="rainbow-plain">'+rank+'</span>':rank):"—")+'</span>'
 +'<span class="vscore">'+(c.achievement==null?L("未打","No play"):c.achievement.toFixed(4))+'</span>'
-+(FC_COLOR[c.fc]?vLogo(c.fc,FC_COLOR[c.fc]):"")
-+(SYNC_LABEL[c.sync]?vLogo(SYNC_LABEL[c.sync],SYNC_COLOR[SYNC_LABEL[c.sync]]):"")
 +(achieved?'<span class="vcheck" aria-label="'+L("已達成","Achieved")+'">✓</span>':"")
++'<span class="vlogos">'+vLogo(FC_COLOR[c.fc]?c.fc:"",FC_COLOR[c.fc],"vlogo-fc")+vLogo(SYNC_LABEL[c.sync]||"",SYNC_COLOR[SYNC_LABEL[c.sync]],"vlogo-sync")+'</span>'
 +'</div>'}).join("");
 return head+'<article class="vertile'+tileCls()+'" data-songkey="'+esc(x.song+"|"+x.chart+"|"+x.version+"|"+(x.charts[0]?x.charts[0].difficulty+"|"+x.charts[0].level:""))+'" style="animation-delay:'+(Math.min(si,10)*30)+'ms" title="'+esc(dispSong(x.song)+(x.artist?" · "+x.artist:""))+'">'
 +(jacket?'<img class="jacket" referrerpolicy="no-referrer" loading="lazy" src="'+esc(jacket)+'" alt="">':'<div class="vghost" aria-hidden="true">'+esc(dispSong(x.song).slice(0,1))+'</div>')
@@ -1182,7 +1204,7 @@ return'<button type="button" data-act="ver-diff" data-v="'+esc(d)+'" aria-presse
 +'<div class="controls"><input type="search" aria-label="'+L("搜尋曲名、曲師或別名","Search title, artist, or alias")+'" placeholder="'+L("搜尋曲名、曲師、譜師或別名…","Search title, artist, or alias…")+'" data-in="ver-query" value="'+esc(s.query)+'">'
 +'<select aria-label="'+L("排序方式","Sort by")+'" data-in="ver-sort"><option value="constant"'+(s.sort==="constant"?" selected":"")+'>'+L("定數高→低","Constant ↓")+'</option><option value="achievement"'+(s.sort==="achievement"?" selected":"")+'>'+L("達成率高→低","Achievement ↓")+'</option><option value="song"'+(s.sort==="song"?" selected":"")+'>'+L("曲名","Title")+'</option>'+(isSpecial?"":'<option value="category"'+(s.sort==="category"?" selected":"")+'>'+L("分類","Category")+'</option>')+'</select>'
 +(isSpecial?"":catSelect("ver-cat",s.cat)+levelSelect("ver-level",s.level))
-+'<label><input type="checkbox" data-in="ver-missing"'+(s.onlyMissing?" checked":"")+'>'+(LANG==="en"?"Missing "+pl.sub+" only":"只看未"+pl.sub)+'</label>'+'<div class="allmode" role="group" aria-label="'+L("顯示模式","Display mode")+'">'+'<button type="button" class="fbtn'+(s.mode!=="grid"?" on":"")+'" data-act="ver-mode" data-v="list" aria-pressed="'+(s.mode!=="grid")+'">'+L("清單模式","List")+'</button>'+'<button type="button" class="fbtn'+(s.mode==="grid"?" on":"")+'" data-act="ver-mode" data-v="grid" aria-pressed="'+(s.mode==="grid")+'">'+L("格子板","Grid")+'</button></div></div>'
++'<label><input type="checkbox" data-in="ver-missing"'+(s.onlyMissing?" checked":"")+'>'+(LANG==="en"?"Missing "+pl.sub+" only":"只看未"+pl.sub)+'</label>'+modeToggle("ver-mode",s.mode,L("格子板","Grid"))+'</div>'
 +'<p class="dim" style="margin:8px 0 0;font-size:12px">'+list.length+' '+(isSpecial?L("張譜面","charts"):L("首","songs"))+'</p>'
 +'<div class="xf" data-xf="ver-list"><div'+(s.mode==="grid"?' class="vergrid"':"")+'>'+(songsHtml||'<p class="dim" style="padding:40px 0;text-align:center">'+L("沒有符合的曲目。","No matching songs.")+'</p>')+'</div></div>'}
 /* ---------- all songs ---------- */
@@ -1541,9 +1563,7 @@ return'<button type="button" class="sortdir" data-act="all-sort-dir" data-dir="'
 +'<svg viewBox="0 0 24 24" aria-hidden="true"><path class="arr-up" d="M7.2 4.6 11 8.4h-2.3v7.2H6.1V8.4H3.8z"/><path class="arr-down" d="M16.8 19.4 13 15.6h2.3V8.4h2.6v7.2h2.3z"/></svg></button>'})()
 +'</div>'
 +(anyChecked?'<button type="button" class="fbtn" data-act="all-clear" style="border:1px solid var(--border)">'+L("清除勾選","Clear")+'</button>':"")
-+'<div class="allmode" role="group" aria-label="'+L("顯示模式","Display mode")+'">'
-+'<button type="button" class="fbtn'+(mode==="grid"?" on":"")+'" data-act="all-mode" data-v="grid" aria-pressed="'+(mode==="grid")+'">'+L("格子模式","Grid")+'</button>'
-+'<button type="button" class="fbtn'+(mode==="list"?" on":"")+'" data-act="all-mode" data-v="list" aria-pressed="'+(mode==="list")+'">'+L("清單模式","List")+'</button></div>'
++modeToggle("all-mode",mode,L("格子模式","Grid"))
 +'</div>'
 +'<p class="dim allcount" style="margin:12px 0 0;font-size:12px">'+(LANG==="en"?entries.length.toLocaleString()+" charts"+(shown.length<entries.length?", showing first "+shown.length:""):"共 "+entries.length.toLocaleString()+" 張譜面"+(shown.length<entries.length?"，顯示前 "+shown.length+" 張":""))+'</p>'
 +'<div class="xf" data-xf="all-list"><div class="allresults">'+(shown.length?cardsHtml:'<p class="dim'+(allAnimFrom===0?" all-in":"")+'" style="padding:40px 0;text-align:center">'+L("找不到符合的曲目，換個關鍵字或放寬篩選試試。","No matching songs. Try another keyword or loosen the filters.")+'</p>')+'</div></div>'
