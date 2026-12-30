@@ -393,18 +393,18 @@ body{font-family:"Noto Sans TC","Noto Sans JP",sans-serif!important}.alltile[dat
 .vertile .vmeta{position:absolute;top:6px;right:6px;display:flex;gap:4px;z-index:2}
 .vertile .vtitle{position:absolute;left:0;right:0;bottom:0;padding:6px 8px 7px;font-weight:900;font-size:6.4cqw;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;z-index:2}
 .vertile .vartist{display:block;font-size:4.8cqw;font-weight:700;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.verbars{position:absolute;left:0;top:13cqw;bottom:29cqw;width:95%;display:flex;flex-direction:column;gap:1.6cqw;z-index:1}
-.verbars.single{top:auto;bottom:29cqw;height:17cqw}
+.verbars{position:absolute;left:0;bottom:29cqw;width:95%;display:flex;flex-direction:column;justify-content:flex-end;gap:1.3cqw;z-index:1}
+.verbars.single{bottom:29cqw}
 .verbars.single .verbar{justify-content:flex-start;gap:6px;padding-left:12px;padding-right:12px}
 .verbars.single .verbar .vscore{margin-right:auto}
 .verbars.single .verbar .vcheck{margin-left:0}
-.verbar{flex:1 1 0;min-height:0;display:flex;align-items:center;gap:4px;padding:0 7px 0 8px;border-radius:0 999px 999px 0;font-size:5.4cqw;font-weight:900;line-height:1.3;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.verbars.single .verbar{font-size:6.6cqw}
+.verbar{flex:0 0 11cqw;height:11cqw;min-height:0;display:flex;align-items:center;gap:4px;padding:0 7px 0 8px;border-radius:0 999px 999px 0;font-size:5.4cqw;font-weight:900;line-height:1.3;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.verbars.single .verbar{font-size:6.2cqw}
 .verbar.unplayed{opacity:.58}
 .verbar.missing{opacity:.4}
 .verbar .vconst{min-width:3.1em;font-variant-numeric:tabular-nums}
 .verbar .vconst sup{font-size:.68em}
-.verbar .vrank{min-width:2.7em;text-align:center;text-shadow:1px 0 0 rgba(0,0,0,.45),-1px 0 0 rgba(0,0,0,.45),0 1px 0 rgba(0,0,0,.45),0 -1px 0 rgba(0,0,0,.45)}
+.verbar .vrank{min-width:2.7em;text-align:center;text-shadow:.5px 0 0 rgba(0,0,0,.28),-.5px 0 0 rgba(0,0,0,.28),0 .5px 0 rgba(0,0,0,.28),0 -.5px 0 rgba(0,0,0,.28)}
 .verbar .vscore{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .verbar .vlogo{flex:0 0 auto;max-width:none;font-size:.82em;line-height:1.25;padding:.55cqw 4px;border-radius:4px}
 .verbar .vcheck{margin-left:auto;font-size:.95em}
@@ -446,7 +446,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important}
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-47</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-48</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
