@@ -185,7 +185,7 @@ body .version-badge{font-size:10px;padding:1px 6px;background:rgba(16,18,21,.42)
 .allfilters{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .allfilters select,.allfilters input,.allsort select{transition:border-color .25s ease,background-color .25s ease}
 @keyframes all-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
-.all-in{animation:all-in .34s cubic-bezier(.22,1,.36,1) both}
+.all-in{animation:all-in .40s cubic-bezier(.22,1,.36,1) both}
 @media(prefers-reduced-motion:reduce){.all-in{animation:none}.allfilters select,.allfilters input,.allsort select{transition:none}}
 .fgroup{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .fgroup .flab{font-size:13px;font-weight:900;color:var(--dim);min-width:34px}
@@ -457,7 +457,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important} .sd-ach-a{color:#ff525
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2026.12.29-61</div>
+<div class="version-badge" aria-label="網站版本">v2026.12.29-62</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -793,12 +793,12 @@ var app=document.getElementById("app"),mainEl=document.getElementById("main");
 var CROSS_MS=380,CROSS_EASE="cubic-bezier(.22,1,.36,1)";
 function reducedMotion(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches}
 var prevRenderState=null,visitedTabs={home:true},suppressTileIn=false,dataRefreshPending=false;
-/* 全曲結果整批刷新：allAnimFrom 起的格子/列交錯淡入（延遲遞增、總時長約 0.52 秒）；-1＝不播 */
+/* 全曲結果整批刷新：allAnimFrom 起的格子/列交錯淡入（延遲遞增、舊內容 150ms 淡出、新內容延遲 90ms 後交錯淡入，總時長約 0.71 秒）；-1＝不播 */
 var allAnimFrom=-1,allAnimBase=0;
 /* 版本進度格子板勾「只看未」：跟全曲一樣整批交錯移入（all-in），不用清單的 FLIP 滑移——格子換欄時 FLIP 只算垂直位移，原本在畫面上的格子會瞬間跳位閃現 */
 var verAnim=false;
 function tileCls(){return suppressTileIn?"":" tile-in"}
-function allItemAnim(i){if(allAnimFrom>=0&&i>=allAnimFrom)return[" all-in",Math.min(i-allAnimBase,14)*13];return[tileCls(),Math.min(i,10)*30]}
+function allItemAnim(i){if(allAnimFrom>=0&&i>=allAnimFrom)return[" all-in",(allAnimFrom===0?90:0)+Math.min(i-allAnimBase,14)*16];return[tileCls(),Math.min(i,10)*30]}
 function versionKeys(){return VERSIONS.map(function(v){return v.key}).concat(["舞","宴会場"])}
 function plateDirOf(from,to){var ks=PLATES.map(function(x){return x.key});return ks.indexOf(to)>=ks.indexOf(from)?1:-1}
 function planAnim(prev,next){
@@ -832,11 +832,11 @@ plan.regions["ver-bars"]={axis:"x",dir:pd,distance:36};
 plan.regions["ver-list"]={axis:"x",dir:pd,distance:24};
 plan.plateSlide={axis:"x",dir:pd,fromKey:prev.versionKey,fromPlate:prev.ver.plate}}
 else if(prev.ver.mode!==next.ver.mode){
-plan.regions["ver-list"]={axis:"y",dir:1,distance:0,exitMs:200,enterMs:520,noInner:true,noHeight:true,prune:true};
-plan.suppressTile=false}
+plan.regions["ver-list"]={axis:"y",dir:1,distance:0,exitMs:150,enterMs:720,noInner:true,noHeight:true,prune:true};
+plan.verRefresh=true;plan.suppressTile=false}
 else if(prev.ver.onlyMissing!==next.ver.onlyMissing&&prev.ver.diff===next.ver.diff&&prev.ver.sort===next.ver.sort&&prev.ver.cat===next.ver.cat&&prev.ver.level===next.ver.level){
 if(next.ver.mode==="grid"){plan.verRefresh=true;
-plan.regions["ver-list"]={axis:"y",dir:1,distance:0,exitMs:200,enterMs:520,noInner:true,noHeight:true,prune:true}}
+plan.regions["ver-list"]={axis:"y",dir:1,distance:0,exitMs:150,enterMs:720,noInner:true,noHeight:true,prune:true}}
 else plan.flipList=true}
 else if(prev.ver.diff!==next.ver.diff||prev.ver.sort!==next.ver.sort||prev.ver.cat!==next.ver.cat||prev.ver.level!==next.ver.level||prev.ver.onlyMissing!==next.ver.onlyMissing){
 plan.regions["ver-list"]={axis:"x",dir:1,distance:24}}}
@@ -846,7 +846,7 @@ var ak=[aa.query,aa.cats.join(","),aa.ver,aa.charts.join(","),aa.diffs.join(",")
 var bk=[bb.query,bb.cats.join(","),bb.ver,bb.charts.join(","),bb.diffs.join(","),bb.levelMin,bb.levelMax,bb.levelMode,bb.sort,bb.sortDir,bb.mode].join("|");
 /* 篩選/排序/模式/搜尋變動：舊結果快速淡出、新結果整批交錯淡入（全部刷新的感覺） */
 if(ak!==bk){plan.allRefresh=true;
-plan.regions["all-list"]={axis:"y",dir:1,distance:0,exitMs:200,enterMs:520,noInner:true,noHeight:true}}
+plan.regions["all-list"]={axis:"y",dir:1,distance:0,exitMs:150,enterMs:720,noInner:true,noHeight:true}}
 else if(bb.shown>aa.shown)plan.allMoreFrom=aa.shown}
 else if(next.tab==="titles"){
 var a=prev.tit,b=next.tit;
@@ -1149,7 +1149,7 @@ return keyOf(b)-keyOf(a)});
 var pl=PLATES.filter(function(x){return x.key===s.plate})[0];
 var songsHtml=list.map(function(x,si){var head="";
 if(s.sort==="category"&&!isSpecial&&(si===0||catName(list[si-1].category)!==catName(x.category)))
-head='<h3 class="cathead'+(verAnim?" all-in":"")+'"'+(verAnim?' style="animation-delay:'+(Math.min(si,14)*13)+'ms"':"")+' data-songkey="cat:'+esc(catName(x.category))+'">'+chip(catLabel(catName(x.category)),CAT_COLOR[catName(x.category)])+'<span class="dim" style="font-size:12px;font-weight:700">'+list.filter(function(y){return catName(y.category)===catName(x.category)}).length+' '+L("首","songs")+'</span></h3>';
+head='<h3 class="cathead'+(verAnim?" all-in":"")+'"'+(verAnim?' style="animation-delay:'+(90+Math.min(si,14)*16)+'ms"':"")+' data-songkey="cat:'+esc(catName(x.category))+'">'+chip(catLabel(catName(x.category)),CAT_COLOR[catName(x.category)])+'<span class="dim" style="font-size:12px;font-weight:700">'+list.filter(function(y){return catName(y.category)===catName(x.category)}).length+' '+L("首","songs")+'</span></h3>';
 var body;
 if(s.diff==="總覽"&&!isSpecial){var hasRe=x.charts.some(function(c){return c.difficulty==="Re:MASTER"});
 var ds=DIFFS.concat(hasRe?["Re:MASTER"]:[]);
@@ -1178,7 +1178,7 @@ return'<div class="verbar'+(c.achievement==null?" unplayed":"")+'" title="'+esc(
 +(achieved?'<span class="vcheck" aria-label="'+L("已達成","Achieved")+'">✓</span>':"")
 +'<span class="vlogos">'+vLogo(FC_COLOR[c.fc]?c.fc:"",FC_COLOR[c.fc],"vlogo-fc")+vLogo(SYNC_LABEL[c.sync]||"",SYNC_COLOR[SYNC_LABEL[c.sync]],"vlogo-sync")+'</span>'
 +'</div>'}).join("");
-return head+'<article class="vertile'+(verAnim?" all-in":tileCls())+'" data-songkey="'+esc(x.song+"|"+x.chart+"|"+x.version+"|"+(x.charts[0]?x.charts[0].difficulty+"|"+x.charts[0].level:""))+'" style="animation-delay:'+(verAnim?Math.min(si,14)*13:Math.min(si,10)*30)+'ms" title="'+esc(dispSong(x.song)+(x.artist?" · "+x.artist:""))+'">'
+return head+'<article class="vertile'+(verAnim?" all-in":tileCls())+'" data-songkey="'+esc(x.song+"|"+x.chart+"|"+x.version+"|"+(x.charts[0]?x.charts[0].difficulty+"|"+x.charts[0].level:""))+'" style="animation-delay:'+(verAnim?90+Math.min(si,14)*16:Math.min(si,10)*30)+'ms" title="'+esc(dispSong(x.song)+(x.artist?" · "+x.artist:""))+'">'
 +(jacket?'<img class="jacket" referrerpolicy="no-referrer" loading="lazy" src="'+esc(jacket)+'" alt="">':'<div class="vghost" aria-hidden="true">'+esc(dispSong(x.song).slice(0,1))+'</div>')
 +'<div class="vshade"></div>'
 +'<span class="vmeta">'+(x.buddy?'<span class="buddychip">BUDDY</span>':"")+chip(x.chart,x.chart==="DX"?"#8ef3ef":x.chart==="STD"?"#5e9eff":"#ffb3d9")+'</span>'
@@ -1212,7 +1212,7 @@ return'<button type="button" data-act="ver-diff" data-v="'+esc(d)+'" aria-presse
 +(isSpecial?"":catSelect("ver-cat",s.cat)+levelSelect("ver-level",s.level))
 +'<label><input type="checkbox" data-in="ver-missing"'+(s.onlyMissing?" checked":"")+'>'+(LANG==="en"?"Missing "+pl.sub+" only":"只看未"+pl.sub)+'</label>'+modeToggle("ver-mode",s.mode,L("格子板","Grid"))+'</div>'
 +'<p class="dim" style="margin:8px 0 0;font-size:12px">'+list.length+' '+(isSpecial?L("張譜面","charts"):L("首","songs"))+'</p>'
-+'<div class="xf" data-xf="ver-list"><div'+(s.mode==="grid"?' class="vergrid"':"")+'>'+(songsHtml||'<p class="dim'+(verAnim?" all-in":"")+'" style="padding:40px 0;text-align:center">'+L("沒有符合的曲目。","No matching songs.")+'</p>')+'</div></div>'}
++'<div class="xf" data-xf="ver-list"><div'+(s.mode==="grid"?' class="vergrid"':"")+'>'+(songsHtml||'<p class="dim'+(verAnim?" all-in":"")+'" style="padding:40px 0;text-align:center'+(verAnim?';animation-delay:90ms':"")+'">'+L("沒有符合的曲目。","No matching songs.")+'</p>')+'</div></div>'}
 /* ---------- all songs ---------- */
 var allCacheSrc=null,allCacheCards=null,allEnAlias=null;
 function allCards(){
@@ -1572,7 +1572,7 @@ return'<button type="button" class="sortdir" data-act="all-sort-dir" data-dir="'
 +modeToggle("all-mode",mode,L("格子模式","Grid"))
 +'</div>'
 +'<p class="dim allcount" style="margin:12px 0 0;font-size:12px">'+(LANG==="en"?entries.length.toLocaleString()+" charts"+(shown.length<entries.length?", showing first "+shown.length:""):"共 "+entries.length.toLocaleString()+" 張譜面"+(shown.length<entries.length?"，顯示前 "+shown.length+" 張":""))+'</p>'
-+'<div class="xf" data-xf="all-list"><div class="allresults">'+(shown.length?cardsHtml:'<p class="dim'+(allAnimFrom===0?" all-in":"")+'" style="padding:40px 0;text-align:center">'+L("找不到符合的曲目，換個關鍵字或放寬篩選試試。","No matching songs. Try another keyword or loosen the filters.")+'</p>')+'</div></div>'
++'<div class="xf" data-xf="all-list"><div class="allresults">'+(shown.length?cardsHtml:'<p class="dim'+(allAnimFrom===0?" all-in":"")+'" style="padding:40px 0;text-align:center'+(allAnimFrom===0?';animation-delay:90ms':"")+'">'+L("找不到符合的曲目，換個關鍵字或放寬篩選試試。","No matching songs. Try another keyword or loosen the filters.")+'</p>')+'</div></div>'
 +(entries.length>shown.length?'<div style="text-align:center;margin-top:16px"><button type="button" class="btn" data-act="all-more">'+(LANG==="en"?"Show more ("+(entries.length-shown.length).toLocaleString()+" more)":"顯示更多（還有 "+(entries.length-shown.length).toLocaleString()+" 張）")+'</button></div>':"")}
 </script>
 <script>
