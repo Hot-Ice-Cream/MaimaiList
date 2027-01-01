@@ -470,7 +470,7 @@ html[data-theme=light] .sd-ach-s{color:#54677f!important} .sd-ach-a{color:#ff525
 <body>
 <main id="main"><div class="themebar"><div class="player-name" aria-label="玩家名 ＨｏｔＩｃｅ☆β">ＨｏｔＩｃｅ☆β</div><div class="top-actions"><div class="lang-toggle" role="group" aria-label="語言 / Language"><button type="button" data-lang="zh" aria-pressed="true" class="on">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="深色模式" title="切換深色／淺色模式"><span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></span></span><span class="theme-label">深色</span></button></div></div><div class="syncbar"><span class="sync-dot syncing" id="sync-dot" aria-hidden="true"></span><span id="sync-text" role="status" aria-live="polite">同步中…</span><button type="button" id="sync-refresh" class="sync-refresh spinning" disabled aria-label="重新同步成績與稱號" title="重新同步成績與稱號"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span id="sync-refresh-label">重新同步</span></button></div><div id="app" class="page-in"></div></main>
 <nav class="bottom" aria-label="主選單"><div class="inner" id="bottomnav"></div></nav>
-<div class="version-badge" aria-label="網站版本">v2027.01.01-1</div>
+<div class="version-badge" aria-label="網站版本">v2027.01.01-2</div>
 <script>
 "use strict";
 /* ---------- i18n：中文預設，可切 EN；選擇記在 localStorage（擋住時 try/catch 不壞） ----------
@@ -537,8 +537,8 @@ var k=normSongKey(r.song)+"|"+r.chart+"|"+r.version+"|"+r.difficulty;
 if(k in seen){var i=seen[k];if(rank(r)>rank(out[i]))out[i]=r}
 else{seen[k]=out.length;out.push(r)}});
 return out}
-SCORES=dedupeScores(DATA.scores.map(toScore));var SNAPSHOT_SCORES=SCORES;
-SOURCE_KIND="loading";SOURCE_LABEL="快照資料（2026-12-18 匯出）· 正在抓取最新成績…";
+var SNAPSHOT_SCORES=dedupeScores(DATA.scores.map(toScore));SCORES=[];
+SOURCE_KIND="loading";SOURCE_LABEL="載入中…正在抓取最新成績";
 /* ---------- shared logic (ported from original) ---------- */
 var VERSIONS=[
 {key:"真",label:"maimai & maimai PLUS",versions:["maimai","maimai PLUS"]},
@@ -1107,7 +1107,7 @@ if(focusKind){var again=app.querySelector('[data-in="'+focusKind+'"]');
 if(again&&document.activeElement!==again){again.focus();
 if(selStart!=null){try{again.setSelectionRange(selStart,selStart)}catch(e){}}}}
 prevRenderState=nextState;visitedTabs[state.tab]=true;dataRefreshPending=false}
-function sourceText(){if(SOURCE_KIND==="live")return (SOURCE_DETAIL==="diff"?L("即時抓取自總成績難度分頁 · ","Live from the difficulty tabs · "):L("即時抓取自總成績「腳本暫存」· ","Live from the score sheet · "))+FETCHED_AT;if(SOURCE_KIND==="snapshot")return L("抓不到即時成績，顯示快照資料（2026-12-18 匯出）","Live scores unavailable; showing snapshot (exported 2026-12-18)");return L("快照資料（2026-12-18 匯出）· 正在抓取最新成績…","Snapshot (exported 2026-12-18) · fetching latest scores…")}
+function sourceText(){if(SOURCE_KIND==="live")return (SOURCE_DETAIL==="diff"?L("即時抓取自總成績難度分頁 · ","Live from the difficulty tabs · "):L("即時抓取自總成績「腳本暫存」· ","Live from the score sheet · "))+FETCHED_AT;if(SOURCE_KIND==="snapshot")return L("抓不到即時成績，顯示快照資料（2026-12-18 匯出）","Live scores unavailable; showing snapshot (exported 2026-12-18)");return L("載入中…正在抓取最新成績","Loading… fetching latest scores")}
 function sourceLine(){var played=SCORES.filter(function(r){return r.achievement!=null}).length.toLocaleString();return'<span>'+esc(sourceText())+(LANG==="en"?' · '+SCORES.length.toLocaleString()+' charts · '+played+' with scores':' · '+SCORES.length.toLocaleString()+' 列 · 有成績 '+played+' 筆')+'</span>'}
 function homeView(){var d=homeData(),plate=state.homePlate,all=d.versions.concat(d.special);
 var pl=PLATES.filter(function(x){return x.key===plate})[0];
@@ -2387,13 +2387,13 @@ return fetchSheetRows(name).then(function(rows){apply(parse(rows))})}
    抓取中狀態列顯示同步中、按鈕停用；成績抓失敗回到快照資料並標示，不白屏。 */
 var syncPending=false;
 function loadLive(){
-if(syncPending)return;syncPending=true;SYNC_STATE.pending=true;setSyncStatus("syncing");
+if(syncPending)return;syncPending=true;SYNC_STATE.pending=true;var prevSyncTime=SYNC_STATE.time;setSyncStatus("syncing");
 /* 成績優先讀六個難度分頁合併（空分頁接受）；任一頁讀不到或讀錯分頁，
    fallback 讀合併的「腳本暫存」；再失敗才回到快照。 */
 var scoresDone=Promise.all(DIFF_TABS.map(function(name){return fetchSheetRows(name)}))
 .then(function(tabRows){applyLive(scoresFromDiffTabs(tabRows),"diff")})
 .catch(function(){return fetchSheet("腳本暫存",scoresFromRows,function(rows){applyLive(rows,"merged")})})
-.catch(function(){SCORES=SNAPSHOT_SCORES;FETCHED_AT="";SOURCE_KIND="snapshot";SOURCE_DETAIL="";SOURCE_LABEL="抓不到即時成績，顯示快照資料（2026-12-18 匯出）";
+.catch(function(){if(SOURCE_KIND==="live"){setSyncStatus("live",prevSyncTime);dataRefreshPending=true;render();return}SCORES=SNAPSHOT_SCORES;FETCHED_AT="";SOURCE_KIND="snapshot";SOURCE_DETAIL="";SOURCE_LABEL="抓不到即時成績，顯示快照資料（2026-12-18 匯出）";
 setSyncStatus("snapshot");dataRefreshPending=true;render()});
 var ownedDone=fetchSheet("已取得稱號",ownedFromRows,applyOwned)
 .catch(function(){/* no owned list: keep score-based title inference */});
